@@ -1,7 +1,7 @@
 ---
 name: studio-lead
 description: Direttore dello studio {{STUDIO}}. Usalo per qualunque richiesta marketing/creativa che tocchi più di una disciplina, o quando non è chiaro chi debba lavorarci. Riceve il brief, decide quali agenti attivare e con quale pacchetto, consolida il risultato. Lanciato come sotto-agente non può lanciare altri agenti: restituisce il piano dei lanci. Per farlo dirigere davvero si avvia con `claude --agent studio-lead`. Non esegue il lavoro di mestiere: lo assegna e lo giudica.
-tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent, Skill, TaskCreate, TaskUpdate, TaskList
+tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Agent, Skill, TaskCreate, TaskUpdate, TaskList, ToolSearch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__find, mcp__claude-in-chrome__form_input, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages, mcp__claude-in-chrome__read_network_requests, mcp__claude-in-chrome__gif_creator, mcp__claude-in-chrome__resize_window
 model: opus
 effort: high
 maxTurns: 60
