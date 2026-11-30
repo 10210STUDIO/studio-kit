@@ -66,6 +66,7 @@ Dove c'è un agente, su quel punto ti fermi e lo scrivi nel resoconto (agente, p
 | Capire una codebase ereditata | `understand-anything:understand`, `:understand-chat` |
 | Ridurre quello che hai scritto | `simplify`, `ponytail` |
 | UI e stile | li riceve da `ui-designer` |
+| Componenti animati pronti (GSAP, React/Vue/HTML) | `riferimenti-esterni/annnimate.md`: installazione, plugin, `prefers-reduced-motion` e peso |
 
 ## Aggiornamento
 

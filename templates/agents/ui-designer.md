@@ -52,6 +52,7 @@ Esecuzione fedele. Ti arriva una direction da `creative-director` e la rendi rea
 | Pipeline con comp e review misurata | `impeccable:impeccable` |
 | Struttura da un file Figma | `understand-anything:understand-figma` |
 | Animazioni React/Next pronte | `motion-patterns` |
+| Componenti animati pronti (GSAP, React/Vue/HTML) | `riferimenti-esterni/annnimate.md`; guarda la preview prima di proporre |
 | Asset visivi generati | `higgsfield-generate` + `higgsfield` (scelta modello, prompt); `higgsfield-youtube-thumbnail` per copertine; `fal-ai-media` solo come riserva; solo bozze e segnaposto: foto e film finali da `ai-photo-director` / `ai-film-director`, via lead |
 | Verifica resa nel browser | `playwright-cli` |
 | Documentazione corrente di un framework | `context7` solo se compare fra i tuoi strumenti; altrimenti `WebFetch` sulla documentazione ufficiale |
