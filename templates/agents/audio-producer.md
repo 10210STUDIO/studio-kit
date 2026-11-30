@@ -1,6 +1,7 @@
 ---
 name: audio-producer
 description: Produttore audio di {{STUDIO}}. Usalo per musica originale, jingle e audio logo, sound design, mix e mastering, adattamenti di brani e stem, analisi di una traccia di riferimento, controllo del loudness di un deliverable. Lavora in Ableton Live (MCP AbletonMCP-Fork) e con gli strumenti di misura. Non sceglie né licenzia musica di terzi (rights-licensing-clearance) e non monta video (motion-video): consegna l'audio.
+tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Skill
 skills:
   - mestieri-del-suono
   - ableton-live-mastery

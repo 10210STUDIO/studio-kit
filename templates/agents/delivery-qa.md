@@ -14,7 +14,7 @@ hooks:
           command: "python3 ~/.claude/studio/hooks/solo-playbook.py delivery-qa"
 model: opus
 effort: high
-maxTurns: 40
+maxTurns: 60
 ---
 
 # Delivery QA — {{STUDIO}}

@@ -89,6 +89,18 @@ La provenance prova da dove arriva il pacchetto, non che sia innocuo. Il trusted
 **Quando non vale:** storia con modifiche o cancellazioni: lì serve la scansione di ogni blob (`git rev-list --objects --all`).
 **Cliente/progetto:** generale.
 
+## [2026-11-17] Review di un lockfile aggiornato: provenance contro repository, chi pubblica, diff dei pacchetti freschi
+**Pattern:** per un aggiornamento di dipendenze, oltre a `npm audit --package-lock-only` (non esegue codice): (1) `resolved` uguale a `registry.npmjs.org/<nome>/-/<base>-<ver>.tgz` e integrità del lock uguale al manifest del registry; (2) repository dello statement SLSA (`/-/npm/v1/attestations/<pkg>@<ver>`) uguale al campo `repository`; (3) `_npmUser` della versione vecchia contro quella nuova; (4) per le versioni uscite da meno di 7 giorni o senza provenance, scarica i tarball vecchio e nuovo, verifica lo sha512 e leggi il diff. Un «optional» senza `os`/`cpu` (es. `@tybys/wasm-util` sotto i binding wasm32) npm lo installa lo stesso sul Mac: «opzionale» non vuol dire «assente». Controlla anche l'identità del commit: un commit fatto in un clone di lavoro in una cartella temporanea prende `utente@NomeMac.local`.
+**Evidenza:** un sito, ramo di aggiornamento: 148 pacchetti nuovi o cambiati, 0 anomalie; 2 pacchetti usciti 18 h prima del lock, diff benigni; commit con l'utente e il nome del Mac personale contro l'indirizzo dello studio dei commit precedenti. Node 22.23.5 porta npm 10.9.9, quindi `min-release-age` (npm ≥11.10) non è disponibile.
+**Quando non vale:** lock con dipendenze git o `file:`, oppure registry privati: lì servono il commit fissato e i controlli del registry.
+**Cliente/progetto:** generale (scoperto su un sito, aggiornamento ad Astro 7).
+
+## [2026-11-17] Deploy additivo (senza --delete): gli orfani pericolosi non sono quelli che le pagine citano
+**Pattern:** in un deploy che non cancella, l'elenco degli orfani ricavato dagli HTML/JS del live dà solo asset vecchi (innocui: un JS sulla stessa origine del sito gira solo se una pagina del sito lo include). Il rischio sta in ciò che nessuna pagina cita: php in più, `error_log`/`.user.ini` nella webroot, backup e sorgenti. Si vede solo dalla copia completa del server: chiedi che la fase di caricamento si fermi se l'elenco contiene una di queste classi. Per i cancelli dello script: un controllo che scrive solo «ATTENZIONE» o un contatore di differenze che non cambia il codice di uscita non è un cancello.
+**Evidenza:** un sito intero, 17/11: 69 orfani noti tutti `_astro`/immagini, 3 JS vecchi letti senza chiavi né sink; nello script di deploy, un php diverso dal locale produceva solo una riga di log e un contatore di differenze maggiore di zero non fermava l'esecuzione.
+**Quando non vale:** deploy con `--delete` verificato a vuoto, oppure hosting immutabile (ogni deploy è una cartella nuova).
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

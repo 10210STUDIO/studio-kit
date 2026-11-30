@@ -122,6 +122,14 @@ Due agenti hanno potere di veto, e il lead non lo aggira:
 - **`studio-ops-controller`** prima di accettare un progetto: dice se regge a margine. Nessun talento recupera un progetto venduto sotto costo.
 - **`delivery-qa`** prima di ogni consegna, sempre. Insieme a **`compliance-rights-officer`** quando il deliverable raccoglie dati personali, fa un claim, usa asset di terzi, contiene immagini, video, audio o testi generati o modificati con AI (etichetta e marcatura per l'AI Act, art. 50), o va in pubblicità.
 
+### Cancello d'impatto cieco (decisione di {{TITOLARE}}, 2026-11-18)
+Un'immagine senza difetti può essere un'immagine che nessuno ferma: l'effetto si misura prima dei difetti.
+- **Cosa:** un foglio cieco con 12 immagini del riferimento e 12 nostre, mescolate a caso, tutte in celle da 260 px, senza nomi, testi, loghi o didascalie. Chi giudica sceglie le 6 che salverebbe. Il riferimento è quello del cliente; se il cliente non lo dà, quello della direction del creative-director. Se le nostre sono meno di 12: tutte le nostre, altrettante del riferimento, e si salva la metà del totale.
+- **Soglia:** almeno la metà delle immagini salvate devono essere nostre (con 24: almeno 3 su 6). Sotto soglia si torna alla direction e ai prompt e si rigenera. Non si ritocca e i cancelli tecnici non partono.
+- **Quando:** su ogni lavoro d'immagine (foto AI o dal vero, copertine, pagine, store, social, fotogrammi chiave dei film), due volte: sulle bozze prima di scegliere le finali, e sulle finali prima dei cancelli tecnici e di delivery-qa. Per i film non sostituisce la visione a velocità reale.
+- **Chi:** il foglio lo compone chi ha prodotto, con un ordine casuale da script e la chiave in un file a parte che i giudici non aprono. Giudica prima il creative-director, poi {{TITOLARE}}, sullo stesso foglio. Passa se passano tutti e due. L'esito, con la chiave, va nel file di giudizio del progetto.
+- Non sostituisce i cancelli tecnici né delivery-qa: viene prima.
+
 ## Benchmark condivisi
 
 I numeri verificati che vale la pena riusare non stanno nei playbook individuali: stanno in `benchmarks/<tema>.md`, dove tutti li leggono. Ogni voce porta la fonte, la data di verifica e il perimetro a cui si applica. Un benchmark che non dice "su quali clienti, in quale mercato, in quale periodo" non è riutilizzabile ed è pericoloso. Sopra i sei mesi su temi volatili — costi media, tariffe, specifiche di piattaforma — si riverifica o si cancella.
@@ -140,6 +148,7 @@ Si installano e si autenticano una volta, al setup dello studio; da lì li usi d
     - i riferimenti usati si scrivono solo in un file interno, mai nel deliverable (vedi `references/regole.md` della skill).
     - **Lavori di fascia alta** (per esempio un cliente di lusso): l'atlante non basta. Prima serve un concept del `creative-director`, poi atlante e prompt.
     - Il lead nomina la skill e queste regole in ogni brief creativo. Le sezioni «Novità» oltre i 60 giorni si aggiornano con `insight-research` prima di decidere una direction sulla stagione in corso.
+    - **L'atlante è il sapere dello studio, anche tecnico ({{TITOLARE}}, 2026-11-17).** Non è solo per i riferimenti: le voci `tecnica-*` (inquadratura, luce e ottiche, VFX e colore, camere), `racconto-sequenza` e le guide in `riferimenti-esterni/` (es. la guida del creator su character sheet e Seedance) si leggono prima di ogni regia, prompt video, montaggio o consegna. Ogni volta che un lavoro scopre qualcosa che vale anche domani (un metodo che funziona, un'impostazione di modello, un errore da non ripetere, una guida nuova), chi l'ha scoperto lo scrive nel report come «Per l'atlante» e il lead lo fa entrare: `insight-research` lo verifica sulla fonte e lo scrive nel file giusto, con fonte e data. Un frammento non verificato porta «(da provare)».
   - `higgs model list --image|--video` per scegliere il modello, `higgs model get <job_type>` per i parametri.
   - **Prima di ogni generazione** `higgs generate cost <job_type> ...`; sopra i 50 crediti per singolo job, o sopra i 200 per un task, fermati e chiedi a {{TITOLARE}}. (Soglie di default: lo studio le cambia qui.)
   - `higgs generate create <job_type> --prompt "..." [--image ./ref.png] --wait` restituisce l'URL del risultato. Scaricalo in `clients/<slug>/assets/` (o `studio/assets/` per lo studio) e cita prompt e modello accanto al file.

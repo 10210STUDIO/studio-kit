@@ -68,6 +68,12 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** mercato italiano e settori di nicchia: non c'è un dato. Va confermato su dati con metodo pubblicato prima di diventare regola.
 **Cliente/progetto:** generale.
 
+## [2026-11-17] Sito bilingue: l'ibrido nasce dalla mancanza di una regola, e le frasi bocciate rientrano in prosa
+**Pattern:** quando una versione tradotta «sembra a metà», prima di cambiare lingua si contano le frasi lasciate nella lingua originale. Poi si fissa una regola su dove resta l'originale: pochi punti fissi, che fanno da firma. Anche nei testi lunghi si cercano le frasi bocciate che sono rientrate riscritte in prosa. Corollari: (1) un'etichetta tradotta restringe il significato. Ogni frase approvata riusata come etichetta va riletta contro ciò che sta sotto. (2) Una traduzione accanto alla sua fonte diventa un sottotitolo. Prima di tradurre un titolo si controlla se l'originale compare vicino (video, immagine). (3) Una parola inglese dentro un titolo grande italiano è peggio di tutte e due le lingue. (4) Quando il cliente cambia una frase approvata in un solo punto, si cercano tutti gli altri punti dove compare la stessa frase sorgente e si chiede se il cambio vale anche lì. Non si allinea da soli.
+**Evidenza:** un sito, versione IT. Alcune frasi approvate erano tradotte, altre no, e una sezione aveva tre titoli in italiano e uno in inglese. Il testo di una regola ripeteva in prosa una frase già bocciata. Una proposta di revisione era in attesa del giudizio del titolare. Dopo il giudizio del direttore creativo, un'etichetta inglese sopra vendite e ROAS, una volta tradotta, diceva che quei numeri misurano il passaparola. Su un titolo era stata segnata l'eco sbagliata. La scelta su una parola inglese dentro un titolo restava al titolare. Il giorno dopo il cliente ha tolto l'articolo a un'etichetta. La stessa frase sorgente compariva anche come testo di una regola.
+**Quando non vale:** siti monolingua.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 ## [2026-10-29] Case study con il risultato ignoto: due versioni del "What moved"

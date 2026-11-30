@@ -83,6 +83,49 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** non ho provato il caricamento di un marketplace fissato con SHA (nessun client ≥ 2.1.324 a disposizione); riverificare dopo l'aggiornamento di Claude Code.
 **Cliente/progetto:** generale.
 
+## [2026-11-21] Controllo «cosa c'è di nuovo» su fonti di terzi: RSS prima dell'HTML, yt-dlp flat con i nascosti
+**Pattern:** per un blog si cerca prima `/blog/rss.xml` (titolo, link, data puliti) invece di grattare l'HTML. `yt-dlp --flat-playlist --print` mette i video privati o rimossi come `id|NA` e i titoli possono contenere `|`: chiave = id, titolo = campi fra l'id e gli ultimi due, scarta `NA`. Stato in un file `chiave|titolo` che cresce; file assente = primo giro, si salva e non si segnala. Ogni fonte in un try suo, lo script esce sempre 0.
+**Evidenza:** script di manutenzione dello studio: playlist Higgsfield con 2 nascosti (`id|NA`); RSS di higgsfield.ai con 328 voci contro 58 link nell'HTML; prova con `env -i` e voci tolte a mano: 2 novità trovate, giro successivo 0.
+**Quando non vale:** fonti senza feed e con HTML reso da JS: lì serve il browser.
+**Cliente/progetto:** generale
+
+## [2026-11-21] Output di una CLI in uno snapshot: file temporaneo, validazione, poi mv
+
+**Pattern:** `cmd > f.tmp 2>&1 && <controllo di forma> f.tmp && mv f.tmp f || rm f.tmp`; il confronto cerca l'ultimo file valido. Il test estrae il blocco dallo script con `sed` e lo lancia con una CLI finta in `env -i`.
+**Evidenza:** in uno script di manutenzione settimanale, due giorni di «API request failed» sono stati salvati come catalogo. Con il solo controllo del codice di uscita la mutazione passava, perché la CLI può uscire con 0 anche in caso di errore. Il controllo di forma la ferma (test dedicato, 6/6).
+**Quando non vale:** comandi con output strutturato e schema (`--json`): lì si valida il JSON.
+**Cliente/progetto:** generale
+
+## [2026-11-24] Hook sulle chiusure dei sottoagenti: SubagentStop non copre maxTurns
+**Pattern:** su Claude Code 2.1.302 SubagentStop non scatta quando un sottoagente arriva a `maxTurns`. Il caso si prende con PostToolUse(matcher `Agent`): `tool_response` ha `status`, `agentId`, `agentType` e `resolvedModel`, e il transcript del sottoagente sta nella sottocartella `subagents` accanto al transcript della sessione, in `agent-<id>.jsonl`. I lanci in background (`status: async_launched`) a maxTurns non li prende nessun hook: si recuperano dai transcript dei sottoagenti (il `.jsonl` + `.meta.json` con `agentType`; `finished` c'è solo su 5 meta su 710, quindi conta come chiuso anche il transcript fermo da 15 minuti), con dedup per id, dentro il comando che legge il registro degli agenti. I turni sono i `message.id` distinti dei record assistant. Il modello si legge da `message.model`, `<synthetic>` per gli errori API, con `isApiErrorMessage: true`. Prova vera con `claude -p --settings <json> --model haiku` e un agente di progetto finto con `maxTurns: 2` in una cartella temporanea.
+**Evidenza:** un registro degli agenti, 24/11: agente finto con 4 comandi e maxTurns 2, `meta.json` `finished: true`, nessun SubagentStop; PostToolUse registrato. Su 706 transcript storici i conteggi coincidono col tetto (40/40, 70/70).
+**Quando non vale:** altre versioni di Claude Code: riprovare dopo ogni aggiornamento.
+**Cliente/progetto:** generale (strumenti interni).
+
+## [2026-11-24] Tetto alla larghezza disegnata di un video object-fit, solo dove serve
+**Pattern:** per limitare D (la larghezza a cui è disegnato il quadro) senza cambiare le finestre sotto la soglia: `max-width`/`max-height` + `margin:auto` sul video assoluto (`inset:0`), dentro una media query che descrive esattamente dove oggi D > soglia (contain: larghezza > L; cover: L o A oltre; contain oltre l'aspetto massimo: A·16/9 > L). Applicare il tetto sempre rompe le finestre alte e strette (1280×1600). Se sotto il video c'è il poster, va nascosto nello stesso stato, altrimenti la foto compare ai lati.
+**Evidenza:** toppa a 2560 sulla home di un sito, 40 combinazioni finestra/lingua per browser, Chrome e WebKit: D ≤ 2560 ovunque, rettangolo identico alla versione online dove D ≤ 2560.
+**Quando non vale:** se il video non è posizionato in assoluto sulla sezione, o se i comandi si allineano al video invece che alla finestra.
+**Cliente/progetto:** generale.
+
+## [2026-11-24] Playwright WebKit: clic su un bottone in una sezione sticky
+**Pattern:** in WebKit `page.click` fa «scroll into view», la pagina finisce sotto le sezioni sticky successive e il clic risulta coperto («subtree intercepts pointer events»), mentre in Chrome passa. Rimedio: `scrollTo(0,0)` e poi `page.mouse.click` al centro del bottone; segnalarlo nell'esito.
+**Evidenza:** home di un sito, bottone nella hero dentro un contenitore sticky: Playwright 1.64, WebKit 2368.
+**Quando non vale:** quando il bottone non sta nel primo schermo.
+**Cliente/progetto:** generale.
+
+## [2026-11-24] Ereditare prove a metà: un «0 KO» dopo un KO va spiegato confrontando script e pagina
+**Pattern:** quando un giro di prove passa da KO a verde, controlla con `stat` e con il registro della sessione se è cambiata la pagina o lo script. Se è cambiato solo lo script, il criterio non è dimostrato finché non è chiaro cosa misurava la prova vecchia. Leggi i dati del KO, non il nome del controllo: il nome dice quale passo fallisce, i dati possono indicare il passo prima. Una prova a ripetizione mirata vale solo se rifà la stessa sequenza con gli stessi tempi.
+**Evidenza:** apertura di un sito con un film in loop. Giunta del loop: 4 KO `k:-1` erano la prova che si fermava prima della giunta (corretta alle 11:37, pagina invariata). Disattivazione dell'audio a metà: un campione `{muted:false, t:0}` mostra che il film era fermo già dopo il secondo clic sul pulsante per attivare l'audio. Il rapporto diceva «0 KO», ma il registro di un giro aveva 1 KO; nel giro successivo sono stati 2 (WebKit, versione inglese, 4/22). La prova a ripetizione mirata cliccava 400 ms dopo `ended`, non a pochi ms.
+**Quando non vale:** prove con lo script versionato nel commit insieme alla pagina: lì basta il diff.
+**Cliente/progetto:** generale.
+
+## [2026-11-24] WebKit: non chiedere un secondo `currentTime = 0` mentre il salto a 0 è ancora aperto
+**Pattern:** dopo `ended` un gestore che fa `currentTime = 0; play()` lascia un salto aperto per qualche ms. Se in quella finestra un altro gestore riscrive `currentTime = 0` (e non richiama `play()` perché `paused` è falso), WebKit a volte annulla il primo salto (la posizione si legge per un istante alla fine del file), chiude un `seeked` e non riprende: `paused=false`, `readyState=4`, film fermo. Rimedio: saltare solo se `currentTime > 0`. Per diagnosi così, registra eventi del video più scritture di `currentTime` e chiamate a `play()` con un `addInitScript` che avvolge il setter del prototipo, e confronta prova ferma e buona riga per riga.
+**Evidenza:** film d'apertura di un sito, WebKit Playwright 1.64: clic subito dopo la ripartenza 3/15 fermi nella versione inglese a 1440, 0/45 altrove; firma: `volumechange` con t=20 dopo il clic in 3/3 fermi e 0/57 buone. Con il controllo `> 0`: 0/60 (0/30 nella versione inglese), 0/64 con clic a 1-3 s prima e dopo.
+**Quando non vale:** Safari vero e iOS non provati; la dipendenza dal file (solo versione inglese, 20 s) resta non spiegata.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)
