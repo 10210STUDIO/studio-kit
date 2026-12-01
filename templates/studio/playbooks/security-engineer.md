@@ -101,6 +101,13 @@ La provenance prova da dove arriva il pacchetto, non che sia innocuo. Il trusted
 **Quando non vale:** deploy con `--delete` verificato a vuoto, oppure hosting immutabile (ogni deploy è una cartella nuova).
 **Cliente/progetto:** generale.
 
+## [2026-12-01] Basic auth su Apache: il 401 senza password non prova nulla, e Lighthouse scrive la password nel report
+**Pattern:** Apache apre `AuthUserFile` solo quando arrivano credenziali: con il percorso sbagliato risponde 401 senza password e 500 con la password. Un cancello di deploy che controlla solo il 401 passa anche con l'auth rotta. Serve quindi una richiesta con la password a un file che non esiste ancora: il risultato atteso è 404, mentre 500 indica il file sbagliato. `lighthouse --extra-headers` copia `Authorization: Basic …` in `configSettings.extraHeaders` del report JSON e HTML, quindi il report va redatto. La prova affidabile è un Apache locale su loopback, con il `.htaccess` del sito padre sopra quello della cartella.
+**Evidenza:** anteprima di un sito per un cliente, Apache 2.4.67 locale: AH01620, 401/500. I 4 report Lighthouse contenevano il base64 della password. `m#/\.ht#` non copre `.HTPASSWD` su un disco che non distingue le maiuscole (sul Mac 200 con l'hash).
+**Anche:** in una sottocartella protetta l'`ErrorDocument 404` del sito padre resta valido. Il 404 con password esce quindi con la pagina e gli header del padre, senza l'`X-Robots-Tag` della cartella, e va provato a parte. La correzione è `ErrorDocument 404 default` nel `.htaccess` della cartella (provata il 2026-12-01). `op read` non chiede di nuovo il Touch ID se la stessa finestra di terminale l'ha usato da meno di 10 minuti (limite di 12 ore; www.1password.dev/cli/app-integration-security). Un deploy che si fida del Touch ID va lanciato in una finestra nuova.
+**Quando non vale:** auth gestita da un proxy o da un CDN, oppure Lighthouse lanciato senza header (cookie di sessione ottenuti in altro modo).
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

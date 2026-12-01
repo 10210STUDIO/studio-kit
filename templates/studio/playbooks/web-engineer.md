@@ -126,6 +126,37 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** Safari vero e iOS non provati; la dipendenza dal file (solo versione inglese, 20 s) resta non spiegata.
 **Cliente/progetto:** generale.
 
+## [2026-12-01] Anteprima privata in una sottocartella di un sito Apache già online: tre trappole del .htaccess
+**Pattern:** l'anteprima va in una sottocartella con un nome casuale di 24 caratteri esadecimali, con basic auth e header nel suo `.htaccess`. Ci sono tre trappole.
+1. Le sezioni `<If>` si applicano dopo `<Files>` e lo scavalcano. Con `<Files ".ht*"> Require all denied` più `<If HTTPS> Require valid-user`, chi ha la password scarica il `.htpasswd`. La regola giusta è una sola catena che fallisce chiusa: `<If .ht>` denied, `<ElseIf HTTPS>` valid-user, `<Else>` denied con `ErrorDocument 403 https://…`.
+2. Il `.htaccess` del sito sopra mette gli header con `set`, quello della cartella con `always set`. Escono doppi e il browser usa il primo. Prima va fatto `Header unset`.
+3. In WebKit lo `screenshot` di Playwright inietta uno `<style>`, e una CSP con `style-src 'self'` lo rifiuta. La console va controllata prima delle catture.
+
+La prova si fa con l'Apache incluso in macOS (mod_ssl, certificato autofirmato, `Mutex file:<tmp>`), con il `.htaccess` del sito copiato sopra la cartella. Se un controllo automatico dei deploy analizza i comandi, non scrivere il nome del tool di copia remota insieme a `host:porta`: può leggerlo come una destinazione.
+**Evidenza:** anteprima privata per un cliente. Con `<Files>`, `.htpasswd` e `.htaccess` davano 200 a chi aveva le credenziali. Senza `unset`, `Referrer-Policy` usciva due volte (`no-referrer` e `strict-origin-when-cross-origin`). Dopo la correzione: 48 prove HTTP su 48, 31 su 31 in Chrome e in WebKit. Controllo negativo: con un hash CSP sbagliato falliscono 4 prove.
+**Quando non vale:** Nginx, o host che gestiscono le password dal pannello (Netlify, Vercel). Safari vero e iOS non provati (bug WebKit 40382 sui video dietro basic auth).
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Bandeggio H.264 sui fondi scuri: dither prima della codifica e crf abbastanza basso da conservarlo; il trasferimento ritaggato si perde
+**Pattern:** i blocchi 8×8 nei gradienti scuri di un video web non spariscono abbassando il crf o con `tune grain` da soli. Serve `gradfun` (dither) prima di libx264 e un crf (circa 16) che non lo lisci: a crf 18-20 il dither peggiora. La misura va fatta sul file e non a occhio: rapporto fra il gradiente sui bordi 8 px e quello interno, nel fondo, confrontato col master riscalato. Una ricodifica riscrive il trasferimento a bt709 anche con `-color_trc`. Per rimetterlo si usa lo stream copy con `-bsf:v h264_metadata=transfer_characteristics=N`, che cambia SPS e `colr` lasciando i pixel identici. I tag si prendono dal master con `-map_metadata 1`, e `AIGC` si confronta con l'md5 della stringa.
+**Evidenza:** su un sito di un cliente, un'inquadratura 864×1080 da 10 s. Rapporto bordi/interno:
+- master 1,05
+- crf 20: 1,72
+- crf 16: 1,59
+- crf 16 grain: 1,74
+- gradfun+crf 18: 2,24
+- **gradfun+crf 16 grain: 1,02**, a 2,05 MiB (prima 1,16)
+
+LCP lab mobile invariato (2,3 s). La gradinatura morbida a 8 bit del master resta.
+**Quando non vale:** quando il bandeggio è già nel master a 8 bit e si vede anche lì: si rifà il master, non si ritocca l'encoder. Non vale nemmeno con un tetto di peso stretto (sotto 1,5 MB per 10 s a questa scala).
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Staging da un sorgente che altri stanno ancora modificando: copia per riferimento, controllo condiviso con lo script di carico
+**Pattern:** lo script di preparazione copia in una cartella nuova solo i file che una pagina usa davvero (src, href, srcset, poster, data-src-*, url() dei CSS). Fa lo scambio con la cartella di staging solo se tutti i controlli passano. I controlli coprono gli inline (hash CSP calcolato; `style=` e `on*=` fermano lo script), le terze parti, i link e le ancore interni e le pagine orfane. La modalità `controlla`, in sola lettura, sostituisce nello script di carico il vecchio controllo legato a un singolo script inline. Dopo la prova fai un `diff -rq` fra sorgente e staging. Se un altro agente lavora in parallelo, l'md5 di approvazione vale solo per quella fotografia, e va scritto. Lighthouse a11y su GSAP SplitText: lo `aria-label` messo a runtime su un `div` dà `aria-prohibited-attr`. Non è nell'HTML, quindi grep non lo trova.
+**Evidenza:** un sito di un cliente. In una copia temporanea, 7 mutazioni su 7 fermate (style, href, ancora, CDN, `//host`, onclick, file in più). Due fondi rimasti orfani sono stati esclusi da soli. Il CSS sorgente è cambiato 5 minuti dopo la copia. HTTP 243/243, Chrome e WebKit 45/45.
+**Quando non vale:** siti con URL costruiti da JS o fetch dinamici (serve la scheda Rete), oppure build con bundler, dove si controlla la cartella di output.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

@@ -647,6 +647,203 @@ Poi confronto le coppie consecutive a 1:1 sul fotogramma del taglio. Prima di ri
 **Quando non vale:** quando il cliente vuole proprio una persona fissa (testimonial, ambassador), oppure se un modello tiene il render anche con il riferimento (non ancora provato con un riferimento su fondo grigio piatto).
 **Cliente/progetto:** generale.
 
+## [2026-11-30] Un colore-segno sul viso si misura contro la pelle e contro la creatura accanto, prima del gusto
+**Pattern:** prima di proporre il colore di un trucco-segno, misuro la tinta (h in LCh) della pelle della base, del trucco e di ogni altro elemento colorato in quadro. Se il colore sta entro circa 10° dalla tinta della pelle e se ne stacca solo per saturazione (ΔE76 intorno a 10), si legge come pelle più accesa, quindi «timido», a qualunque dimensione. Il candidato giusto si stacca per tinta o per luminosità. Ogni candidato si scrive con ombra, medio e luce, e con il controllo della fascia vietata su tutti e tre i valori: le ombre sono quelle che sconfinano (il rosa va verso il magenta, il giallo verso l'oliva).
+**Evidenza:** su un progetto per un cliente: pelle della base h 53,5°, trucco rame h 52,0° (ΔE 11), gola della creatura accanto h 47,4° (ΔE 10). Erano tre volte lo stesso arancio. Il rame era stato giudicato «timido». Esito della scelta: da verificare.
+**Quando non vale:** quando il trucco deve proprio fondersi con la pelle (nude, beauty naturale), o quando la serie ha pelli molto diverse. In quel caso si misura su ogni variante, non sulla base.
+**Cliente/progetto:** generale
+
+## [2026-11-30] La pelle liscia è necessaria ma non basta: a 260 px il render lo fa il bordo dello specchio
+**Pattern:** se levighi una foto in post, ottieni una foto ritoccata, perché ombra di posa, orecchie e capelli restano veri e la fronte sfumata accanto a capelli nitidi è la firma dell'aerografo. Il passaggio a render arriva solo quando lo specchio sulla fronte ha il bordo netto, e quello deve venire dal modello. Per scegliere la base, quindi, prendi il tiro con lo specchio a bordo netto e correggi il contorno togliendo luce, invece di prendere il tiro pulito e dipingergli lo specchio.
+**Evidenza:** confronto su un lavoro per un cliente. Letti come render: due tiri con lo specchio a bordo netto generato dal modello. Letti come foto ritoccate: un tiro con il lucido sfumato e uno levigato in post. Conferma da parte del responsabile creativo: da verificare.
+**Quando non vale:** pelle opaca dichiarata (beauty matte), oppure immagine vista solo al 100%.
+**Cliente/progetto:** generale.
+
+## [2026-11-30] «One or two per room» produce coppie specchiate: il numero va scritto sul quadro intero
+
+**Pattern:** in una lastra di infilata, «one or two lamps per room, against the side walls» dà un viale simmetrico di luci. Scrivi invece il totale nel quadro, l'alternanza dei lati e il divieto di coppie affrontate, e sposta il punto di fuga fuori centro. «Slightly» viene ignorato.
+**Evidenza:** una generazione del 25/11 ha prodotto otto-nove lampade in coppie, in un quadro perfettamente simmetrico nonostante «turned slightly toward the right».
+**Quando non vale:** da provare su un nuovo tentativo. Il nuovo testo non è ancora stato generato.
+**Cliente/progetto:** generale (prompt di luoghi notturni con sorgenti pratiche).
+
+## [2026-11-30] Fondi per una serie di volti di più origini: prima la fascia morta di luminosità, poi il colore
+**Pattern:** prima di scegliere i colori di fondo, calcolo la fascia di L\* da evitare: dalla pelle più scura meno 10 alla più chiara più 10, più la fascia delle fibre chiare dei capelli (lì spariscono). Restano due fasce (scura ≤16 e chiara ≥80) e il colore si sceglie dentro quelle. Con trucchi tutti caldi il tono su tono scuro dà al massimo 3 notti distinte (il bruno si fonde con i capelli); il complementare porta due colori per copertina e quasi sempre cade su segni già occupati (creatura, riferimento). Prima di proporre fondi scuri si controlla che il logo abbia una versione inversa nei file del cliente.
+**Evidenza:** sistema di fondi per una serie di copertine di un cliente (capelli: fibre al p90 L\* 49, pelle 54). Esito della revisione interna: da verificare.
+**Quando non vale:** serie con una sola pelle o con capelli coperti; fondo generato nel testo invece che in post.
+**Cliente/progetto:** generale.
+
+## [2026-11-30] Ricolore di un trucco in post: alfa dalla croma dell'originale, e i punti luce cambiano colore con il resto
+**Pattern:** una maschera binaria sul trucco a 260 px sembra un adesivo: il bordo è tagliato a forbice dove l'originale sfumava, l'area si allarga, e il colore vecchio resta dove la maschera non arriva (angolo interno, glitter sotto le ciglia, rima). Il ricolore si pesa con un alfa preso dalla croma del trucco originale e mantiene la variazione di L\* della grana (k 1,0). Se si alza il contrasto su un solo colore (oro), questo diventa una foglia incollata. Se si alza la luce in blocco (rosa), diventa gessoso. **Anche con l'alfa giusto resta adesivo se il colore nuovo è più chiaro:** il trucco originale sfuma scurendo, quindi lo spostamento di L\* va portato a 0 sul bordo (smoothstep su ~25 px). Si misura come ΔL\* anello esterno − pelle accanto (base ≈ 0, criterio ≤ 3). Un metallo sembra metallo se vive in ombra (oro: ≥ 30% sotto L\* 62), quindi si abbassa il livello, non la pendenza. **Smentito:** «tieni la L\* della base per tutti i colori». Con un trucco scuro su pelle scura, il rosa a L\* 35 diventa lampone ed entra nella fascia magenta: serve un offset (circa +10) con il peso di bordo. Un colore misurato con una maschera di croma alta (C\* > 45) è la luce del trucco, non il suo medio: non va usato come bersaglio del ricolore.
+**Evidenza:** un cliente, lettura cieca di una serie di ricolori; poi giudizio su una base adulta: gradino di bordo +9 rame, +6 rosso, +1 rosa, +24 oro, rosa al 9,8% in HSV 300-350. Esito delle correzioni: da verificare.
+**Quando non vale:** trucco grafico dichiarato a bordo netto (fluo, campiture), dove il bordo è il segno.
+**Cliente/progetto:** generale.
+
+## [2026-11-30] Ricolore in post: il criterio di bordo è una differenza dalla base, e la periferia tiene il colore vecchio
+**Pattern:** (1) Una soglia di gradino (ΔL\* anello − pelle) si scrive come **differenza dalla base sulla stessa maschera**, perché il valore assoluto cambia con la maschera (base +1,0 su una maschera, 3,29 su quella del fotografo). Una misura presa dove il peso vale 0 per costruzione passa sempre e non prova niente. Per i colori più chiari della base (oro) la media d'anello misura il colore: conta il profilo dei primi px a scala di visione (0-6 px a 1760 per 260). (2) Un ricolore limitato da una soglia di croma colora il nucleo e lascia la periferia scura nella tinta vecchia: a 260 si legge come un nucleo dentro un alone, e l'effetto adesivo torna per tinta e non per luce. Va bene quando l'alone è un'ombra plausibile del colore nuovo (rosso, oro); non va bene quando le tinte sono lontane (rosa nel bronzo). (3) Il colore più chiaro rivela i difetti che la base scura nascondeva: si pulisce la base guardando il ricolore più chiaro. (4) Per un metallo la soglia d'ombra va tenuta lontana dal medio, altrimenti conta i medi (oro: 77% sotto L\* 62 con il medio a 64, e a vista era oro, non bronzo).
+**Evidenza:** un cliente, valutazione dei colori dei fondi su una serie di immagini ricolorate in post. Esito delle correzioni e scelta finale del responsabile dello studio: da verificare.
+**Quando non vale:** ricolore a tutta area con maschera disegnata a mano (niente soglia di croma); trucco grafico a bordo netto.
+**Cliente/progetto:** generale.
+
+## [2026-11-30] ERRORE: 35 giri di misure su una fototessera. Il «non è una persona vera» lo fanno interruzione e punto non umano, non il render
+**Pattern:** quando il cliente dice «sembra una persona vera» su un ritratto, guardo prima cosa fa la figura e cosa le passa sul viso, non la pelle. Nei riferimenti amati la persona è interrotta (testa tagliata dal quadro, qualcosa che attraversa il viso, un attimo di movimento) e ha un solo punto non umano (l'iride quasi bianca). A 260 px questo pesa più di qualunque specchio a bordo netto. Prima di misurare (età, gradini, bordi, ricolori) serve un sì del cliente all'immagine: le misure ottimizzano, non scelgono. Il legame con una creatura si può prendere dalla sua fisica e non dalla figura: il colore strutturale della gola del colibrì, quasi nera e accesa solo all'angolo giusto, diventa un lampo di colore su piume scure, un evento e non una livrea.
+**Evidenza:** un cliente ha bocciato in blocco un ritratto («non ci siamo proprio»: foto vera, fototessera, solo trucco) dopo una ventina di giri sullo specchio e sui ricolori. Da lì è partita una direzione nuova basata su interruzione e punto non umano (per esempio: figura bagnata su fondo chiaro con iridi argento, oppure una stola nera che si accende arancio-oro al flash). Esito: da verificare.
+**Quando non vale:** ritratti istituzionali, documentali o di prodotto, dove la persona intera e leggibile è il punto.
+**Cliente/progetto:** generale
+
+## [2026-11-30] Assaggio di sito per un pitch: un solo asset forte si misura in larghezza, e i segnaposto «Example» lo fanno leggere come un modello
+**Pattern:** con un solo asset approvato nel primo schermo, prima di giudicare «metà vuota» misuro la creatura: se occupa meno del 10% dello schermo, il vuoto dipende dalla sua scala e non dalla mancanza di testo. Misuro l'estensione del soggetto su tutto il clip (fotogrammi a 6 fps) e taglio il campo vuoto sopra e sotto per ingrandirlo (obiettivo: soggetto ≥ 38% della larghezza a 1440). Un video con il centro più chiaro del campo della pagina forma un rettangolo anche con la maschera: il gradiente va messo nella pagina. Per il pitch, nessuna stringa «Example»/[segnaposto] né riquadro grigio: la sezione senza dati veri si toglie. Il colore dell'asset diventa il colore della pagina, niente grigio neutro dopo il primo schermo.
+**Evidenza:** in un sito per un cliente il soggetto animato misurava 365×285 px a 1440 (8%), con estensione sul clip 6-93% × 27-77% del riquadro; alone RGB 38,49,44 contro 47-49/60-63/54-57. Esito della revisione finale da verificare.
+**Quando non vale:** siti dove il primo schermo è tipografico per scelta, o anteprime interne di struttura.
+**Cliente/progetto:** generale
+
+## [2026-11-30] Seedance 2.5 ha una velocità di crociera del fondo: la velocità si scrive come conteggio e tempo, e la soglia sulla scala della lastra
+
+**Pattern:** in una corsa le parole «sprinting», «flat out», «sweep past» non spostano lo scorrimento del fondo. Si scrive quante cose passano in quanto tempo («about fifteen pillars in these five seconds, each one gone from the frame in under a second»). La soglia per giudicare si fissa sulla scala che la lastra impone (distanza fra i piloni in px), e prima di scriverla si controlla che sia fisicamente credibile. Il segno del «videogame» è il tapis roulant: il corpo (gambe, o testa e coda che sobbalzano) ha la cadenza di uno scatto, ma il fondo va a passo di corsetta. Per misurarlo: spostamento di fondo e soggetto fra due appoggi contro l'altezza del soggetto (soglia proposta 2/3). Accelerare togliendo fotogrammi non salva una corsa lenta, perché raddoppia anche la cadenza del corpo: vale solo per i movimenti di camera.
+**Evidenza:** uno spot, 30/11. Prima ripresa (panoramica): fondo 15-33 px/f a 1920. Seconda ripresa (carrello di fianco, primo piano): 15-27 px/f a 854, con un ciclo di sobbalzo ogni 8 f. In 22 f passa 1 pilone dei 2 richiesti. La soglia iniziale «piloni in ≤ 10 f» era 4,7 volte la bozza, cioè la velocità di un'auto, ed è stata corretta in «un quadro intero in 22 f». Esito delle parole a conteggio: da verificare sulla versione successiva della seconda ripresa.
+**Quando non vale:** camera ferma (lo stivale che attraversa il quadro dà la velocità da solo); squadra al tele, dove la velocità si legge dalla massa che avanza.
+**Cliente/progetto:** generale (prova su uno spot).
+
+## [2026-11-30] Il riferimento di luogo vince sul testo anche sul movimento di camera
+
+**Pattern:** «the camera stands on one spot… never travels» non regge contro un luogo di riferimento con un muro forato. Il modello ne fa un carrello laterale con parallasse, con i tratti di muro che coprono il soggetto per molti fotogrammi. Per una ripresa di lato serve un luogo senza niente fra camera e soggetto. Il test più rapido per capire se la camera gira o trasla: primo piano e fondo alla stessa velocità, ± 30%. Per una panoramica in ritardo il «3% in 12 f» è troppo largo: serve una traversata (≥ 12% in 12 f).
+**Evidenza:** in una prova del 30/11 su una scena con riferimento di luogo con muro forato, il primo piano andava 4 volte più veloce del fondo, tratti di muro larghi il 60% coprivano il soggetto per 6 f di fila, e il soggetto correva nella sala oltre le aperture. Il riferimento ha vinto sul testo 3 volte su 4. Fonte: giudizio interno del direttore creativo sulla prova.
+**Quando non vale:** se il riferimento è una stanza senza ostacoli in primo piano. Da verificare su una prova successiva con un riferimento di questo tipo.
+**Cliente/progetto:** generale.
+
+## [2026-11-30] Volto in corsa: lastra di profilo giudicata prima, poi start image. Su una lastra sbagliata, prima un secondo tiro identico
+
+**Pattern:** per un primo piano in corsa il volto tiene se la lastra di profilo è giudicata prima contro il foglio approvato e poi usata come start image. Se la prima lastra sbaglia il volto o il colore delle labbra, faccio un secondo tiro identico prima di riscrivere il testo: il difetto può essere un tiro di dadi. Quando una regola del cliente riguarda un capo, scrivo che cosa si vede (alzato, incrociato, abbottonato o no) e poi se rispetta lo scopo della regola. Mai un aggettivo che riassume.
+**Evidenza:** uno spot, 30/11. Il secondo tiro della lastra, con lo stesso comando del primo, ha corretto da solo le labbra (da malva a prugna-vino) e la magrezza. Il video partito da quella lastra ha tenuto il volto per 121 f di corsa, la prima volta nello spot (il 16/11 tre giri falliti con la camera davanti). «Plum lips» sotto luce calda di taglio esce un tono più chiaro e più magenta del bordeaux. Il mio «colletto chiuso intorno alla gola» era impreciso; compliance aveva visto giusto: «alzato e aperto in punta». Fonti: i giudizi scritti sulla lastra e sul video.
+**Quando non vale:** quando la regola di stop non concede il secondo tiro; con la camera davanti a lei (tre quarti o frontale), che non è stata provata con questo metodo.
+**Cliente/progetto:** generale (provato su un progetto interno).
+
+## [2026-11-30] Misure leggere sui fotogrammi: un inseguimento con modello aggiornato deriva
+
+**Pattern:** per la posizione di una testa nel quadro uso ritagli fissi o il confronto con il primo fotogramma, non un modello aggiornato a ogni fotogramma. La correlazione di fase su una striscia di solo fondo dà la velocità di scorrimento con un errore di circa ± 25%. Gli zeri e i valori di segno opposto sono errori di misura, non fermi.
+**Evidenza:** un'inquadratura di uno spot, 30/11. L'inseguimento è derivato di circa il 18% dell'altezza in 120 f: i ritagli delle labbra sono finiti sugli occhi. Picchi di correlazione fra 0,02 e 0,42.
+**Quando non vale:** quando servono numeri da soglia stretta: allora flusso ottico con uno strumento dedicato.
+**Cliente/progetto:** generale.
+
+## [2026-11-30] Inserto di piedi o stivali su pavimento lucido: il modello lo gira al rallentatore. La velocità di un corpo si misura dalla durata dell'appoggio
+**Pattern:** stivali al ginocchio, camera a filo del suolo, pavimento lucido e luce ambra sono il quadro tipico della pubblicità di moda, e Seedance 2.5 lo gira al rallentatore anche con «sprint» e «at real speed». Nel comando si scrive «never slow motion», più la cadenza e il tempo di attraversamento in secondi («four strides every second», «cross the whole frame in half a second»). Per giudicare un corpo che corre, la prima misura è quanto dura l'appoggio del piede: in uno scatto a 24 f/s sono 2-3 fotogrammi, oltre 8 è rallentatore. Non dipende dalla scala del quadro, i px/f sì.
+**Evidenza:** in un'inquadratura di prova, 30/11: stivali in quadro per 63 f (ne servivano circa 12), appoggi di 12 e 19 f, 14,8 px/f contro una soglia di 71, circa 0,9 m/s equivalenti. Le parole nuove sono da verificare sulla versione successiva dell'inquadratura.
+**Quando non vale:** quando il rallentatore è voluto (in uno spot, per esempio, solo in una scena).
+**Cliente/progetto:** generale; prova su uno spot.
+
+## [2026-12-01] Seedance 2.5: la durata della clip non sposta l'evento; la scala si scrive con il bordo alto
+**Pattern:** il modello colloca l'evento scritto («in about one second») in proporzione alla durata della clip (in una versione all'89%, in un'altra all'86%). Accorciare la clip accorcia tutto e non anticipa niente. Per anticipare un evento serve una clip che finisca subito dopo. «Long lens, 22°» insieme a «hip height» prevale su «full figure, two thirds of the frame»: il modello stringe l'inquadratura e taglia la testa. La scala si scrive dicendo cosa tocca il bordo alto («headroom above her hair»), non con una frazione.
+**Evidenza:** prova del 1/12: velocità del soggetto nel mondo 0,07 altezze/s contro 1,26 della versione precedente, testa fuori quadro in 97 fotogrammi su 97.
+**Quando non vale:** non provato su altri modelli.
+**Cliente/progetto:** generale (prova interna).
+
+## [2026-12-01] Inserto di stivali: secondo tiro, ancora rallentatore. L'appoggio decide prima dei px/f
+**Pattern:** confermato: «never slow motion» e il tempo in secondi non spostano il genere. Le parole di tempo muovono il mondo (il fondo di un'altra inquadratura, da 26 a 43 px/f), non un corpo inquadrato da vicino in un genere che il modello conosce come lento. La velocità di un inserto si chiede al mondo che passa, non al piede. Per giudicare si misura prima la durata dell'appoggio: decide da sola, prima di ogni flusso ottico.
+**Evidenza:** secondo tiro dell'inserto, 1/12: appoggio di 17 f, 24,7 px/f di media contro 71, stivali in quadro per 61 f. Due tiri su due.
+**Quando non vale:** rallentatore voluto.
+**Cliente/progetto:** generale (prova interna).
+
+## [2026-12-01] ERRORE di misura: correlazione di fase su una banda con parti ferme. Le soglie dicono metodo e statistica
+**Pattern:** la correlazione di fase su una striscia di fondo con parti ferme (bande nere, bordi del soggetto) legge lo scorrimento circa il 31% sotto il vero. Lo scorrimento si misura con la correlazione 1D dei profili di colonna (o della loro derivata) su più bande, controllando la traccia di un pilone. Una soglia relativa a una bozza precedente si scrive con il metodo dichiarato e si rimisura con lo stesso metodo. Si scrive sempre «media» o «minimo» per una finestra. Con conteggio, tempo per oggetto e bordo d'uscita il fondo è salito di 1,66 volte senza perdere il volto (un tiro solo). Il modello dà circa il 70% del tempo chiesto, e il fondo esce a due velocità alternate (circa 45 e circa 30). «With every bulb she passes, warm light crosses her cheek» non lega la luce ai piloni (ciclo di 37 f contro 15).
+**Evidenza:** due bozze successive della stessa inquadratura, 1/12: 18 contro 26 e 28,6 contro 43,1 px/f; l'agente di montaggio video ha letto «≥ 39 su 22 f» come minimo. Fonte: giudizio interno della direzione creativa sulla seconda bozza.
+**Quando non vale:** fondo senza parti ferme.
+**Cliente/progetto:** generale (prova su un progetto interno dello studio).
+
+## [2026-12-01] Gruppi in Seedance: l'asse si scrive, la crescita di scala no; la tendina è architettura, e la finestra si chiude su di lei
+**Pattern:** «diagonal from the back left to the front right» con «right shoulder toward us» toglie il frontale (1 su 1). «Cropped at the jaw by the top edge» e «bigger in the frame with every stride» vengono ignorati a camera che segue: la crescita di scala si chiede a camera ferma. «Lit only from behind» tiene sul gruppo, non su chi è vicino o ha la torcia. Una copertura riesce come pilastro dell'architettura, non come spalla (due volte su due). Dopo una tendina il modello cambia asse come in un taglio nascosto, quindi la finestra si chiude sulla tendina, mai dopo. Una soglia-stima si scrive insieme al difetto che deve escludere. Se un'altra misura lo esclude, la deroga si scrive nel giudizio.
+**Evidenza:** una scena di prova, 1/12: pilastro all'85% fra il fotogramma 49 e il 53, guardie di spalle e di fronte dopo il fotogramma 55. Fonte: il giudizio interno della prova.
+**Quando non vale:** non provato a camera ferma.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Montato d'azione: la durata si fissa dopo le finestre, e una ripartizione sola regge tutti gli esiti
+**Pattern:** una durata totale fissata nella direzione spinge a riempire le finestre con i tratti lenti, e due giudizi in parallelo l'hanno fatto in modi opposti. Ogni inquadratura finisce sul suo picco e il totale è la somma. Una finestra condizionata a una ricerca sui volti fa due montati: si sceglie una finestra dentro i fotogrammi già ammessi, e i ripieghi per il master si scrivono a pari lunghezza. Due tendine scure a meno di un secondo: una si tronca a metà, così diventano un crescendo. Prima di ragionare sull'ordine si guarda che cosa c'è nell'inquadratura, non il suo nome.
+**Evidenza:** uno spot, sequenza di corsa: da 100 f in due versioni a 76 f in una sola (15/22/12/15/12). Un'inquadratura chiamata «nuca» mostrava in realtà la nuca di un personaggio secondario.
+**Quando non vale:** quando il cliente fissa la durata.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Giudizio di un montato: la regola di colore si misura prima sull'approvato vicino, l'asse si rompe solo con un verso di moto
+**Pattern:** prima di imporre una regola di colore («ombre R ≥ G ≥ B») a un pezzo nuovo, la misuro per fasce di Y sul materiale già approvato accanto. Se l'approvato la viola, la regola è un mio obiettivo, e il difetto da correggere è quello che stona fra i vicini (qui il verde, non il freddo). Un personaggio fermo che guarda indietro non ha un verso: l'asse lo fissa il primo moto. Nelle istruzioni scrivo «verso di moto». Un obiettivo di tinta su un oggetto in un'altra luce vale come identità dell'oggetto: la maschera fotogramma per fotogramma su un oggetto mosso costa più di quanto guadagna. Se i tagli non si muovono, l'immagine si blocca per l'audio anche con una revisione di solo grade.
+**Evidenza:** uno spot, primo montato, 1/12. Il pezzo approvato vicino ha le ombre a 14,9/17,5/19,6. Un'inquadratura nuova ha G sopra R e B (18,5/19,4/18,2) fra la precedente (12,1/11,6/10,9) e la successiva (11,0/9,3/5,3). Un libro in un'altra inquadratura va da 10,2 a 6,2° in 4 f contro 5° dell'approvato: a 0,5× è lo stesso oggetto.
+**Quando non vale:** quando l'oggetto è il prodotto del cliente e la tinta è una specifica di marca.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Grade verso il grigio: l'effetto imprevisto si misura sul vicino, il dettaglio sul piano Y grezzo
+**Pattern:** desaturare le ombre cambia i costumi scuri. Prima di chiamarlo difetto, lo misuro contro l'inquadratura in cui gli stessi personaggi tornano: può essere la correzione di un raccordo rotto che non avevo visto. Una soglia di dettaglio su zone quasi nere si scrive come varianza del laplaciano sul piano Y grezzo del file codificato (yuv420p, codici tv), mai su una Y ricalcolata da RGB arrotondato: quella si muove con la saturazione, anche se la luma non cambia. «Mai rosso in scena» vale per oggetti e costumi, non per i pochi pixel al picco di un riflesso ambra.
+**Evidenza:** su un montato, fra una versione del grade e la successiva: giacche di un'inquadratura da R − B −12 a +2, contro +3/+10 nell'inquadratura in cui gli stessi personaggi tornano. Laplaciano: +14/+31% in RGB a 8 bit, −5/−12% sul piano Y grezzo, dove la luma sale di +0,09 codici. Rosso: al massimo 12 px, un filo rame su un cappotto.
+**Quando non vale:** quando il costume ha un colore di marca da tenere.
+**Cliente/progetto:** generale
+
+## [2026-12-01] ERRORE: quando il cliente indica un riferimento, ogni ammorbidimento si conta come un segno tolto; quattro insieme cambiano genere
+**Pattern:** quando il cliente dice «fallo come questo pin», prima del tiro scrivo una tabella segno per segno (fondo, luce, tecnica, taglio, gesto, materia in movimento, capelli, occhio, pelle, colore, grana) con tre colonne: nel riferimento, noi, dipende da chi. Tolgo solo ciò che è fisso (la persona e il suo fenotipo, i ROSSI). Ogni altro ammorbidimento chiesto da compliance o dal lead lo segno come «dipende da» con il suo ripiego, e lo dico al cliente se toglie forza. Nel prompt la luce del flash si scrive come geometria e come tecnica (tempo lento, viso nitido, materia in scia); gocce, lentiggini e vestiti di tutti i giorni portano al ritratto documentario. Prova prima dell'invio: le masse a 260 px in scala di grigi, contro il riferimento specchiato.
+**Evidenza:** per un cliente: iride scura, due occhi, canotta, una piuma scura nitida, arancio, capelli sciolti. Ogni scelta era ragionevole, ma il risultato era «una donna con una piuma», e la risposta della direzione è stata «non ci siamo». È stata impostata una direzione nuova. Esito: da verificare.
+**Quando non vale:** quando il cliente indica il riferimento per una qualità sola, o quando i segni tolti sono ROSSI di rappresentazione (lì il ripiego si propone, non si discute).
+**Cliente/progetto:** generale
+
+## [2026-12-01] Materia in movimento «attraverso» il viso non esce da un tiro solo testo: si gira
+**Pattern:** se il riferimento vive di qualcosa che attraversa il viso in scia (piume, tessuto, capelli), il tiro d'immagine solo testo la sposta fuori dal viso o la rende come oggetto nitido tenuto in mano. Prima di un altro giro di prompt, conviene proporre di girarla: clip breve da un'immagine ferma propria, poi si sceglie il fotogramma. Soul v2 col preset «Flash editorial» dà una compatta digitale calda (piume crema, dominante ambra), schiarisce le sopracciglia insieme ai capelli platino (errore da scartare in automatico) e ignora il colore dell'iride scritto nel prompt.
+**Evidenza:** due sessioni per un cliente: 8 tiri, Soul v2 e NB Pro, 0 con la scia sul viso. Esito della clip: da verificare.
+**Quando non vale:** quando la materia sta ferma o fuori dal viso; quando un'immagine propria in ingresso porta già il movimento.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] ERRORE: un «potenziale riferimento» del cliente è diventato la base del sito. Per un cliente che ha già un sito, si parte dal suo sito
+**Pattern:** quando il cliente ha un sito e chiede «un assaggio di sito», la prima mossa è guardarlo dal vivo (1440 e 390, tutte le pagine) e scrivere cosa lo fa riconoscere: fondo, nero, etichette, ordine delle sezioni, colonne, comportamenti come gli overlay. La direction è «stesse stanze, in ordine». I riferimenti esterni del cliente servono solo per la qualità, mai per la struttura o il colore. Gli asset caricati dal cliente (pacchetti di componenti) si guardano tutti, a fotogrammi, e ognuno entra solo se sostituisce una funzione che il sito ha già. Primo criterio: messo accanto al sito di oggi, «a colpo d'occhio è il loro».
+**Evidenza:** per un cliente, una serie di giri di proposte (campo scuro, line-up, ordine da club) è stata bocciata in revisione: «prendi il sito attuale e trasformiamolo… ti ho caricato asset e non li guardi». Da lì è nata una nuova direzione, basata sul sito esistente trasformato. Esito: da verificare.
+**Quando non vale:** quando il cliente chiede esplicitamente di buttare il sito, o non ne ha uno.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Suono di una corsa da non far sembrare un videogame: la musica non va in griglia sui piedi
+**Pattern:** se il difetto dell'immagine è una cadenza troppo regolare (il «videogame che corre»), il suono non deve battere quella cadenza. Prima di giudicare, leggo la ricetta e non il riassunto: ottave alternate nota per nota su un'onda quasi quadra, tick in controtempo a ping-pong, appoggi spostati per cadere in griglia. Sono i segni del gioco a 8 bit. La cura è una pulsazione più veloce dei piedi (3 contro 2), con le ottave suonate insieme e senza tick. Si verifica con un conto: quanti appoggi cadono esattamente su una nota (≤ metà).
+**Evidenza:** corsa di uno spot, 1/12. Nella prima versione 11 appoggi su 12 cadevano in griglia; il tick c'era solo nello script, non nel documento. Con audio-understand, «Drum machine» vale 0,25 sullo stem musica e 0,03 sulla versione approvata, mentre sul genere «video game» il risultato è pari (0,25 contro 0,22): il modello non coglie il difetto, la ricetta sì.
+**Quando non vale:** quando la corsa a tempo è voluta (montaggio musicale, videoclip). Non è ancora stato verificato all'ascolto dal direttore creativo.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] ERRORE: soglia «nota per nota» su note che si sovrappongono, e «stem identici» dopo un limitatore comune
+**Pattern:** prima di scrivere una soglia di uniformità su note ripetute, calcolo la coda al passo dopo (durata della nota contro la griglia): se si sovrappongono, le prime note di ogni frase crescono per accumulo, quindi la soglia si scrive dalla terza nota in poi, e il difetto da escludere (l'alternanza) si prova sulla ricetta (stessa chiamata, a passo e livello costanti). Se la soglia fallisce per ragioni fisiche, non accetto rimedi che piegano il suono per farla passare: troncare le note a gate le rende staccate, cioè proprio il sequencer da gioco. L'identità degli stem si chiede prima del master, perché un limitatore true peak comune sposta tutti gli stem appena ne cambia uno.
+**Evidenza:** una corsa di verifica sul suono di uno spot: picco 0,52-0,62 dB contro una soglia di 0,5, solo per la prima nota (senza quella, 0,3); curva del limitatore spostata di 0,031 dB.
+**Quando non vale:** note brevi che finiscono prima del passo dopo.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Togliere la materia che copre il viso da un ritratto girato sulla spalla: il taglio va riscritto nel brief
+**Pattern:** se da un riferimento in primo piano si toglie l'elemento che occupava il quadro (piume, tessuto), il generatore riempie lo spazio con la schiena nuda. Il viso scende a circa un decimo del quadro, la pelle diventa la massa dominante, il quadro si legge a colori e il registro scivola verso il boudoir. Quando si toglie un elemento, nello stesso brief si scrive il taglio come misura (il viso occupa almeno il 40% del quadro, la spalla al bordo basso, la calotta al bordo alto). Senza l'elemento non umano, un ritratto da solo testo esce come fotografia pura: lo si dice al cliente insieme all'immagine.
+**Evidenza:** su un ritratto per un cliente, 5 tiri su 5 con la schiena come massa principale; il migliore regge sull'ordine del cliente ma non sulla critica «niente di digitale». Esito del taglio stretto: da verificare.
+**Quando non vale:** quando la schiena o il corpo sono il soggetto voluto.
+**Cliente/progetto:** generale
+
+## [2026-12-01] Un clip approvato da solo non è un loop: la sua chiusa in andata e ritorno diventa un fermo doppio. E il bordo caldo in post su ali mosse fa adesivo
+**Pattern:** prima di approvare un loop in andata e ritorno, misuro la differenza fra fotogrammi consecutivi del soggetto su tutto il sorgente (RGBA premoltiplicato ridotto, media del valore assoluto), non solo alla giuntura. Una chiusa con frenata e fermo, giusta per il clip da solo, in un ping-pong raddoppia: la creatura resta immobile per circa 2 s, e a velocità reale sembra un video inceppato. Si inverte prima della frenata, sul passo più basso dentro il moto vero: per un battito d'ali è l'estremo del colpo, dove l'ala si ferma comunque per natura. La dissolvenza al loop invece sovrappone due pose (un fantasma). Per legare un soggetto a luce frontale a un fondo in controluce, un bordo caldo calcolato dal gradiente dell'alfa disegna righe anche dentro il mosso delle ali: si scarta. Si lavora sulla lastra (sole fuori asse, soggetto nell'ombra) o niente.
+**Evidenza:** animazione hero per il sito di un cliente: differenza ≤ 0,2 dal fotogramma 224 e 0,0 dal 231 al 248, contro 1,1-3,2 nel rallentatore; inversione proposta al fotogramma 195 (passo 0,8, ali tutte aperte), 390 f. Bordo caldo a 0,5 e 1,0 provato sui fotogrammi 60 e 173. Esito sul movimento e approvazione finale da verificare.
+**Quando non vale:** soggetti che si spostano nel quadro (lì il ritorno si legge come riavvolgimento); clip girati apposta per chiudersi.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] «Look albino» fatto in post: l'iride torna nei numeri, ma a 260 px decidono la tinta della pelle, le ciglia e le radici
+**Pattern:** quando un tiro viene portato verso un riferimento albino in post, prima di giudicare gli occhi misuro la pelle del riferimento fuori dagli specchi (h in LCh). L'albino di riferimento è rosa (h circa 8, b\* circa 2), mentre il generatore dà pesca (h 50-54) anche quando scrivi «pelle chiara». A 260 px quella tinta e la chiave più alta pesano più dell'iride. Poi controllo a 300% i due punti che i ricolori saltano: le ciglia inferiori e la rima, che restano scure, e le radici nella riga. Una ricrescita scura fa leggere «bionda ossigenata», cioè il contrario di albina. Il «platino freddo» spinto a b\* inferiore a 3 su un capello di media luce diventa grigio e invecchia: il platino di riferimento era crema (b\* 3,5). Un sopracciglio schiarito oltre la luce della pelle si legge dipinto; il bersaglio è la luce della pelle più 0-2.
+**Evidenza:** in un lavoro per un cliente, l'iride del riferimento era L\* 49 · C\* 7 contro la nostra 50-53 · 9 (combacia); la pelle del riferimento era h 8 contro 50-54 nei nostri tre tiri; ciglia scure in 3 tiri su 3; un tiro grigio a b\* 2,8. Esito del giudizio finale: da verificare.
+**Quando non vale:** quando il riferimento è un albino fotografato con luce calda (allora anche la sua pelle tira al pesca), oppure quando il cliente chiede il trucco «sopracciglia bianche» come stile, non l'albinismo.
+**Cliente/progetto:** generale
+
+## [2026-12-01] Correzioni in post: soglie relative, non assolute
+**Pattern:** quando chiedo di schiarire peli (ciglia, sopracciglia, radici) do il bersaglio come distanza dalla pelle o dal platino vicino misurati dopo le altre correzioni (es. ciglia a pelle +0/+6), mai come L\* assoluto, nemmeno «circa» fra parentesi: la pelle sotto una riga o un bordo è spesso in ombra, e il numero assoluto contraddice la regola (in un giro successivo: «+4/+8 (circa 70-74)» con pelle locale a 50,5); e per la compressione del buio fra le ciocche chiedo di controllare a 2× che la fibra resti.
+**Evidenza:** su un cliente, in un giro di correzioni: il mio «ciglia L\* ≥ 65» sarebbe stato più chiaro della pelle già scurita (L\* 56), cioè dipinto; la compressione 0,15 delle radici ha lasciato una toppa liscia nella riga.
+**Quando non vale:** quando la pelle non si sposta nello stesso giro.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Sito del cliente in un template: le sue firme vanno sopra la forma, non i soli contenuti
+**Pattern:** quando un sito esistente si rifà dentro la forma di un template, prima di giudicare elenco le firme del cliente che non sono contenuto: carattere (larghezza, peso, maiuscolo), colore d'accento, volti. Se il template c'è tutto e quelle firme mancano, il risultato è il template con i loro testi. Si corregge rimettendo le firme, non cambiando la struttura. Stesso giro: se la hero sfuma al nero su una pagina chiara, nasce una fascia nera che non sta in nessuna delle due fonti. Meglio un taglio netto con un velo locale dietro il testo.
+**Evidenza:** in un sito rifatto per un cliente, il giudizio ha trovato Archivo a larghezza 100 e peso 500 al posto del loro maiuscolo largo, 80 ritratti diventati soli nomi, il rosso d'accento usato solo nel focus, l'orologio del template in testata, lo stesso tramonto ripetuto tre volte in home.
+**Quando non vale:** quando il cliente chiede esplicitamente di lasciare la propria identità e prendere quella del template.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Una frenata si scrive come passaggio di peso in passi contati, mai come stato
+**Pattern:** «brakes hard over two short skidding steps: one heel planted ahead of her, then the other» chiede due appoggi. «Both feet on the ground» è uno stato fermo e chiama l'arresto in 1-3 f, il «corre poi sta immobile» che il cliente boccia.
+**Evidenza:** uno spot, confronto fra due versioni della stessa inquadratura; bocciatura da parte del direttore creativo del corpo che si ferma senza che lo si veda frenare. Non ancora provato su una generazione.
+**Quando non vale:** quando l'arresto di colpo è il gesto voluto (urto, presa).
+**Cliente/progetto:** generale
+
+## [2026-12-01] Riusare la testa di una sorgente come gesto chiesto dal cliente: prima si confrontano i verbi
+**Pattern:** prima di proporre il riuso di fotogrammi già girati come risposta a una richiesta del cliente, scrivo i verbi della sua frase e controllo che ciascuno sia in quadro. Un assestamento a mezzo busto, senza gambe né appoggi, non è «arriva fuori e si blocca»: messo al posto della frenata ridà il difetto che il cliente ha segnato.
+**Evidenza:** in uno spot, riuso della testa di un'inquadratura (i primi 14 fotogrammi): 4 f nel montato, 0,17 s, nessuno dei due verbi chiesti in quadro. Riuso bocciato in revisione.
+**Quando non vale:** quando la sorgente mostra davvero il gesto e manca solo la durata.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 - Il conto Higgsfield è condiviso fra gli agenti: il saldo non misura la spesa di un lavoro. Conto a mano partendo da `generate cost`.

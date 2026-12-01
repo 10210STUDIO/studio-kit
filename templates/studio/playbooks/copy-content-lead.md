@@ -74,6 +74,12 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** siti monolingua.
 **Cliente/progetto:** generale.
 
+## [2026-12-01] Testo storico che resta in pagina: si data con una riga ponte, non si riscrive
+**Pattern:** quando un testo vecchio del cliente (nota stampa di rilancio, «this year it returns») deve restare, il paragrafo nuovo in testa chiude la promessa con i fatti di oggi e dice per cosa era stato scritto il testo sotto («written for the relaunch»). Così il vecchio si legge come archivio. Prima si confrontano i fatti del paragrafo nuovo con quelli del testo sotto, perché un'etichetta sorella nel paragrafo nuovo contraddirebbe «alongside labels like…» nel vecchio.
+**Evidenza:** pagina About di un cliente; il direttore creativo leggeva la pagina come ferma all'anno del rilancio.
+**Quando non vale:** quando il cliente accetta di riscrivere il testo storico.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 ## [2026-10-29] Case study con il risultato ignoto: due versioni del "What moved"

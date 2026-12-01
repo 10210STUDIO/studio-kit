@@ -706,6 +706,27 @@ Cosa fare:
 **Quando non vale:** criteri il cui soggetto è proprio la zona scelta da ciascun file, per esempio una soglia sul muro di quel file.
 **Cliente/progetto:** generale.
 
+## [2026-12-01] QA ripreso da un'altra istanza: rileggi la bozza temporanea prima del riassunto, e i numeri delle prove li cerchi nei file, non nella traccia
+**Pattern:**
+- Il riassunto del lead dava come aperti due controlli (9:16 e movimento ridotto) che la bozza temporanea dell'altra istanza aveva già chiuso. Prima la bozza, poi la lista del lead.
+- La traccia salvata taglia le righe lunghe: i numeri di una prova (rete lenta) non c'erano più. Riesegui solo quella prova, con lo script dell'istanza precedente.
+- Il server locale dell'altra istanza può spegnersi tra due chiamate. Rilancialo su una porta nuova e verifica per md5 che serva lo staging da giudicare.
+- Un fatto vietato (anno, classifica) dentro un testo del cliente ripreso parola per parola non è un rilievo: confronta il paragrafo con l'inventario del sito attuale prima di segnalarlo.
+- La scrittura nella cartella del progetto è bloccata dall'hook: il rapporto va in una cartella temporanea e la copia la fa il lead.
+**Evidenza:** controllo di QA su un sito di un cliente. 9:16 e movimento ridotto erano già nella bozza. Slow 4G: traccia tagliata, rifatta in circa 20 s. Server sulla porta 4610 spento, rifatto su 4611. Pagina About: 9 paragrafi su 9 uguali all'inventario del sito attuale, compresi l'anno e la classifica.
+**Quando non vale:** se la bozza è più vecchia dell'ultimo cambio dello staging (md5 diverso): allora si rifà tutto.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] QA sulla sola differenza: senza la copia vecchia, invertila e controlla l'md5; un «sì» di security vale per l'md5 che ha visto
+**Pattern:**
+- Se nessuno ha conservato il file di prima, togli dal file nuovo la modifica dichiarata (sed) e confronta l'md5 con il manifesto vecchio. Se torna, hai la prova al byte che è cambiato solo quello. Hai anche la versione vecchia da servire accanto alla nuova, per un confronto ai pixel con le stesse impostazioni. Non confrontare con le catture del giro prima: lì cambiano emulazione e fotogramma del video.
+- Un link tolto da un blocco diviso da SplitText può cambiare l'altezza (qui −9 px a 390). Allinea dal fondo e guarda affiancato prima di chiamarla regressione.
+- «Security ha detto si carica» va letto sull'md5. Se la differenza tocca file dentro l'md5 o nel percorso di carico, il sì vecchio non copre il pacchetto nuovo, anche se le correzioni erano proprio le sue.
+- In una cattura `fullPage` scattata con lo scroll in fondo può comparire lo skip link. Prima di segnalarlo, leggi la sua posizione in pagina.
+**Evidenza:** differenza di un aggiornamento al sito di un cliente. Tolta la modifica, 3 file su 3 ridanno gli md5 della consegna precedente. A 1440 cambiava solo un riquadro di 63×20 px; a 390 tutto scendeva di 9 px, con contenuto identico. Il via libera di security era su un md5 diverso da quello del pacchetto, in cui era cambiato il modello di .htaccess. Lo skip link stava a −82 px. In circa 25 chiamate.
+**Quando non vale:** modifiche non invertibili con una sostituzione (file rigenerati, minificati).
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)
