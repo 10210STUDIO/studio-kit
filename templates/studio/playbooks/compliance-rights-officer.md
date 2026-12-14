@@ -470,6 +470,12 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** quando il cancello si cambia nello stesso giro.
 **Cliente/progetto:** generale (emerso su uno spot).
 
+## [2026-12-01] AI Act: da domani vietati i sistemi che generano contenuti sessuali non consensuali
+**Pattern:** Il nono divieto dell'AI Act, aggiunto con l'AI Omnibus, si applica dal 2 dicembre 2026. Colpisce i sistemi di AI che generano contenuti sessualmente espliciti o intimi non consensuali, o materiale pedopornografico, come le app di «nudificazione». Nel cancello di conformità va scritto come divieto assoluto: nessun generatore né flusso di lavoro dello studio deve permettere spogliazioni o contenuti intimi di persone reali.
+**Evidenza:** [P] https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai (letta il 2026-12-01): «Prohibition 9 was introduced as a part of the AI Omnibus and it is applicable from 02 December 2026.»
+**Quando non vale:** Il divieto riguarda i sistemi che producono quei contenuti, non i normali ritratti o la moda. Gli obblighi di trasparenza dell'art. 50 restano a parte, già nel playbook.
+**Cliente/progetto:** generale (manutenzione settimanale automatica, citazione verificata in codice)
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

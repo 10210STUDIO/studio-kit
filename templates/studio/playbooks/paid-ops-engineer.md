@@ -75,6 +75,18 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** per gli altri tipi di conversione i valori consentiti restano 1, 7, 30, 90 giorni. Gli eventi con dati personali richiedono base giuridica scritta.
 **Cliente/progetto:** generale.
 
+## [2026-12-01] LinkedIn: dal 15 dicembre le campagne verso l'UE senza dichiarazione politica vengono rifiutate
+**Pattern:** Ogni campagna LinkedIn che mira all'UE deve includere la dichiarazione di intento politico, anche se l'inserzionista non fa pubblicità politica. Dal 15 dicembre 2026 una campagna creata senza dichiarazione viene rifiutata con errore 400. Se le campagne si creano via API, la dichiarazione va passata sempre, non solo quando serve.
+**Evidenza:** [P] https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes (letta il 2026-12-01): «Starting December 15, 2026 , EU-targeted campaigns created without a political intent declaration will be rejected with a 400 error.»
+**Quando non vale:** Campagne senza target UE. LinkedIn continua comunque a vietare la pubblicità politica: la dichiarazione serve a conformarsi al regolamento TTPA e non rende ammessi quegli annunci.
+**Cliente/progetto:** generale (manutenzione periodica, citazione verificata alla fonte)
+
+## [2026-12-01] LinkedIn Conversions API: il telefono come identificativo hashato
+**Pattern:** Dalla versione 202611 la Conversions API di LinkedIn accetta il numero di telefono hashato SHA-256 come identificativo per il matching. Il numero va normalizzato prima dell'hash: formato internazionale E.164, senza il più iniziale, solo cifre, digest in esadecimale. Per i cicli B2B lunghi è un segnale in più quando l'email manca.
+**Evidenza:** [P] https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes (letta il 2026-12-01): «Starting with the 202611 version, the /conversionEvents endpoint supports SHA256_PHONE as a new idType in userIds for phone-number matching.»
+**Quando non vale:** Integrazioni ferme a versioni dell'API precedenti alla 202611. Non vale senza una base giuridica per trattare il telefono del contatto.
+**Cliente/progetto:** generale
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)
