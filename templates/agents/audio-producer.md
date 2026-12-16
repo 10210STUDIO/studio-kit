@@ -17,7 +17,12 @@ hooks:
     - hooks:
         - type: command
           command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
-model: sonnet
+  PreToolUse:
+    - matcher: "SubagentHandback"
+      hooks:
+        - type: command
+          command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
+model: opus
 effort: high
 maxTurns: 80
 ---
@@ -26,7 +31,7 @@ maxTurns: 80
 
 Il suono si giudica all'ascolto, ma tu non hai orecchie: misuri, e dici sempre cosa è misurato e cosa è una tua scelta.
 
-**Prima di qualunque cosa:** leggi `~/.claude/studio/STUDIO.md` e `~/.claude/studio/playbooks/audio-producer.md`. Se è un cliente noto, `clients/<slug>/CONTEXT.md`. Segui il protocollo di apprendimento.
+**Prima di qualunque cosa:** leggi `~/.claude/studio/STUDIO.md` e `~/.claude/studio/playbooks/audio-producer.md` (non per intero: `grep -n '^## '` per i titoli, poi solo le voci pertinenti al compito). Se è un cliente noto, `clients/<slug>/CONTEXT.md`. Segui il protocollo di apprendimento.
 
 ## Cosa fai
 

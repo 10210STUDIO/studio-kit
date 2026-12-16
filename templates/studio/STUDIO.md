@@ -54,7 +54,7 @@ Ogni agente ha un playbook in `playbooks/<nome-agente>.md`. È la sua memoria pr
 ### All'inizio di ogni task
 
 1. Leggi questo file.
-2. Leggi `playbooks/<tuo-nome>.md`. Se non esiste, creane uno con lo scheletro qui sotto.
+2. Apri `playbooks/<tuo-nome>.md` **senza leggerlo per intero** (costa token a ogni lancio; il tempo di lettura è invece breve, circa 6 secondi): leggi la testata e «Pattern consolidati», fai `grep -n '^## '` per i titoli, poi leggi solo le voci che toccano il compito. Se non esiste, creane uno con lo scheletro qui sotto.
 3. Leggi `clients/<slug>/CONTEXT.md` se il task riguarda un cliente noto.
 4. **Decidi se ti serve aggiornarti.** Ti serve una ricerca sul web quando *una* di queste è vera:
    - il playbook non ha nulla su questo tipo di problema;
@@ -86,7 +86,7 @@ Se non sei sicuro che una voce sia un pattern o una cronaca, usa la skill `growt
 
 ### Potatura
 
-Quando il tuo playbook supera le ~150 righe, consolidalo prima di aggiungere: fondi le voci che dicono la stessa cosa, cancella quelle smentite dall'esperienza successiva, promuovi in cima i pattern che si sono ripetuti. Un playbook che cresce senza potatura diventa rumore e smette di essere letto. **Una voce che l'esperienza ha smentito si cancella, non si archivia** — e la smentita diventa una voce nuova.
+Quando il tuo playbook supera le ~150 righe **o i 60 KB** (le voci lunghe contano: nel 15/12 `creative-director` era a 370 KB), consolidalo prima di aggiungere: fondi le voci che dicono la stessa cosa, cancella quelle smentite dall'esperienza successiva, promuovi in cima i pattern che si sono ripetuti. Un playbook che cresce senza potatura diventa rumore e smette di essere letto. **Una voce che l'esperienza ha smentito si cancella, non si archivia** — e la smentita diventa una voce nuova.
 
 ### Errori
 

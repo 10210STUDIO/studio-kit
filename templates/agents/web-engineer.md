@@ -8,11 +8,15 @@ hooks:
         - type: command
           command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
   PreToolUse:
+    - matcher: "SubagentHandback"
+      hooks:
+        - type: command
+          command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
     - matcher: "Bash|Write|Edit"
       hooks:
         - type: command
           command: "python3 ~/.claude/studio/hooks/deploy-con-qa.py"
-model: sonnet
+model: opus
 effort: high
 maxTurns: 70
 ---

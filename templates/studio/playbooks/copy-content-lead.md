@@ -80,6 +80,24 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** quando il cliente accetta di riscrivere il testo storico.
 **Cliente/progetto:** generale.
 
+## [2026-12-10] Nome coniato da un'altra lingua: tre controlli prima di scriverne la pagina
+**Pattern:** (1) la frase del nome parte dalle radici e dice «non è una parola del vocabolario», mai «X è…»; (2) si cerca l'omofono nella lingua d'origine (per esempio una parola giapponese con la stessa lettura) e la parola volgare vicina nella lettura a freddo inglese (il nome o una sua variante che richiama una parola scurrile o sgradevole), e si fanno provare per prime ai madrelingua; (3) dal materiale del cliente si tolgono i legami con marchi anteriori (per esempio un termine che rimanda a una categoria di prodotto in cui lo stesso nome è già registrato da altri). Per il «tu» in FR e DE: infinito nelle istruzioni, frasi nominali nelle tagline, così la scelta tu/vous e du/Sie resta solo sui testi lunghi.
+**Evidenza:** nessuna ancora: proposte per un cliente, in attesa dei madrelingua.
+**Quando non vale:** nomi senza radici straniere dichiarate.
+**Cliente/progetto:** generale. Corollario del 10/12 (nome formato dalle iniziali dei soci): la narrazione è il fatto del registro e nient'altro; la pagina risponde all'obiezione «è un refuso?» e lascia che la lista dei cognomi la spieghi. Se a voce il nome può coincidere con una parola comune registrata da altri, la guida di pronuncia non scrive quella parola. La pronuncia si chiede ai titolari prima di scrivere la guida, e non si deduce dal rischio: avevo proposto «Una sillaba.», ma i soci lo pronunciano in due sillabe (conferma dei titolari, 10/12), e la riga della guida è stata corretta di conseguenza. Ogni fatto sulle persone (ruoli, parentele, ordine delle lettere, consenso al cognome in pagina) resta segnaposto fino alla conferma di ciascuno. Corollario del 10/12 (nome che è una parola di dizionario): una guida di pronuncia sposta la lettura del pubblico, non il confronto fonetico fra marchi dell'esaminatore (la somiglianza con un marchio anteriore dal suono vicino resta), e va detto ai soci. Nei deck che mettono a confronto direzioni, prima di usare le lettere A/B si controlla come erano assegnate nei deck già visti dal cliente; se cambiano, ci vuole un sottotitolo con un nome.
+
+## [2026-12-10] Quando cambia l'artefatto mostrato, i numeri della didascalia cambiano padrone
+**Pattern:** se una direzione passa dal ridisegno dello studio al carattere vero (o il contrario), ogni dato in pagina si ricontrolla su quale dei due è misurato: larghezza, «regge a 6 mm», dicitura. Una frase vera sul ridisegno diventa falsa sotto la cattura del font.
+**Evidenza:** un cliente, presentazione di marca. Il «2,40 × CH» e il «a 6 mm reggono tutte e due» di una versione precedente erano misurati sul ridisegno dello studio (tratto 86). Il tester del font vero dà 2,22 e un tratto di circa 49, sotto la soglia di 75.
+**Quando non vale:** quando in pagina c'è un solo artefatto e non cambia fra le versioni.
+**Cliente/progetto:** generale. Corollario del 10/12 (concept con un campo vietato): quando il concept esclude un campo (suono, rumore), si rileggono le righe già scritte cercando i sinonimi impliciti, non solo le parole vietate. «Qualcosa resta nell'aria» dopo un colpo è suono, anche senza la parola. Allo stesso modo un messaggio del CD («la macchina sì») si riscrive se promette una prestazione che lo studio non ha.
+
+## [2026-12-14] Testi «autoreferenziali»: conta i soggetti grammaticali, anche nella tesi del CD
+**Pattern:** quando il cliente boccia i testi perché «il nome parla di sé», si fa la lista dei soggetti grammaticali di ogni titolo e riga. Quelli che hanno per soggetto il nome o la marca («Un nome proprio», «Serve scriverlo bene», «Il nome è esatto») si riscrivono su una cosa, un gesto, un luogo o chi usa l’oggetto. Lo stesso controllo vale per la tesi del CD, che spesso ha lo stesso difetto. Se il brand non ha mai parlato, la fonte di voce è il testo del moodboard del cliente (titoli col punto, elenchi di materie, frasi in due tempi), tolte le parole che sono claim.
+**Evidenza:** i testi di un nuovo brand per un cliente. Il titolare dello studio: «"Un nome proprio" non vuol dire nulla ed è troppo autoreferenziato». La tesi del CD («Il nome è esatto. La vita intorno, no.») sostituiva il prodotto della riga del moodboard con il nome. Proposta «Lo stesso gesto. Mai la stessa mattina.», in attesa del giudizio del CD e del titolare dello studio.
+**Quando non vale:** pagine che devono presentare il nome (pronuncia, deposito). Lì il nome è il soggetto per forza, ma la riga resta concreta (un sorso, non «un nome»).
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 ## [2026-10-29] Case study con il risultato ignoto: due versioni del "What moved"

@@ -727,6 +727,320 @@ Cosa fare:
 **Quando non vale:** modifiche non invertibili con una sostituzione (file rigenerati, minificati).
 **Cliente/progetto:** generale.
 
+## [2026-12-15] Logo «non più tagliato»: la correzione si prova sui rapporti d'aspetto, non sulle larghezze
+**Pattern:** quando un logo in testa è corretto con `object-fit: cover` più `max-height` in `svh`/`vh` dentro un `@media (min-width: …)`, la verifica per larghezze (verticale 768-1000) passa, ma i telefoni in orizzontale (780-932 × 360-430) entrano nella stessa media query con poca altezza e il box diventa molto più largo del viewBox. Fai una spazzata di viewport per rapporto (orizzontale da telefono, 1366×768, 1920×1080, ultrawide), fai la cattura del solo `img` e conta i pixel del glifo sulla prima e sull'ultima riga: più di 0 sulla prima vuol dire un tratto tagliato. Confronta il rapporto del box con quello del viewBox: se è uguale, non c'è taglio.
+**Evidenza:** su un sito, dopo la correzione del logo in testa, 15/12. A 768-1000 in verticale il rapporto è 2,33 = viewBox, nessun taglio. Da 780×360 a 932×430 il box è 3,28 e la cima di una lettera perde 35-39 px; a 2560×1080 ne perde 115. In circa 25 chiamate.
+**Quando non vale:** loghi con `object-fit: contain` su un fondo pieno, o box a rapporto fisso.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Tavole AI «senza testo» rifatte in locale dopo il giudizio: le didascalie chieste finiscono nel nulla, e il parere resta sugli md5 vecchi
+**Pattern:** quando il direttore creativo e la compliance chiedono didascalie («da progettare», «gancio non conforme») su tavole che per regola non portano testo, cerca con grep dove sono finite: spesso solo nel giudizio. Se non sono né sulla tavola né in un testo d'invio, chi decide vede un'immagine che dice più di quanto vale (un fianco bicolore sembra «fatto», una maglia vietata sembra scelta). Poi confronta gli md5 del parere con i finali: se il parere li cita e i finali sono cambiati, rileggi ogni elemento che il parere aveva approvato per nome. Qui l'etichetta di una tavola era passata «su fondino scuro»; dopo il ritaglio è diventata nera senza fondino a cavallo del bordo della macchina, al 4,84:1 sul 5° percentile. Nei compositi con un campo ricolorato, ricava il bordo destro e quello sinistro della maschera riga per riga e cerca i salti, poi guarda il bordo intero a 3×: un dente di 2-3 px non si vede a 1×, ma a 2× sì.
+**Evidenza:** render concept per un cliente, 14/12: le didascalie chieste dal direttore creativo erano solo nel suo giudizio; la riga del gancio chiesta dalla compliance stava solo nel registro; il parere di compliance citava i 7 file superati; due tavole avevano un dente a y ≈ 1645, x ≈ 2116 sul bordo destro del campo. In circa 20 chiamate.
+**Quando non vale:** tavole che portano la didascalia nella composizione; pareri ridati sugli md5 nuovi.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Dicitura allungata da un parere: l'assert sulla stringa passa, l'a capo no
+**Pattern:** quando compliance allunga una formula ripetuta (dicitura, etichetta), il build di solito cambia la costante e aggiunge un assert sulla stringa. L'assert non vede dove va a capo. Elenca ogni occorrenza dal livello testo (`pdftotext -layout` per pagina) e cerca le righe con una sola parola. Poi guarda nel build quali occorrenze usano la variante con a capo forzato e quali la costante nuda. L'orfano sta in quelle nude con una colonna più stretta della formula. Prima di segnalare corpi diversi delle etichette AI, rileggi la regola di compliance: può volerli diversi (volto/non volto).
+**Evidenza:** deck per un cliente, 14/12: «definitivo» da solo alla slide 10. Era l'unica occorrenza senza la variante con a capo forzato, in una colonna da ~850 px; le altre 7 erano a posto. Un rilievo del QA sui corpi diversi (16/11 px) era in realtà la regola stabilita da un parere di compliance. Circa 30 chiamate.
+**Quando non vale:** formule su una riga sola per costruzione (testo in PNG a misura fissa).
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Deck con testi a due numerazioni: ogni «slide N» si rilegge sul PDF, e il «build schiarisce?» si prova con pdfimages
+**Pattern:**
+- Prima di tutto leggi i giudizi del CD e di compliance sullo stesso md5. Se hanno bloccanti aperti, l'esito è già BLOCCATO. Usa il tempo per quello che non hanno guardato: rimandi, coerenza con l'appendice e copertura.
+- Se i testi dichiarano due numerazioni (per esempio un copy con una «20b» e un impaginato +1), cerca nei testi e nel PDF ogni «slide N» e «slide N–M» e confrontali con i titoli veri.
+- Una riga di «sequenza» impaginata come testate numerate con filetto sembra il titolo delle colonne sotto. Controlla che ogni testata abbia sopra il suo blocco.
+- I contenuti spostati dentro tavole raster (pack, legende) non sono nel livello testo. Contali come illeggibili su portatile se sono sotto i 12 px a 1440.
+- Per «il build schiarisce la foto?»: estrai l'immagine con `pdfimages` e allineala al master (scala sull'altezza, poi scorri x). Se lo scarto medio è di circa 4-5 livelli e la L* è uguale, il colore viene dal taglio del master, non dal build.
+- Al giro dopo, se il copy dice «rimandi aggiornati al PDF», confronta il numero nei testi con quello stampato. Cerca anche nel build una funzione che rinumera (`ref()`, una mappa vecchio→nuovo). Se il copy è già passato ai numeri del PDF, il build li sposta una seconda volta, e un assert scritto sul numero vecchio passa lo stesso. Un rimando si prova sul testo stampato, cioè sul titolo della pagina a cui porta, non sulla mappa.
+
+**Evidenza:** un deck per un cliente, secondo giro. I testi dicevano «slide 15», il PDF «slide 16» (Tipografia invece di Colore), perché `ref()` portava il 15 del copy aggiornato al 16. L'assert sull'indice vecchio era verde. Circa 25 chiamate.
+**Evidenza del primo giro:** stesso deck. Una slide scriveva «slide 18–27» (numerazione del copy), ma nel PDF l'ultima sezione era la 28 e restava fuori. In un'altra slide le quattro testate 01–04 stavano sopra tre blocchi che non corrispondevano. In una foto il capo d'abbigliamento aveva L* 57,1 sia nel master sia nel PDF, con il taglio da x ≈ 425. Circa 35 chiamate.
+**Quando non vale:** testi e impaginato con una sola numerazione, generata dallo stesso script.
+**Cliente/progetto:** generale
+
+## [2026-12-14] Secondo giro di una pulizia: «sono copie vecchie» si prova per misura poi md5, e la sola lettura si cerca nei cancelli
+**Pattern:** quando chi esegue esclude dalla protezione dei file perché «sono versioni vecchie», raccogli le misure dei file online e dei loro sorgenti (la cartella di build, quella dei file statici e quella degli asset, escluse le cartelle di servizio), filtra gli elenchi per misura e calcola l'md5 solo di quelli. Così confronti in un minuto migliaia di file senza fare l'hash di decine di GB. Una copia identica che esce dal Mac non è un rischio, se almeno una copia online resta fuori dagli elenchi: in quel caso si corregge la frase, non l'elenco. Per le cartelle in sola lettura, cerca `chmod 444|a-w` negli script dei cancelli e «sola lettura» nella storia: se viene da una regola di compliance, non si sblocca senza compliance, e le cifre promesse al cliente vanno tolte.
+**Evidenza:** pulizia di uno studio, secondo giro. 141 copie su 271 con i nomi dei file di un sito (0,71 GB) erano identiche ai file online, che restano in 4 copie. Una cartella di file riservati era sigillata da uno degli script dei cancelli; un'altra serie di cartelle l'aveva archiviata il lead in sola lettura. Valevano 1,8 GB dei 42,4 promessi. In circa 30 chiamate.
+**Quando non vale:** quando gli elenchi escludono già per md5 i file uguali a quelli online.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Calendario con «se non siamo pronti, slitta tutto di N giorni»: rifai il calendario slittato e rileggi ogni condizione legata a una data
+**Pattern:** md5, giorni della settimana e didascalie si controllano con uno script in poche chiamate. Il difetto vero sta nelle regole di riserva: ricalcola le date con lo slittamento applicato e confronta ogni condizione che dipende da una data (ok al rischio «solo dicembre», giorni esclusi, scadenze delle domande al cliente, consegne di file, verifiche «la sera prima»). Un post che slittando cambia mese esce da un'accettazione del rischio legata al mese. Controlla anche le righe «solo se il cliente vuole vederlo» contro il giudizio del CD: una frase condizionale può annullare un «si prepara» del CD.
+**Evidenza:** un calendario social, 14/12. 26 md5 su 26 giusti e 21 date su 21 giuste, ma con lo slittamento di una settimana un post con volti, ok solo per dicembre, passava al 5/1, fuori dalla domanda di accettazione del rischio posta al cliente, e il post del 30/12 cadeva sul 6/1, che è escluso. Tutto in circa 20 chiamate.
+**Quando non vale:** calendari senza regole di slittamento né condizioni legate al mese.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Cartella «solo i finali» fatta di link: apri i link a cartella, e la dichiarazione AI si confronta con i crediti del live
+**Pattern:** in una raccolta di finali fatta di link simbolici, i link a una cartella intera (per esempio uno store o «tutti i formati») sono il punto dove entrano cose escluse. Apri l'indice di quella cartella e leggi cosa contiene: il nome dato al link dice cosa pensava l'autore, non cosa c'è dentro. Poi controlla la riga sull'AI di ogni gruppo contro i crediti del live, pagina per pagina: «le foto di A, B, C sono AI», detto senza nominare i casi, fa leggere «i casi no». Per «è online» con Astro: l'md5 del sorgente non si trova sul live, perché online c'è solo il derivato. La catena si chiude in due passi: (1) il nome con hash del live (`nome.HASH`) è presente nella `dist` del worktree della build; (2) l'md5 del link è uguale al sorgente del worktree. Bastano le pagine della sitemap più una 404, scaricando solo i file che non sono webp o avif.
+**Evidenza:** raccolta di asset di uno studio, 14/12. Un link presentato come campione locale di uno store portava allo store completo di una rivista: sei copertine e il prezzo, mentre lo stesso LEGGIMI escludeva le copertine. Il LEGGIMI non dichiarava l'AI per un progetto che sul live la dichiara nei crediti, né per i film. Il controllo di 118 link su 118 si è chiuso in circa 30 chiamate.
+**Quando non vale:** raccolte di sole copie di file singoli; siti senza trasformazione delle immagini (lì basta l'md5 diretto).
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Deck rifatto con «sono cambiate solo le pagine X»: l'elenco si prova con la diff, e «un altro giudizio?» si decide per md5 delle immagini
+**Pattern:** non fidarti dell'elenco delle pagine cambiate che dà il lead. Fai la diff dei pixel di ogni anteprima contro il backup del build che i giudizi a monte hanno visto (verifica l'md5 nel loro file), con soglia 16 e fasce di riga. Per decidere se il CD deve guardare di nuovo, estrai con `pdfimages -f N -l N` le immagini incorporate da vecchio e nuovo: md5 uguale = foto invariata. Se l'md5 è diverso, prova se la nuova è un ritaglio della vecchia (cerca lo scostamento verticale con lo scarto minimo; uno scarto di circa 0,5 livelli è solo ricodifica). Controlla anche le pagine in cui i testi e il PDF divergono: se il PDF tiene la forma più prudente, già approvata da compliance, si corregge la nota, non il build.
+**Evidenza:** deck di un cliente: il brief elencava 9 pagine, la diff ne ha trovate 12 (3 in più, rifiniture del CD). La copertina aveva 3 immagini su 3 con md5 identico; un'altra pagina aveva 4 celle tagliate di 24 px dallo stesso composito. Una versione precedente dei testi chiedeva una sola dicitura di marchio su quella pagina, il PDF ne aveva tre: era la forma approvata da un parere di compliance.
+**Quando non vale:** build senza un backup del precedente; giudizi a monte che non citano un md5.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Rapporto a metà ereditato: completa leggendo i file, e misura i comandi col colpo, non col rettangolo
+**Pattern:**
+- Se ti arriva un rapporto a metà da istanze fermate, leggi prima i log già finiti (cercando «FINE») e guarda le png a 1×. Non rilanciare i banchi. Scrivi nel file dopo ogni sezione, non solo alla fine.
+- Una griglia di `elementFromPoint` sul film segnala come «coperto» anche il mezzo pixel di confine quando l'altezza non è intera (es. 430 × 1,25 = 537,5). Prima di scriverlo come rilievo, confronta i due bordi e guarda cosa c'è nel film su quella fila.
+- Per un comando nuovo dentro un banco di fermi già validato, copia il banco con `sed` e aggiungi solo un campionatore rAF del comando (opacità effettiva, visibility, pointer-events, posizione, etichetta). Così la regola vecchia resta confrontabile.
+- La misura di un bersaglio tattile si fa contando i punti colpiti con `elementFromPoint` nel suo rettangolo. Un `clip-path` sul genitore lo taglia senza cambiare il `getBoundingClientRect`.
+**Evidenza:** uno spot da telefono su un sito, 10/12. La barra dello spot risultava a y 537 solo a 430: era il confine a 537,5. Pausa nuova a opacità 1 in 8604 campioni WebKit. Pausa dello spot larga 44 px nel rettangolo, ma colpibile solo per 36 (81,8%, ultimo x 381,5). In circa 45 chiamate.
+**Quando non vale:** elementi senza `clip-path` né sovrapposizioni, dove il rettangolo basta.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Un «g?» sul live (video non in pausa che non avanza) si salda col controllo negativo nello stesso giro, non coi rilanci
+**Pattern:**
+- Sul live, il banco di stato dei video (avanza ≥ 0,3 s in 1,5 s) dà `g?` dove la rete fa caricare: al primo avvio di un 16:9 pesante o di uno spot. Il rilancio da solo sposta il `g?` su un altro passo, quindi non chiude il caso. Quello che lo chiude è far girare, nello stesso momento, la pagina di prima servita da una route, salvando i ct grezzi del passo. Se anche la pagina di prima resta ferma, il carico non c'entra. Poi un giro pulito.
+- Il Write nella cartella di lavoro è bloccato anche quando il brief dice «il file esiste con STATO IN CORSO»: scrivi subito in una cartella temporanea.
+- Nella shell dell'agente un `sleep` sopra i ~120 s finisce in background, e l'output arriva in un file a parte. Per aspettare una coda, usa `sleep` ≤ 115.
+**Evidenza:** live della home e della pagina dei lavori di un sito, 9/12. WebKit 1512: `g?` al passo 1 nella versione inglese due volte, e in quella italiana una volta al passo 11 e una al passo 1. Sulla pagina di prima ct 5,25 → 5,25, sulla nuova 5,25 → 5,67 nello stesso giro. Al terzo giro 12 passi su 12 uguali. In circa 45 chiamate.
+**Quando non vale:** pacchetti che cambiano i media o lo script dei video: lì la route sull'HTML non basta e servono anche gli asset di prima.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Fermo «a metà sfumatura» sul live via proxy: taglia sul buffer (BE), non sul film (CT), e metti un tetto a muro al banco
+**Pattern:**
+- Sul live con la rete variabile, un taglio agganciato a `currentTime` (CT) o al tempo da un evento (AT) lascia correre il film per tutto il buffer già scaricato. Nei giri lenti erano 4-5 s, e il fermo cadeva a uscite finite. Il taglio su `buffered.end` (BE = istante voluto) ferma il film entro circa 0,3-0,4 s da lì, con la rete lenta o veloce.
+- Il ciclo del banco che salta i campioni nulli (`if (!s) continue`) prima del controllo del tetto può non finire mai. Metti un tetto a muro (`Date.now()`) in testa al ciclo, e lancia ogni giro sotto `perl -e 'alarm(shift);exec(@ARGV)' N`, così un giro bloccato non ferma la coda.
+- I giri sul live vanno in coda, uno alla volta. La `pause` senza input di WebKit si presenta anche in un giro da solo: si annulla e si rifà, non si conta.
+- I fermi naturali del rallentamento (180 KB/s contro un file da circa 470 KB/s) danno casi «a metà» gratis: leggi tutti i tratti del giro, non solo quello del taglio.
+**Evidenza:** live di un sito, 9/12, rete a circa 440 KB/s. Con CT=10,9 il film ha corso fino a 16,49 (buffer a 15,25 al taglio); con BE=11,3 si è fermato a 12,11, con la tagline a 0,746. Un giro a 1440 bloccato per 16 minuti senza uscire. La barra a metà a 1440 è venuta da un fermo naturale. In circa 37 chiamate.
+**Quando non vale:** media serviti in locale, dove il buffer è subito pieno e BE scatta all'inizio.
+**Cliente/progetto:** generale (nato su un sito).
+
+## [2026-12-09] Live dopo un carico: la prova al pixel si fa in WebKit, e i cicli di shell si lanciano in bash
+**Pattern:**
+- Le catture «live dopo» si confrontano con quelle del pacchetto, «live prima» e «nuovo locale». In Chromium due catture dello stesso live differiscono sulle immagini grandi (scarto massimo 11-21, decodifica instabile), quindi lì 0 pixel non si ottiene. In WebKit live dopo = nuovo locale dà 0: è quella la prova al pixel.
+- Nella shell dell'agente (zsh) `echo ====` fallisce (espansione `=`) e `set -- $pair` non divide le parole: il ciclo gira con argomenti vuoti, e un confronto fra stringhe vuote stampa «OK». Lancia i cicli con `bash -c '…'`, e controlla che ogni riga abbia `http=200` prima di contarla.
+**Evidenza:** live di una sezione portfolio di un sito. WebKit 4 casi su 4 a 0 pixel; Chromium da 43649 a 94753 px sulle immagini dei manifesti, anche fra live prima e live dopo. Il primo ciclo del campione in zsh ha dato 14 righe «http=000 … OK» false.
+**Quando non vale:** pagine con video in autoplay a vista nella cattura: lì neanche WebKit dà 0 senza `seeked`.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Link sostituito da un div cliccabile: modificatori con keyboard.down, Tab di WebKit con Alt, e catture live/ref/nuovo a triangolo
+**Pattern:**
+- In Playwright `page.mouse.click(x, y, {modifiers})` ignora `modifiers` senza dare errore: Cmd, Ctrl e Maiusc diventano un clic semplice, e la ref e il nuovo «navigano» tutti e due. Usa `keyboard.down(k)`, poi `mouse.click`, poi `keyboard.up(k)`, oppure `locator.click({modifiers})`. Per dire «nuova finestra, non un popup» leggi `toolbar.visible` nella pagina nuova.
+- In WebKit il Tab da solo non va sui link (1 fermo su 19): la sequenza va presa con `Alt+Tab` e confrontata con la ref sullo stesso motore.
+- «Layout invariato rispetto al live» si prova con tre catture (live, ref locale, nuovo locale). Nuovo contro ref = 0 dice che il cambio non tocca niente. Le differenze fra live e locale, se sono uguali in live/ref e in live/nuovo, vengono dall'ambiente.
+- Uno `<script>` messo in una pagina Astro fuori dal layout esce dopo `</html>`. Funziona, ma è HTML non valido: è un rilievo basso, non di accessibilità.
+- Gli errori di console si raccolgono anche dopo la navigazione che il clic provoca, e vanno confrontati con la ref.
+**Evidenza:** una pagina di portfolio di un sito, 9/12. Al primo giro i modificatori risultavano tutti uguali (falso). Al secondo giro i risultati erano Cmd, Maiusc e tasto centrale uguali alla ref e Ctrl migliore in WebKit. Nuovo contro ref: 0 pixel in 7 casi su 8. Live/ref e live/nuovo identici sulle immagini di un progetto. `pageerror` ViewTransition anche sulla ref. In circa 22 chiamate.
+**Quando non vale:** prove con link veri e `locator.click`, che i modificatori li passa.
+**Cliente/progetto:** generale (nato su un sito).
+
+## [2026-12-09] «Fermo senza ripresa»: proxy che tiene aperta la risposta, input contato come lo conta il codice, e fuoco del tocco controllato
+**Pattern:**
+- Per un film che non riparte più, il proxy al taglio smette di scrivere sulla risposta in corso (`x.pause()` senza `resume`) e non risponde alle nuove richieste di mp4. Conta le richieste dopo il taglio: se sono 0, nessun ricaricamento è stato provato. Così non arriva mai `error`: un errore di rete vero è un caso diverso, da dichiarare non verificato.
+- «Un pointermove di N px»: leggi come il codice conta il movimento. Se il primo move fissa solo il punto (`ax` NaN), servono due `mouse.move` e l'input della prova è il secondo. Con uno solo la misura parte da un evento che la pagina ignora.
+- Il tocco su una «zona neutra» può spostare il fuoco (sul video era `MAIN`). Prima di attribuire alla regola i testi che restano su, controlla dove va il fuoco con una sonda: un fuoco dentro l'apertura terrebbe i testi su per un'altra ragione.
+- Quando il fermo cade a metà di una sfumatura, i controlli «entro 1 s pieno» e «resta pieno 30 s» si provano con mutazioni sulle righe vere (ritorno congelato, ritorno lento, risfumatura): devono dare KO.
+**Evidenza:** home di un sito in produzione, 9/12. WebKit 1440 EN e 390 IT con la tagline congelata a 0,60 e 0,25 per 60 s: ritorno pieno a 557-560 ms, pieno per 31 s, 0 richieste dopo il taglio. Chromium di confronto uguale. Mutazioni 10/10 KO. In circa 18 chiamate.
+**Quando non vale:** fermi con chiusura della connessione o errore del media, dove il player può ricaricare.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] QA del live con banchi locali riusati: le prove di rete passano da un proxy sul live, e ogni controllo testuale si legge per lingua
+**Pattern:**
+- Un banco che rallenta i video da un server locale si porta sul live cambiando solo `srv` in un proxy (`https.get` sul dominio, Range passato, solo i video rallentati con pause/resume). I byte sono quelli del live e la regola resta la stessa. Va dichiarato come «simulato via proxy», non come prova sul dominio.
+- Uno script nato in EN e rilanciato in IT con `lang` da env dà falsi KO su ogni etichetta scritta a mano. Prima di contare i KO, filtra quelli in cui l'unico campo diverso è l'etichetta.
+- Per dire «la riga X c'è ed è visibile», parti dal nodo di testo (TreeWalker) e risali gli antenati per opacità e display. Cercare un elemento foglia dà falsi KO quando la riga contiene link o `<br>`.
+- Un KO isolato di «non partito entro 15 s» sul live si rilancia da solo prima di scriverlo. Nel rapporto resta come informativo.
+**Evidenza:** live dei ritocchi della home di un sito, 9/12. Prova di rallentamento via proxy: 2 giri ok più il caso negativo KO. In IT 6 KO, tutti di etichetta. Riga AI: 32 falsi KO con la foglia, 16 su 16 ok col nodo di testo. WebKit 1440: ct 0 al primo giro, ok al secondo. In 39 chiamate.
+**Quando non vale:** prove in cui conta la latenza del dominio vero (CDN, cache), perché il proxy la cambia.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] «Fermo» misurato con currentTime nel rAF: in WebKit la fine del tratto arriva 1-4 fotogrammi dopo il riavvio vero
+**Pattern:**
+- In un tratto «senza avanzamento» definito su `currentTime` letto nel rAF, gli ultimi 0-70 ms possono contenere un movimento che è già la ripresa. Il video è ripartito, la pagina l'ha visto col suo controllo, il campionatore no. Prima di chiamare difetto un movimento «a fine fermo», stampa la linea del tempo degli ultimi 100 ms. Se la prima riga che avanza salta di 2-3 fotogrammi, il riavvio vero è quella riga meno il salto. Calcola l'esito anche col tratto tagliato lì.
+- Una soglia di «residuo nel fermo» fissata su un massimo (max − min) senza aver guardato *dove* cade nel tratto può misurare questo artefatto. Salva sempre le righe grezze di ogni giro: senza, il numero non si può più rileggere.
+- Una misura nuova si prova con mutazioni sintetiche sulle righe vere: una per punto della regola, ognuna deve dare il suo KO. Aggiungi una mutazione sotto soglia, che non deve dare KO. Se la regola ha un tetto al taglio, gonfia il salto e spostaci dentro una caduta: con il tetto deve dare KO.
+- Prima di rileggere con una regola nuova, ricalcola la regola vecchia con il tuo script e confrontala con l'esito salvato, giro per giro. Se coincide, la rilettura parte dagli stessi dati e dagli stessi input.
+- Quando qualcuno tara un tetto sui salti, misura il salto in tutti i tratti, non solo in quelli che hanno dato KO: i tratti brevi «a riposo» possono saltare di più.
+**Evidenza:** home page di un sito, 8 giri WebKit con fermo provocato. Rilettura con il tetto di 150 ms proposto dal direttore creativo: 8 giri su 8, un giro KO sul punto 3 (0,0338), 11 mutazioni su 11, la regola precedente riprodotta 8 su 8 sui dati salvati. Il tetto era stato tarato su salti di 96-99 ms, ma nei tratti brevi il salto arriva a 106,5 ms. In circa 12 chiamate. Punto 4 della regola proposta KO in 3 giri su 8 (velo 0,009-0,026), tutto negli ultimi 0-68 ms. `currentTime` saltava poi di +0,096-0,099 s, e la sfumatura ripartiva 46-81 ms dopo il riavvio ricavato. Col taglio al riavvio: 8 su 8. Gli «oltre 0,02» della regola vecchia erano lo stesso artefatto.
+**Quando non vale:** misure fatte con `requestVideoFrameCallback` (`mediaTime` del fotogramma presentato), che non ha questo ritardo.
+**Cliente/progetto:** generale (nato su un sito).
+
+## [2026-12-09] Controlli «X non copre Y» e «mai nero»: prima il controllo positivo, poi il fotogramma sorgente
+**Pattern:**
+- Un controllo di sovrapposizione su un elemento che si nasconde può dare 0 anche se non è in grado di vedere niente. Rifai lo stesso giro di scroll forzando l'elemento a vista (`hidden=false`, misuri, poi lo rimetti com'era) e conta dove *coprirebbe*. Il controllo vale solo se quelle posizioni coincidono con quelle in cui l'elemento è nascosto. Quando il codice si aggiorna in rAF, misura dopo 2 rAF. Aggiungi anche una prova con una rotella vera, registrando ogni fotogramma.
+- Un KO «luminanza sotto soglia = nero» su un video va confrontato con il fotogramma del file sorgente allo stesso `ct` (ffmpeg, stesso ritaglio) e guardato in cattura, prima di chiamarlo difetto. Se il KO c'è anche sulla base, è quasi sempre una scena buia.
+**Evidenza:** ritocchi alla home di un sito, revisione del 9/12. A 1440, il comando forzato a vista avrebbe coperto un'etichetta del video in 21 posizioni (fino a 168 px²), tutte con il comando nascosto. Con la rotella: 16 casi su 16 a 0 e 0 fotogrammi su circa 185. La nota del 7/12 «copre 12 px» era una lettura presa prima del `sync()`. La «luminanza 7,2» a 390 corrispondeva a 10,2 sul sorgente a 1,0 s: una figura scura davanti alla camera, con valori fino a 165.
+**Quando non vale:** con elementi che si nascondono con opacità o transizioni. Lì «a vista» va forzato sullo stile calcolato, non su `hidden`.
+**Cliente/progetto:** generale (nato su un sito).
+
+## [2026-12-08] QA del live di un pacchetto già approvato: riusa lo script delle catture e confronta al pixel, poi prova gli altri video se cambia un bundle condiviso
+**Pattern:**
+- Se il pacchetto ha uno script di catture con la base come argomento, rilancialo sul live e confronta i png con quelli del pacchetto (differenza massima per pixel). Uno stato del video fermo con `seeked` sullo stesso file dà 0: è la prova più forte che «online c'è quello che ho approvato», più delle misure.
+- Quando cambia il layout di base o il modulo JS che gestisce i video, prova anche i video che il pacchetto non tocca (hero, lavori, pagine caso). Una rotella a passi fissi con campionamento periodico ha dato «1 video su 4 partito» in EN e «4 su 4» in IT su tutti e due i motori: era un artefatto. Usa uno scroll a rotella mirato a ogni video (fino a |Δ| < 50 px, poi 2,5 s di attesa). Fai il controllo negativo con l'HTML di prima via route: qui funziona anche con JS cambiato, perché gli asset compilati vecchi di Astro restano online (quelli che il carico segna come rimasti).
+- Se lo script di carico viene lanciato due volte (a vuoto, poi con conferma), nella cartella delle copie del live precedente ci sono due copie. Verifica per md5 quella indicata come ultima contro l'elenco dei file online e di quelli rimasti, e che l'altra sia identica.
+**Evidenza:** uno spot, live dell'8/12: 20/20 png con differenza massima 0. Pagine caso e home 4/4 e 6/6 video partiti, nuovo uguale a prima. Le due copie del live precedente identiche. In circa 35 chiamate.
+**Quando non vale:** carichi che cambiano anche i media dei video confrontati, o pacchetti senza catture.
+**Cliente/progetto:** generale (nato su un sito).
+
+## [2026-12-07] QA del live di un controllo legato al film: aggiungi la prova naturale senza salto, e rifai le diff con la normalizzazione dello script di carico
+**Pattern:**
+- La prova che salta a `currentTime = soglia − 0,5` non mostra il comportamento di chi guarda davvero. Sul live aggiungi un caso con lo scroll a rotella e due giri interi senza salto, registrati con rVFC fotogramma per fotogramma. Se un caso fa un giro solo in 40 s, rilancialo da solo prima di parlarne: con due browser in parallelo sul live succede.
+- `webkitAudioDecodedByteCount` si legge mentre il film col suono gira. Dopo `ended` il `src` torna al file muto e il contatore vale 0: letto lì non prova niente. In un giro di verifica precedente lo avevo letto lì.
+- Se il pacchetto confronta l'HTML con delle diff attese, rifai la diff con la stessa normalizzazione dello script di carico (qui `sed 's/></>\n</g'`). Con la `diff` semplice ottieni 26 falsi KO su 26.
+- La cadenza di `timeupdate` si misura dentro la finestra della soglia, non come massimo su tutto il giro. Il massimo (404 ms su WebKit) cadeva dopo la soglia; il dato che decide è quando arriva il primo `timeupdate` dopo la soglia.
+**Evidenza:** bottone di uno spot su un sito live, 7/12. 8 casi con salto più 4 naturali (760-776 fotogrammi ciascuno), tutti a 0 dal fotogramma 334. Audio decodificato 68-70 kB mentre suona, 0 dopo la fine. Diff 26/26 uguali con la normalizzazione. Primo `timeupdate` dopo 13,40 a 13,415-13,523 s. In circa 35 chiamate.
+**Quando non vale:** controlli legati allo scroll; pacchetti senza diff attese.
+**Cliente/progetto:** generale
+
+## [2026-12-07] QA del live: controllo negativo senza ripubblicare, con l'HTML di prima servito da una route, e i file del server che un GET non legge
+**Pattern:**
+- Ogni stranezza vista sul live (video fermi, comandi sovrapposti) va confrontata con la pagina di prima, prima di diventare un rilievo. Serve la copia del live prima del carico. Con `page.route` dai l'HTML vecchio all'URL della home e lasci che il resto venga dal live. Poi ripeti la stessa sequenza. Se l'esito è uguale, il rilievo è preesistente o è un artefatto, non un difetto del carico.
+- Su pagine a schermi fissi, `scrollIntoView({block:'center'})` video per video può lasciare i video «fermi». Prima di scrivere un difetto, riprova con uno scroll vero (`mouse.wheel`, `scrollTo`).
+- Quando confronti tutta la build con il live via GET, `.htaccess` (403) e i `.php` (405, 303) non tornano mai uguali: sono attesi. Annota i codici di risposta e controlla nel log di rsync che non siano stati caricati.
+**Evidenza:** su un sito, al live dopo il carico di uno spot. Dopo l'audio dello spot, apertura e lavori risultavano «fermi» in 8 casi su 8: identico sull'HTML di prima, e con la rotella giravano. Il comando fisso copriva 12 px del pulsante dell'audio: stesse coordinate sulla pagina di prima. Il confronto della build ha dato 398 file su 401, e i 3 restanti erano i file del server. In circa 30 chiamate.
+**Quando non vale:** carichi che cambiano JS o CSS condivisi, perché la route sull'HTML usa gli asset nuovi. In quel caso servono anche gli asset di prima.
+**Cliente/progetto:** generale
+
+## [2026-12-06] Video web da un master a 10 bit: decodifica il master in gray16le, e un pareggio sui fermi si giudica sulla somiglianza dei vicini nel master
+**Pattern:**
+- Un master a 10 bit decodificato in gray a 8 bit dà un PSNR falsamente basso contro il web. Decodificalo in gray16le e dividi per 256 prima di confrontare.
+- Se un fotogramma web si allinea meglio a un indice vicino che al suo, guarda prima se nel master quei vicini si somigliano già (≥54 dB, cioè un titolo fermo): è un pareggio, non uno slittamento.
+- Audio in Chromium headless: `webkitAudioDecodedByteCount` > 0 prova che l'audio si decodifica davvero, non solo che `muted` è falso.
+- Per provare il ramo mp4 senza un altro browser, sovrascrivi `canPlayType` per il webm in `addInitScript`.
+- Se Playwright chiede una headless shell che non c'è, passa `executablePath` a quella installata invece di scaricarne un'altra.
+**Evidenza:** build di uno spot intero per un sito. Il master in gray 8 bit dava 42,85 dB, in gray16le/256 dava 48,19 dB (mp4) e 44,33 dB (webm). 32/33 fotogrammi fuori indice erano tutti sul titolo fermo. Chromium ha decodificato 90-91 kB di audio. Ramo mp4 forzato su entrambi i motori. Shell 1254 al posto della 1247 mancante.
+**Quando non vale:** master a 8 bit, o video senza tratti fermi.
+**Nota (2026-12-08, revisione successiva dello stesso spot):** se il PSNR dichiarato da chi produce non si riproduce contro il master approvato, misura gli stessi fotogrammi anche sul file già online. Se il valore è lo stesso, lo scarto sta nella metrica dichiarata e non nel file nuovo: è un rilievo di documentazione, non un blocco. Qui erano dichiarati 49,17 di minimo; misurati 44,29 su un fotogramma con contenuto vecchio, con 44,33 già online.
+**Cliente/progetto:** generale.
+
+## [2026-12-06] Firma C2PA davanti al moov: il costo d'avvio è un giro Range, non i byte del manifest; misuralo con un ritmo lato server
+**Pattern:**
+- «Firmato senza ricodifica» si prova con `ffmpeg -c copy -f framemd5` su tutti i flussi (tempi e dimensioni compresi), non solo con l'md5 per flusso: in un loop senza audio, `-map '0:a?' -f md5` ha stampato l'md5 del video invece di fallire.
+- Il manifest (uuid) sta fra ftyp e moov. Chromium e WebKit lo saltano con le richieste Range: 379 kB, che a 200 kB/s valgono 1,9 s, sono costati solo +0,1-0,3 s al primo fotogramma. Per vederlo serve un server che serve i byte a un ritmo dato, con le Range: il throttling CDP da solo non dice se i byte passano davvero. Confronta tre varianti sulla stessa pagina con override di file per porta (firmato, non firmato, pagina approvata).
+- Quando una sorgente esce (`webm` tolto), il costo vero è il cambio di formato, non la firma: misura tutte e due le cose e separale nel rilievo.
+**Evidenza:** uno spot su un sito. Primo fotogramma in Chromium a 200 kB/s: 685-701 ms firmato, 585-616 non firmato, 269-280 webm. In WebKit 742-763 contro 441-446. Pagine invertite con `sed` = md5 approvati.
+**Quando non vale:** server senza Range (lì il manifest si scarica tutto prima del moov), o un manifest messo dopo il mdat.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Un controllo che si accende su currentTime si prova a velocità reale, per fotogramma, con un controllo positivo
+**Pattern:**
+- Se una classe si accende o si spegne su `currentTime` (per esempio una barra che sfuma prima di un titolo), la cattura a video fermo (`currentTime = x`, poi screenshot) non prova niente: passa sempre e nasconde il ritardo di `timeupdate`. Fai partire il video qualche secondo prima, a velocità reale. Registra l'opacità calcolata a ogni fotogramma presentato con `requestVideoFrameCallback` (`mediaTime` e opacità). Il criterio è «ogni fotogramma con mediaTime ≥ soglia ha opacità 0».
+- Per i pixel, confronta la riproduzione con lo stesso istante in pausa e con la barra in `display:none`. Fai anche il controllo positivo, con la barra mostrata sul titolo: senza quello, uno 0 di differenza può voler dire che il metodo è cieco.
+- Misura la cadenza di `timeupdate` sul motore vero e non assumerla. Chromium headless 265-269 ms, WebKit mediana 250 ms. Il margine si calcola così: soglia + intervallo + sfumatura < primo fotogramma da coprire.
+- Il Write in una cartella temporanea può essere bloccato dal hook: i file di lavoro si scrivono con heredoc in Bash.
+**Evidenza:** bottone di uno spot su un sito. 20 casi (2 motori × EN/IT × 5 larghezze), tutti a 0 dal primo fotogramma da coprire in poi. Nudo-vs-pausa ≤ 0,23 di media; controllo positivo 54-65.
+**Quando non vale:** comandi legati allo scroll o a eventi della pagina, non al tempo del film.
+**Cliente/progetto:** generale.
+
+## [2026-12-08] Un fotogramma corretto dentro un moto ciclico (ali): lo sfarfallio si misura contro lo sfarfallio naturale del piano; e un md5 nuovo rende vecchie le frasi già scritte
+**Pattern:**
+- «Si accetta se in moto non sfarfalla» si misura contando i transitori di un solo fotogramma. Sono i px più scuri (o più chiari) di 15 L\* sia rispetto al fotogramma prima sia rispetto a quello dopo, dentro il riquadro corretto. Il numero va messo in classifica su tutti i fotogrammi dello stesso piano. In un'ala che batte lo sfarfallio di base è alto, quindi un fotogramma corretto va giudicato contro quella distribuzione, non contro lo zero. Aggiungi la serie dei px scuri per fotogramma: se il nero torna con la fase del battito, in loop si legge come ombra dell'ala.
+- Quando un pacchetto cambia md5 (per una correzione o per i metadati), cerca l'md5 vecchio in tutte le frasi già pronte per il titolare e per compliance: domanda di verifica, riga di registro, «file servito identico». Se un testo pronto viene copiato sul file sbagliato, la risposta vale per un file che non si consegna.
+- Un file che va al cliente «come file» porta con sé anche il suo nome. Un nome di lavoro in italiano è un rilievo delle regole di consegna, e rinominarlo non cambia l'md5.
+
+**Evidenza:** QA di una consegna per un cliente. Il fotogramma corretto ha 344 transitori. Un fotogramma vicino, non toccato e già accettato, ne ha 603, un altro 754. Il fotogramma corretto è 9° su 99, quindi si consegna la versione corrente senza variante. La frase di verifica scritta per una versione precedente citava l'md5 di un pacchetto ancora più vecchio, mentre il file da consegnare aveva un md5 diverso. Circa 30 chiamate.
+
+**Quando non vale:** soggetti fermi o moti non ciclici: lì un solo fotogramma diverso è già il difetto.
+
+**Cliente/progetto:** generale
+
+## [2026-12-08] Conferma umana registrata: ogni campo della riga va trovato nelle parole citate; la traccia del file dice dove è stato aperto. Un link ristretto non lo scarica il QA
+**Pattern:**
+- Una riga di registro di conferma («telefono, ≥3 giri, md5 X, risposte») va confrontata campo per campo con le parole citate e con il messaggio originale nella trascrizione della sessione. I campi delle condizioni (dispositivo, giri) spesso li scrive chi registra copiando la domanda, non chi risponde.
+- Sul Mac, `xattr com.apple.lastuseddate#PS` (16 byte: secondi e nanosecondi little-endian), `kMDItemUseCount` e una quarantena con l'app (`QuickTime Player`) dicono quando e con cosa il file è stato aperto. Controlla nelle trascrizioni che non sia stato un agente (`open`, `qlmanage`).
+- «Il QA scarica dal link e verifica l'md5»: con un link Drive ristretto ai destinatari non si può, perché senza sessione arriva la pagina di accesso, e la copia nella cartella sincronizzata locale è solo cache. Il download lo fa il proprietario dal browser, l'md5 lo calcola il QA sul file scaricato. Da Gmail personale, «Ristretto» richiede un account Google dei destinatari (secondaria: pagina di aiuto 6033939 non aperta).
+**Evidenza:** in un controllo QA su uno spot, la riga diceva «telefono, ≥3 giri», mentre le parole del responsabile dello studio erano solo «nulla di infantile e nulla di intimo». Il file era stato aperto in QuickTime alle 23:42:30, 7 minuti prima della risposta, con 8 aperture e nessun comando di agente. In circa 15 chiamate.
+**Quando non vale:** conferme scritte dal cliente stesso con tutti i campi; file su volumi senza xattr (copiati da rete o da zip).
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Variante di formato di un video già approvato su un dispositivo: confronta i pacchetti col commit della prova, e conta le richieste del ramo
+**Pattern:**
+- «Sul telefono parte quello che il cliente ha visto» si prova con `git show <commit della prova>:<percorso del video>` contro lo staging, usando `ffmpeg -map 0 -c copy -f framemd5` (tempi compresi). Se cambia solo la firma, le righe sono identiche e l'md5 diverso è atteso. Il PSNR contro il montato serve dopo, per i difetti.
+- Un `<video poster>` nascosto da `visibility:hidden` scarica lo stesso il suo poster. In un ramo per formato (4:5 sul telefono) conta le richieste: il poster dell'altro ramo arriva lo stesso.
+- Due condizioni gemelle (media query nel CSS, `innerWidth/innerHeight` nel JS) si provano ai bordi: 767 e 768, quadrato e orizzontale. Una scelta fatta una volta sola (`pick`) non segue la rotazione.
+- Le catture del computer «identiche all'online» si provano con l'md5 del PNG contro quelle del QA sul live, non contro quelle di chi ha costruito.
+- Nei controlli a soglia confronta il valore grezzo e arrotonda solo nella stampa, oppure usa ≥ con la stessa soglia di `waitForFunction`: con «>» il falso KO torna (è successo due volte di fila, t = 0,50 e 1,50).
+- Sul live di una variante il giro corto basta: 12 md5 HTTPS, C2PA e framemd5 contro il commit della prova, catture del computer = live di prima al byte, catture del telefono = pacchetto al byte.
+**Evidenza:** variante 4:5 di uno spot su un sito. 374 e 1106 righe di framemd5 identiche a quelle del commit della prova. 61.791 byte di poster 16:9 in 8 casi su 8 sul telefono (Chrome e WebKit). 12 larghezze ai bordi coerenti. 6 PNG su 6 uguali alle catture del QA sul live. In circa 40 chiamate; il giro corto sul live in circa 20.
+**Quando non vale:** se la prova del cliente era sui file già firmati (lì basta l'md5), o se il video ha `preload` e poster per ramo.
+**Cliente/progetto:** generale
+
+## [2026-12-09] Sfumature che finiscono nel fermo: «a riposo» o «in coda» si decide dall'inizio della curva, e i giri WebKit in parallelo vanno puliti dalle pause di sistema
+**Pattern:**
+- Quando il codice lascia finire le uscite partite (`progress > 0`), un'uscita partita da pochi ms ha l'opacità ancora a 0,9999. La regola «Δ ≤ 0,001 nei 300 ms prima del fermo» la classifica a riposo, quindi KO.
+  - Prima di bocciare, fai il fit della curva (stessa `cubic-bezier` e durata, rms circa 0) per trovare l'inizio della sfumatura. Confrontalo con l'ultimo avanzamento di `currentTime`, non con `waiting`, che arriva prima o dopo.
+  - Se la sfumatura è partita prima dell'ultimo avanzamento, o nello stesso campione, è in coda: è un KO di classificazione. Scrivilo con i numeri, e chiedi la riga al CD se la regola non lo prevede.
+- Il controllo del codice a intervalli (50 ms) lascia una finestra reale. Un ritardo CSS in tempo reale che scade dopo l'ultimo fotogramma e prima del controllo fa partire una sfumatura nuova su video fermo. Segnalala come rischio residuo, anche se non la osservi.
+- Nei giri WebKit lanciati in parallelo può arrivare a tutti, nello stesso istante e senza input, una coppia `pause`/`playing`. È una pausa del media di sistema, non il codice. Il valutatore deve cercare «pausa senza input» e annullare il giro.
+- In WebKit a 1440 `buffered.end` corre molto avanti: tagliare al buffer (`BE`) manca la finestra voluta. La modalità «fermo che riparte» con il taglio sul tempo del video la prende meglio. Per la finestra stretta (0,8 s) servono 3-4 tentativi.
+- I diff attesi di un pacchetto si ricalcolano con la stessa funzione dello script di caricamento (qui `split`) e con `command diff`: lo `diff` della shell può avere `--color`.
+**Evidenza:** testi nel fermo di un sito. Un giro WebKit a 390: tagline partita 17 ms prima dell'ultimo avanzamento. Un giro WebKit a 1440: barra partita nello stesso campione dell'ultimo passo. Tutti e due KO alla lettera, passano se letti «in coda». Pausa di sistema a 23,02 s di pagina in tutti i giri WebKit di un'ondata, 2 giri annullati. Circa 45 chiamate.
+**Quando non vale:** sfumature legate al tempo del video (lì non c'è finestra), oppure campionamento più lento della durata della sfumatura.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Deck per i soci: un intervallo di date o un conteggio copiato da uno screening si riapre riga per riga, e ogni marchio in pagina deve avere un verdetto del CD sulla sua versione
+**Pattern:**
+- Un claim come «due domande X nella classe Y fra il giorno A e il giorno B» spesso fonde righe diverse della tabella di screening. Riapri ogni numero di deposito. Il giorno A può essere un'altra domanda, in un'altra classe. La «classe delle macchine» può essere griglie commerciali, non il prodotto del cliente. Correggi le date con quelle delle sole righe citate, e nomina i prodotti veri.
+- «Ci sono N marchi» senza «negli M uffici cercati» si legge come un totale mondiale: il limite della fonte va nella frase.
+- I tempi dei file dicono chi ha visto cosa. Se lo SVG del marchio è più recente del verdetto del CD (giudicata una versione, in pagina una revisione successiva), il marchio in pagina non è approvato. È BLOCCANTE finché il CD non vede la versione esatta. Se la scheda stessa scrive «da verificare: lo sguardo del CD», è già una confessione.
+- Quando il deck è giusto e la fonte di testo è vecchia (2,40 contro 2,35), segnala la fonte: la prossima build torna indietro.
+- Un corsivo in pagina senza il font Italic in `pdffonts` è un corsivo sintetico.
+**Evidenza:** deck per un cliente. Un intervallo «22–27 ottobre» univa tre domande distinte: una del 22/10 in classe 21, una del 23/10 in classe 11, una del 27/10 in classe 11. Marchio in pagina modificato alle 19:13, verdetto del CD sulla versione precedente alle 17:55. Circa 60 chiamate.
+**Quando non vale:** se lo screening ha già una riga di sintesi per classe, scritta da compliance.
+**Cliente/progetto:** generale
+
+## [2026-12-10] Secondo passaggio: misura ogni correzione, non leggere la lista di chi l'ha fatta
+**Pattern:** al secondo giro, la lista «fatto / non fatto» dell'impaginatore sbaglia in tutte e due le direzioni. Ogni rilievo del primo giro si richiude sull'artefatto, misurando.
+- Le correzioni scritte «fai X, e in tutti e due i casi aggiungi Y» tornano spesso fatte a metà: c'è X, manca Y. Controlla le due parti una per una.
+- Se l'impaginatore riscrive un'etichetta in pagina, il file dei testi resta vecchio. La stessa frase vecchia sopravvive in un'altra slide (un campione «600 dpi» sulla 11) e nella scaletta. Cerca nel PDF e in tutte le fonti la stringa che è stata corretta.
+- Elenca le righe vecchie della scaletta con il numero di riga e mandale al lead: sono la fonte della regressione successiva. Ma la lista va fatta su *tutta* la fonte, rilevando i temi dei cancelli (le regole della compliance, i rilievi del direttore creativo), non solo le stringhe del tuo rilievo: chi «riallinea» corregge esattamente le righe numerate e nient'altro. Al giro dopo, rileggi la fonte intera, non solo le righe che avevi elencato. In alternativa, chiedi una riga in testa alla fonte che dica quale file comanda sui contenuti.
+- Quando l'impaginatore toglie qualcosa su tua indicazione, controlla che i testi smettano di prescriverlo: se no, la build dopo lo rimette.
+- Se compliance ha approvato con la condizione «cambia la versione, si ricontrolla», la condizione scatta appena md5 o ora della build sono diversi. Va scritta nel report come richiesta a compliance, non data per buona.
+**Evidenza:** il deck di un cliente, seconda versione (19:36). Un rilievo dichiarato non fatto, misurato fatto (numeri a 22 px). Un altro: l'etichetta riscritta c'è, «Ingrandito rispetto al vero.» manca. Un terzo: il campione è pieno, ma il doppione degli esadecimali è rimasto. «Simulazione 600 dpi» sopravvive sulla slide 11 e alla riga 96 della scaletta. La compliance ha approvato la build delle 19:18, il deck consegnato è delle 19:36. Al terzo giro (19:44) la scaletta «riallineata» aveva corrette solo le righe 84, 96 e 218. Altre 15 righe contraddicevano ancora cinque regole della compliance. I testi prescrivevano ancora la riga mono che l'impaginatore aveva tolto.
+**Quando non vale:** se l'artefatto è stato ricostruito da zero sui testi aggiornati e i testi stessi sono stati riverificati.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Deck da HTML (Chrome): le righe scritte nello script sfuggono ai testi, e l'ordine di copia si prova con PDFKit
+**Pattern:**
+- Cerca nello script del build le righe marcate «extra» o scritte a mano: crediti, date, diciture. Non passano dal file dei testi, quindi nessun copy le rilegge. Ogni data va confrontata con i registri di generazione (log dei job, transazioni), non con la memoria di chi l'ha scritta.
+- L'ordine di copia si prova con PDFKit (`PDFPage.string`, lo stesso di Anteprima), non solo con pdftotext. Sulle tabelle HTML stampate da Chrome, pdftotext legge le righe in ordine, PDFKit fonde le celle di righe diverse.
+- Se il file dei testi è più recente del PDF, il PDF non è la versione dei testi: va scritto nel report.
+**Evidenza:** deck di presentazione per un cliente. Il credito «fra il 10 e il 14 dicembre» stava in una riga dello script di build (`extra=True`), ma le immagini sono tutte del 14/12: la finestra dei crediti parte alle 23:31 UTC del 13/12. Su una slide PDFKit ha fuso le righe 1-6 della tabella, pdftotext no. Testi delle 02:24, PDF delle 02:19.
+**Quando non vale:** deck impaginati a mano (InDesign, Keynote), dove non esiste uno script.
+**Cliente/progetto:** generale
+
+## [2026-12-14] Un «non dichiara» si prova con la riga citata, e una frase di correzione proposta dal QA si verifica come quelle degli altri
+**Pattern:** prima di scrivere che una pagina «non dichiara AI», estrai tutto il testo della pagina, crediti e alt compresi, e cerca `AI|generat|IA`. Poi cita la riga, o scrivi che la ricerca è vuota. Una correzione che proponi tu (per esempio «Quelle di X no») diventa un fatto nel deliverable: al secondo giro rileggila contro la fonte come se l'avesse scritta un altro. Se il primo rapporto sta dentro la cartella consegnata, l'errore va corretto anche lì.
+**Evidenza:** verifica degli asset di un sito, 14/12. Al primo giro avevo scritto che un cliente «sul live non dichiara AI», ma i crediti del caso (EN e IT) e tre alt dichiaravano l'AI sulle pagine del brand book. La frase è entrata nel file di accompagnamento della consegna come «Quelle del cliente no» e alla riverifica è diventata l'unico bloccante. Il live era identico byte per byte al primo giro: l'errore era di lettura, non un cambio del sito.
+**Quando non vale:** pagine senza crediti né alt, dove un'assenza si vede a occhio.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Riverifica che chiude «con X corretto è approvato»: salva subito la copia del testo che hai giudicato
+**Pattern:** quando un QA si chiude con «approvato se correggete solo la riga N», copia il file giudicato (`cp` con md5) in una cartella di lavoro temporanea prima di consegnare il rapporto. Al giro successivo «è cambiata solo quella riga» si prova con una `diff`, non per indizi. Se la copia non c'è, prova con quello che c'è: numero di righe uguale (la sostituzione è di una riga per una), le righe citate nel rapporto per numero ancora al loro posto e con lo stesso testo, la tabella dei link confrontata con la tabella salvata, la diff contro una copia più vecchia ridotta alle correzioni già giudicate. E nel rapporto scrivi che la diff piena non si è potuta fare.
+**Evidenza:** un pacchetto di consegna per un cliente, 14/12, terzo giro. La riverifica aveva salvato la tabella dei link, ma non il file di istruzioni. Per provare che era cambiata solo la r.26 sono serviti gli indizi indiretti: 197 righe, r.18, 29, 48 e 157-160 al loro posto, 117 righe della tabella uguali a 117 link, diff contro la versione del primo giro.
+**Quando non vale:** file sotto git, dove c'è già la storia.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Un a capo corretto sposta il problema nel blocco accanto: dopo ogni correzione di riflusso rimisura tutta la pagina
+**Pattern:** quando si allarga o si accorcia una riga per togliere un orfano, il blocco vicino cambia larghezza o spazio. L'orfano ricompare nella colonna accanto, oppure le due colonne restano separate da pochi pixel alla stessa altezza. Alla riverifica estrai con `pdftotext -bbox-layout` tutte le righe di una sola parola e i margini fra i blocchi della pagina, non solo la riga segnalata. In più, un diff dei pixel contro il PDF bloccato prova che sono cambiate solo le pagine dichiarate: costa una chiamata.
+**Evidenza:** un deck per un cliente, una slide a due colonne. Un orfano (una parola sola sull'ultima riga) è stato chiuso allungando il sottotitolo su una riga. Il sottotitolo è arrivato a x 1233, a 31 px dalla colonna di destra (x 1264), e la colonna ha preso un orfano nuovo.
+**Quando non vale:** pagine a blocco unico, senza colonne affiancate.
+**Cliente/progetto:** generale
+
+## [2026-12-15] Pagina nuova in un «repo clonato»: prima prova che la base è quella del live; poi calcola la viewBox visibile di un logo in `object-fit: cover`
+**Pattern:**
+- Una voce di menu nuova cambia tutte le pagine, quindi il deploy è di tutta la cartella di build. Prima di giudicare, scarica dal live 5-9 pagine non toccate e fai il diff con la build: il clone indicato dal brief può essere più vecchio del live, perché il live può essere uscito da un altro worktree. Per trovare la base vera, cerca una stringa che c'è solo sul live (per esempio un nome di classe) nei sorgenti di ogni copia del progetto Astro.
+- Un logo a tutta larghezza con `height: Nsvh; object-fit: cover` si controlla col calcolo, non a occhio: s = max(w/vbW, h/vbH), finestra visibile = (w/s)×(h/s) centrata sulla viewBox. Va calcolata a 768 e 834 in verticale, dove taglia di lato. Controlla anche il `padding-top` della sezione: se una pagina lo azzera per andare «a filo», il logo finisce sotto la barra fissa.
+**Evidenza:** Clone di quasi un mese prima contro il live: 23-109 righe diverse per pagina (og:image con «AI-generated» tolto, passaggi di pagina vecchi). A 768 la finestra visibile andava da x 53,7 a 312,3, con il lettering del logo da 0 a 366: il nome si leggeva troncato ai lati. La barra di 44 px copriva la cima del logo sul telefono. In circa 25 chiamate.
+**Quando non vale:** deploy di soli file nuovi, senza parti condivise; immagini con `contain` o senza altezza fissa.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Pagina prodotto nuova su un sito con regole di marca: i claim si provano sul codice dell'app, e le «decisioni ferme» del documento di contesto si rileggono
+**Pattern:**
+- Una pagina che descrive un'app dello studio («vedi la stima prima di spendere», «usa il tuo account») si verifica sul sorgente dell'app, con grep sui testi e sulle condizioni dei bottoni (qui `Genera` disabilitato finché `cost == null`). Poi fai un GET sull'URL del bottone, per sapere dove porta davvero e in che lingua è (`<html lang>`).
+- Una pagina nuova passa da regole che nessun diff controlla: rileggi le «Decisioni ferme» nel documento di contesto del cliente e confrontale con la prima schermata. Qui la regola era «campo rosso mai nell'hero», e la pagina si apriva sul campo rosso con il marchio coperto dal graffito. Se la storia del progetto non registra un sì del titolare, il punto va a lui come riserva, non come difetto tecnico.
+- Una voce di menu in più si misura a 320×568 sulle pagine con video: il bottone video del menu allunga il pannello. Confronta scrollHeight e clientHeight con il live, e guarda quali comandi finiscono sotto il bordo: se lo scorrimento scopre solo padding, è una nota e non un rilievo.
+**Evidenza:** un'app dello studio, pacchetto del 15/12. Stima e crediti confermati nei componenti dell'app; il bottone porta alla pagina di login, `lang="it"`. A 320×568 il menu scorre di 38 px sulle 4 pagine con video e di 0 px sul live, con tutti i comandi visibili. Fatto in circa 35 chiamate.
+**Quando non vale:** pagine senza app dietro; clienti senza un documento di contesto con regole di marca.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

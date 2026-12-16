@@ -157,6 +157,66 @@ LCP lab mobile invariato (2,3 s). La gradinatura morbida a 8 bit del master rest
 **Quando non vale:** siti con URL costruiti da JS o fetch dinamici (serve la scheda Rete), oppure build con bundler, dove si controlla la cartella di output.
 **Cliente/progetto:** generale.
 
+## [2026-12-06] Allineamento per indice: il «KO» a ±1 fotogramma su un fermo finale è un pareggio, non uno sfasamento
+**Pattern:** la prova «PSNR a indice giusto > PSNR a ±1» si fa su fotogrammi con movimento (taglio o azione), non sull'ultimo fotogramma se il master finisce su un titolo fermo: lì due fotogrammi consecutivi sono quasi uguali e la prova dà KO per centesimi di dB. Prima di leggere un KO, misura il PSNR fra i due fotogrammi vicini nel master. Nei comandi Bash non scrivere il nome del file di approvazione del deploy, nemmeno in un heredoc o in un test con stub: l'hook di controllo blocca il comando. Il documento va scritto con Write, e il test si fa togliendo il controllo in una copia temporanea.
+**Evidenza:** uno spot, 06/12: nel mp4 il fotogramma 373 dà 46,86 dB contro 46,84 al fotogramma 372; nel master i fotogrammi 372 e 373 differiscono di 62,9 dB. Sul primo fotogramma e su uno a metà spot: +26 dB contro i vicini.
+**Quando non vale:** quando la durata o il numero dei fotogrammi del file non coincidono con il master: allora lo sfasamento è vero.
+**Cliente/progetto:** generale.
+
+## [2026-12-06] Approvazione di deploy legata agli md5, e prova della fuga di SSHPASS con spie
+**Pattern:** il file di approvazione del lead contiene le righe di `md5 -r` dei file da caricare e dei file che li descrivono (elenco, diff attesi); lo script le ricalcola prima della password, una per percorso, e si ferma su riga assente, doppia (awk ne stampa due, il confronto fallisce) o diversa. Per provare che una variabile segreta non arriva ai figli, metti nel PATH spie che annotano `${VAR+x}` (curl, tee, md5) e fai sempre la controprova sullo script vecchio: senza controprova uno 0 non dimostra niente. In zsh una variabile ereditata già esportata resta esportata anche se la riassegni: `unset` all'inizio.
+**Evidenza:** uno spot firmato, ritocchi del 6/12 sera: 29/29 prove; con lo script di prima (SSHPASS esportato) 34 fughe, dopo `unset` 0. L'hook di deploy blocca ogni comando Bash di un agente che nomina il file di approvazione, anche dentro uno script python: le modifiche si fanno con Edit e il banco di prova usa un nome diverso.
+**Quando non vale:** se il lead scrive il file senza confrontare gli md5 con quelli dei cancelli, il legame è solo formale.
+**Cliente/progetto:** generale (deploy con rsync/sshpass).
+
+## [2026-12-07] Un chunk condiviso cambiato fa cambiare tutte le pagine; nel banco ogni prova deve arrivare al controllo che vuole provare
+**Pattern:** se cambia un modulo importato dal bundle del layout di base, Astro cambia l'hash del bundle in ogni pagina. Il pacchetto carica tutte le pagine, ognuna con il suo diff atteso di 2 righe, i chunk nuovi prima delle pagine e i vecchi lasciati sul server per il rollback. Nel banco con strumenti finti, una prova che altera i file deve rifare anche l'approvazione (e il finto rsync deve poter fallire solo sul carico vero). Altrimenti si ferma al cancello dell'approvazione e non prova il controllo che le interessa.
+**Evidenza:** il bottone di uno spot su un sito, il 7/12: 30 file per un cambio di poche righe in una sola sezione. Al primo giro tre prove davano STOP per il motivo sbagliato: quella sui link, quella sui webm fra i file nuovi e quella su rsync con rc 23 al carico vero. Dopo la correzione, 38/38.
+**Quando non vale:** se il modulo cambiato è importato solo da una pagina, cambiano solo quella pagina e il suo chunk.
+**Cliente/progetto:** generale (Astro, deploy additivo).
+
+## [2026-12-07] Video col suono avviato da un clic: il gestore «visibile per metà» lo ferma al primo scroll
+**Pattern:** se i video automatici partono e si fermano con un IntersectionObserver a soglia 0,5, un film che l'utente avvia col suono da un bottone in fondo al riquadro va escluso da quella regola, perché quando il bottone è a schermo del video se ne vede quasi sempre meno di metà. Col suono, il film si ferma solo quando esce del tutto (soglie `[0, 0.5]`, due insiemi). Nei test, clicca con il riquadro visibile per meno di metà e poi muovi la rotella: inquadrare tutto il riquadro prima del clic nasconde il difetto.
+**Evidenza:** uno spot su un sito. Prima della correzione il film andava in pausa in 10 casi su 10 sotto metà, con WebKit e Chrome, a 1440 e 390. Dopo, in 0 casi su 20. Il controllo di consegna aveva 4/4 «audio ok» perché cliccava a `top − 45`.
+**Quando non vale:** video sticky a tutto schermo (l'apertura), che quando si clicca sono sempre visibili per intero. Safari e iPhone veri non provati: la ripartenza al rientro, che non nasce da un gesto, può essere rifiutata da iOS.
+**Cliente/progetto:** generale.
+
+## [2026-12-08] zsh: per confrontare due array ordinati, `"${(j: :)${(@o)A}}"`, non `"${(o)A}"`
+**Pattern:** fra virgolette `"${(o)A}"` e anche `"${(j: :)${(o)A}}"` uniscono l'array in una stringa prima di ordinare, quindi non ordinano: un controllo `[[ "${(o)A}" == "a b" ]]` passa o fallisce a seconda dell'ordine di ingresso. Serve `(@o)` dentro (ordina gli elementi) e `(j: :)` fuori. Ogni controllo nuovo nel banco di prova va fatto con conteggi giusti e nomi diversi, altrimenti si ferma prima sul conteggio e il controllo ordinato non viene mai raggiunto.
+**Evidenza:** pacchetto per uno spot, 8/12. Lo script di caricamento si fermava al carico buono (i primi due casi del banco); la correzione suggerita nel brief (`${(j: :)${(o)A}}`) stampava ancora «b a». Con `(@o)` il banco dà 35 su 35. Lo stesso costrutto era negli script di caricamento di altri due pacchetti dei giorni precedenti.
+**Quando non vale:** fuori dalle virgolette `${(o)A}` ordina, ma poi il confronto `==` lavora su parole separate.
+**Cliente/progetto:** generale.
+
+## [2026-12-08] Worktree Astro: `node_modules` clonato (APFS), non un symlink al main
+**Pattern:** in un `git worktree` per una build parallela, `node_modules` va copiato con `cp -cR ../main/node_modules node_modules` (clone APFS: istantaneo, nessuno spazio in più finché non cambia). Un symlink al `node_modules` del main fa scrivere ad Astro la cache (`node_modules/.astro`) e i file di Vite nel main, mentre il main può essere in mezzo a un carico. Serve l'anteprima sulla LAN con `astro preview --host 0.0.0.0 --port <libera>` e controlla la porta con `lsof` prima: la 4321 può essere già presa.
+**Evidenza:** build 4:5 di uno spot, 8/12, in un worktree dedicato mentre sul main era in corso il carico di un altro pacchetto. Dopo il clone, dist del worktree contro dist del main: diversi solo i 2 HTML e i 3 file nuovi.
+**Quando non vale:** su volumi non APFS (`cp -c` fa una copia piena) o se le dipendenze del branch sono diverse da quelle del main (allora `npm ci` nel worktree).
+**Cliente/progetto:** generale.
+
+## [2026-12-08] c2patool 0.28.4: confronta gli ingredienti per label, e ammetti solo `signingCredential.untrusted`
+**Pattern:** per verificare una firma C2PA con ingredienti non usare il `title` (con ingredienti v3 c2patool 0.28.4 lo riporta None). Confronta l'`active_manifest` di ogni ingrediente con quello letto sulla sorgente. Nella lista `failure`, con un certificato proprio dello studio (non in trust list), c'è sempre `signingCredential.untrusted` anche quando lo stato è «Valid»: ammetti quel codice per nome e nessun altro. Non scrivere «failure vuoto».
+**Evidenza:** uno spot in formato 4:5, 08/12: due giri falliti per questi due controlli, poi 15/15 label uguali e «Valid». In un'altra versione 16:9 dello stesso spot, title None e lo stesso untrusted nel report di verifica.
+**Quando non vale:** certificato in una trust list pubblica, o un'altra versione di c2patool (ricontrolla il campo title).
+**Cliente/progetto:** generale.
+
+## [2026-12-09] View Transitions fra documenti: l'adesione inline in cima a `<head>`, non solo nel CSS esterno
+**Pattern:** se `@view-transition{navigation:auto}` sta solo in un foglio esterno, Chromium salta spesso la transizione in entrata (errore di transizione abortita in console, pagina che cambia di colpo), soprattutto sul telefono. Probabilmente calcola gli stili, spinto anche dal meta viewport, prima che arrivi il foglio. Una riga `<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>` come primo figlio di `<head>` la fa partire sempre. Spostare la regola fuori dal `@media` nel CSS esterno non cambia niente. Un `catch` nasconde solo l'errore.
+**Evidenza:** test su un sito, Playwright con Chrome su server locale, navigazioni da una pagina indice e dalla home verso una pagina interna, a 390 di larghezza. Versione online: 13/17 errori. Con la riga inline: 0/34 errori, transizione partita 34/34. Correzione non ancora applicata, perché tocca tutte le pagine.
+**Quando non vale:** causa dedotta, non documentata, e provata su una sola versione di Chrome. Va riverificata se il CSS diventa inline o se cambia il browser.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Passaggio di pagina fra documenti: adesione inline e niente hit-test durante il passaggio
+**Pattern:** `@view-transition{navigation:auto}` va in uno `<style>` inline in testa a `<head>` (prima del meta viewport), non solo nel CSS esterno: Chromium col viewport da telefono valuta l'adesione della pagina nuova prima che il foglio arrivi e salta il passaggio («ViewTransition opt-in disabled»). Le regole di forma (`::view-transition-*`) possono restare nel CSS esterno: blocca il rendering e arriva in tempo. Secondo effetto da cercare sempre: mentre il passaggio è in corso `elementsFromPoint` non vede la pagina, quindi tutto ciò che si calcola su `load` col hit-test (colore della barra sopra foto o video) va ricalcolato a `viewTransition.finished`, preso dal `pagereveal` in uno script inline (il bundle arriva tardi). Misura con `pageswap`/`pagereveal` + `finished` + `document.getAnimations()` iniettati con `addInitScript`, ref e nuovo alternati giro per giro.
+**Evidenza:** un sito, 10/12: Chromium 158 a 390, passaggio partito 15/44 prima, 44/44 dopo; WebKit 26.6 e Chromium 1440 44/44 già prima. Barra bianca sopra il video dopo ogni passaggio: 23/23 prima, 0/27 dopo il ricalcolo.
+**Quando non vale:** passaggi nella stessa pagina (`document.startViewTransition`), dove decide lo script.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] View Transitions tra documenti: durante il passaggio `elementsFromPoint` dà solo `<html>`, al `pagereveal` vede ancora la pagina
+**Pattern:** se un elemento fisso sceglie il suo stile da ciò che ha sotto (`elementsFromPoint`), durante un passaggio di pagina cross-document la lettura dà solo `<html>` per tutta la durata. Leggi una volta al `pagereveal` (script inline in `<head>`, solo se `e.viewTransition` c'è), tieni quella lettura finché il punto dà `<html>`, e se non hai niente non toccare lo stile (mai un default chiaro). Ricalcola a `viewTransition.finished`. `pointer-events: none` su `::view-transition` non serve.
+**Evidenza:** su un sito, barra a celle: con il solo ricalcolo a fine passaggio la barra era bianca per circa 0,5 s sul nero del passaggio (luminanza 230, poi 28 in un fotogramma; bocciato in revisione creativa). Con la lettura al `pagereveal`: 0 salti >60 nei passaggi home → pagina di un progetto e menu → pagina interna, Chromium e WebKit a 390 e 1440. Costo misurato 0,0-0,1 ms con CPU 4×. Prova di luminanza: crop della fascia + `signalstats` YAVG su registrazioni Playwright.
+**Quando non vale:** su Chromium con HTML lento il `pagereveal` arriva prima di `<main>`: non c'è niente da leggere (WebKit invece aspetta). Lì resta il cambio a fine passaggio. Un elemento fisso che fa parte della fotografia della pagina vecchia sparisce col bordo del passaggio: quel cambio è forma del passaggio, non materiale.
+**Cliente/progetto:** generale (Chromium 158, WebKit 26.6).
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

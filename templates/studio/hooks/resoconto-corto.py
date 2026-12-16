@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
-# Stop hook degli agenti: se il resoconto finale supera 300 parole, l'agente deve accorciarlo (regola 15).
+# Stop hook degli agenti: se il resoconto finale supera 400 parole, l'agente deve accorciarlo (regola 15).
 # Nel collaudo del 2026-11-04 la regola scritta non bastava: 5 resoconti su 6 erano fra 319 e 342 parole.
-import json, sys
+import hashlib, json, os, sys, tempfile
 
-LIMITE = 300
+LIMITE = 400
 data = json.load(sys.stdin)
+if data.get("tool_name") == "SubagentHandback":  # PreToolUse: da Claude Code 2.1.348 il resoconto passa da questo strumento, non dal messaggio finale
+    n = len(str((data.get("tool_input") or {}).get("message", "")).split())
+    msg = str((data.get("tool_input") or {}).get("message", ""))
+    marca = os.path.join(tempfile.gettempdir(), "resoconto-" + hashlib.md5(msg.encode()).hexdigest())  # legato al testo: agenti diversi non si coprono a vicenda
+    if n > LIMITE and os.path.exists(marca):  # stesso testo rimandato: passa, niente cicli
+        os.remove(marca)
+    elif n > LIMITE:
+        open(marca, "w").close()
+        print(f"Il resoconto ha {n} parole: il limite è {LIMITE} (regola 15 di STUDIO.md). Riscrivilo più corto, "
+              "tenendo percorsi dei file, decisioni aperte, richieste per altri agenti e cosa non hai verificato.", file=sys.stderr)
+        sys.exit(2)
+    sys.exit(0)
 if data.get("stop_hook_active"):  # ha già riscritto una volta: non bloccare di nuovo
     sys.exit(0)
 

@@ -108,6 +108,12 @@ La provenance prova da dove arriva il pacchetto, non che sia innocuo. Il trusted
 **Quando non vale:** auth gestita da un proxy o da un CDN, oppure Lighthouse lanciato senza header (cookie di sessione ottenuti in altro modo).
 **Cliente/progetto:** generale.
 
+## [2026-12-10] Cancello su un pacchetto: rileggi gli md5 alla fine, e prova anche il bit di esecuzione
+**Pattern:** a fine cancello, prima di scrivere l'esito, rifai `md5` della lista e `find <pacchetto> -newer <inizio>`: un collega può rifare il pacchetto nella stessa cartella mentre lo giudichi (qui è successo durante il giro). L'esito si lega agli md5 e alla cartella, non al nome della cartella del pacchetto. L'md5 uguale al modello non prova che lo script parta: lanciare lo script di caricamento con `./<script>` e permessi `r--r--r--` dà rc 126. È un fallimento sicuro, ma blocca anche il rollback d'emergenza. Nel banco ripristina il bit solo sulla copia e scrivilo come condizione.
+**Evidenza:** uno studio, durante un giro su un video, 10/12: la cartella del pacchetto è stata rifatta con una nuova versione a metà del cancello, mentre la lista era già cambiata; gli script copiati dal modello avevano permessi `r--r--r--`, e tutto il banco ha dato rc 126 finché non è stato dato `chmod u+x` alla copia.
+**Quando non vale:** pacchetti immutabili (cartella firmata o in sola lettura per tutti), script lanciati con `zsh <script>`.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

@@ -844,6 +844,667 @@ Poi confronto le coppie consecutive a 1:1 sul fotogramma del taglio. Prima di ri
 **Quando non vale:** quando la sorgente mostra davvero il gesto e manca solo la durata.
 **Cliente/progetto:** generale.
 
+## [2026-12-10] ERRORE: «presentazione» per i soci impostata come verbale di decisione
+**Pattern:** se il cliente chiede una presentazione di marca da girare a soci o investitori, il deck deve far innamorare prima di far decidere: concept, mondo in immagini, marchio applicato. Rischi, costi e tabelle vanno in un'appendice di 2-3 pagine. Prima di scrivere la scaletta chiedo, o deduco e dichiaro: «deve convincere o deve verbalizzare?».
+**Evidenza:** il deck di presentazione di marca per un cliente, 15 slide «ogni slide è un'istruzione», approvato dai cancelli e bocciato dal titolare dello studio: «ti ho chiesto una presentazione creativa».
+**Quando non vale:** documenti per una riunione di decisione già convinta; le linee guida.
+**Cliente/progetto:** generale
+
+## [2026-12-01] Un mio criterio di scarto diventa una frase del prompt: va scritto per il tipo di camera dell'inquadratura
+**Pattern:** prima di chiudere una direzione, rileggo ogni «si butta se» contro la camera scritta per quella inquadratura. «Il fondo è fermo» è il segno del videogame a camera che segue, ma a camera ferma è giusto: il regista l'ha tradotto in «the rooms slide past», cioè ha chiesto una camera che segue proprio dove serviva ferma per la crescita di scala. Allo stesso modo una durata di finestra per una catena di azioni si controlla con la fisica (una lampada alta che cade impiega 0,5-0,8 s), prima di scriverla.
+**Evidenza:** in uno spot, il criterio di scarto di un'inquadratura e una finestra di 12 f in un'altra inquadratura, emersi durante il giudizio della direzione creativa sui comandi. Esito sulla generazione: da verificare.
+**Quando non vale:** quando la camera dell'inquadratura non è ancora decisa.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] ERRORE: per correggere una copia si cambia solo lo scarto vero, il resto si rilegge sul pin prima di scriverlo
+**Pattern:** quando una copia è «quasi» e il cliente l'ha già trovata bella, isolo l'unico scarto che la separa dal riferimento e chiedo una modifica sulla copia stessa (copia come immagine 1, «change only X»). Non riscrivo il prompt da zero. Ogni altra correzione (ciglia, sopracciglia, lucido) la verifico sul riferimento a 1600 px prima di scriverla: se l'ho letta male, il regista la esegue alla lettera e toglie proprio ciò che rendeva bella la copia.
+**Evidenza:** su un progetto per un cliente, nel passaggio fra due iterazioni avevo chiesto ciglia naturali, sopracciglia sottili e guance satinate, ma il pin ha ciglia fitte, sopracciglia piumose e guance bagnate. Le due varianti sono diventate più dure ma sembrano foto vere, e la bellezza è andata persa. Esito della modifica solo occhi: da verificare.
+**Quando non vale:** quando la copia è lontana dal riferimento su più assi; lì serve un tiro nuovo.
+**Cliente/progetto:** generale
+
+## [2026-12-01] Toppe per zona sulla stessa base: se ogni variante vince in una zona diversa, si incrociano a 0 crediti
+**Pattern:** quando due varianti sono toppe per zona sulla stessa base (con maschere separate e 0 px cambiati fuori maschera), non le giudico come immagini intere da scegliere. Le giudico zona per zona e chiedo il composito delle zone vincenti, più gli elementi della base che una toppa ha cancellato (es. una ciocca), riportati con una maschera di luminanza.
+**Evidenza:** su un ritratto per un cliente, una variante ha gli occhi migliori (duri, catchlight vivo), l'altra ha il terzo basso migliore (mandibola più forte, lontana dalla modella del riferimento) ma gli occhi assonnati. Scegliere una delle due avrebbe voluto dire perdere un vantaggio o tenere un difetto segnalato. Chiesta una terza variante come composito. Esito: da verificare.
+**Quando non vale:** quando le zone si sovrappongono o la toppa ha cambiato luce e grana in modo diverso tra le varianti: in quei casi le cuciture si vedono.
+**Cliente/progetto:** generale
+
+## [2026-12-01] Dare un corpo a un primo piano approvato: mezza figura, mani fuori quadro, 9:16 da cui si ritaglia il 4:5
+**Pattern:** quando il cliente chiede «un corpo» per un viso già approvato, si propone la mezza figura tagliata all'ombelico, con la testa al 22-28% dell'altezza, mai la figura intera. Le mani restano fuori quadro per costruzione: le braccia cadono sotto il taglio, oppure le maniche lunghe le coprono. Si genera in 9:16 e il 4:5 si ritaglia dal 70% alto. Come seconda proposta si allarga in basso il file approvato: il viso resta identico per costruzione, a costo di una posa ferma.
+**Evidenza:** un cliente, nota di direzione sul corpo per un personaggio già approvato. Esito dei tiri e del parere del titolare dello studio: da verificare.
+**Quando non vale:** quando il corpo o il gesto delle mani sono il soggetto chiesto.
+**Cliente/progetto:** generale.
+
+## [2026-12-01] Mosso cotto nella foto: per la locandina sì, come primo fotogramma del video no
+**Pattern:** quando la versione migliore di una figura ha il mosso già nell'immagine (scia, trascinamento), la uso per la locandina. Come primo fotogramma del video scelgo invece il tiro gemello con la materia ferma: il movimento lo deve creare il video, non trascinarlo dalla foto. Un taglio su un'articolazione (polso, caviglia) si tiene solo se cade nell'ultimo 5-10% del 9:16, che resta sotto i testi e l'interfaccia.
+**Evidenza:** su un progetto per un cliente, per la locandina è stata scelta la versione di una figura con le piume in scia, per il video il tiro gemello con le piume ferme. Il polso di una figura è tagliato al 95-100% dell'altezza. Esito del video: da verificare.
+**Quando non vale:** quando il 9:16 si usa pulito, senza testi (hero di un sito, stampa a pagina intera).
+**Cliente/progetto:** generale
+
+## [2026-12-02] Seedance senza immagine di partenza: la geometria scritta tiene sugli oggetti, non sull'altezza del quadro né sui corpi
+**Pattern:** quando un'inquadratura deve tagliare le persone (teste fuori quadro, quadro basso), non lo affido alle parole («top edge 90 cm», «cut at the chest», «already in frame in the first frame»). Do un'immagine di partenza con il quadro già basso, oppure scelgo un soggetto che non ha bisogno del taglio. Le parole reggono sulla posizione e sul contatto degli oggetti (lampada sul bordo, orlo che la trascina), non sull'altezza della camera, sui tempi o sul gesto di un corpo: «slip» è diventato un accucciarsi. E nelle sostituzioni non scrivo misure del corpo che contraddicono la geometria, né negazioni su un corpo.
+**Evidenza:** uno spot, un'inquadratura d'azione. Lampada caduta al contatto dell'orlo (fotogrammi 3-5), ma quadro ancora alto una parete, teste in quadro dal fotogramma 21 all'84, guardie in ritardo di 0,9 s, 48 fotogrammi fra l'orlo e il ginocchio contro un tetto di 20, prompt di 563 parole. Due bozze prima del take uscito.
+**Quando non vale:** quando il take parte da un'immagine o da un fotogramma che fissa già il quadro.
+- Su uno spot, nel raccordo fra una frenata e l'inquadratura successiva: ERRORE mio. Ho scritto «raccordo regge» contando lato, verso, libro e secondo corpo, e non la distanza dal muro: nella prima inquadratura lei si fermava a metri dalla facciata, nella successiva ha le spalle al muro. L'ha notato chi rivedeva il montato. Nella riga di raccordo fra due inquadrature metto sempre anche la pianta: a che distanza sta dal fondo, che cosa tocca, che cosa ha dietro. Un salto di profondità con lei che corre parallela al fondo non si copre con l'ellissi né col post: si rigenera il solo punto caduto, scritto come stato finale visibile. Esito della nuova bozza da verificare.
+
+**Cliente/progetto:** generale.
+
+## [2026-12-02] Corpo da una tela con un primo piano incollato: i capelli si tagliano dove finiva il quadro del primo piano
+**Pattern:** quando il corpo si genera da una tela che contiene un primo piano approvato messo in scala, il generatore chiude i capelli sul bordo basso di quel primo piano (spesso la spalla). Prima di giudicare abito e viso, accosto il nuovo agli approvati della stessa persona a 260 px e guardo la massa dei capelli: un taglio diverso fa leggere «un'altra ragazza» anche con il viso identico. Correzione: tiro di sola modifica sui capelli (con viso reincollato dopo), oppure tela che porta già la lunghezza da un approvato a figura più ampia.
+**Evidenza:** su un progetto per un cliente, due generazioni con capelli alla spalla contro i capelli lunghi a metà busto di due immagini già approvate della stessa persona. Esito della modifica: da verificare.
+**Quando non vale:** quando il primo piano mostra già tutta la lunghezza dei capelli, o il taglio corto è voluto.
+**Cliente/progetto:** generale.
+
+## [2026-12-02] Far toccare una creatura e una figura: il contatto si prende da un comportamento vero della creatura, non da un gesto umano
+**Pattern:** quando il cliente chiede che una creatura e una figura impassibile «si tocchino», cerco prima che cosa fa davvero quell'animale (raccoglie fibre, beve gocce, si posa) e lo faccio accadere sulla figura. Il gesto resta tutto della creatura e la figura non reagisce, quindi il contatto non diventa tenerezza né sensualità e la figura ferma aiuta il video. Ogni figura «dà» una cosa diversa e così nasce un sistema per le date. Il composito puro di una creatura girata con un'altra luce si scarta subito: è l'«effetto accanto alla foto».
+**Evidenza:** un cliente, studio di interazione fra un colibrì e una figura in tre varianti (il colibrì raccoglie un filo, beve una goccia, si posa). Esito sul cliente e sul fermo immagine: da verificare.
+**Quando non vale:** quando la figura deve agire (danza, gesto delle mani) o la creatura è inventata e non ha comportamenti noti.
+**Cliente/progetto:** generale
+
+## [2026-12-02] Trasformare una figura approvata in una creatura: il cambio si nasconde in un taglio coperto, mai in una metamorfosi visibile
+**Pattern:** quando il cliente chiede che una figura «diventi» un animale, non propongo morph né scomposizione in particelle (a metà sono ibridi o filtri da app). Il cambio avviene in un fotogramma coperto da qualcosa del mondo della figura (flash, acqua, capelli), lei e la creatura non stanno mai insieme a metà, e la lettura «è diventata» la tiene una rima di posizione e scala (occhi su occhi, match cut). Vantaggio collaterale: la figura approvata non si genera mai in video, resta il fermo al pixel. Prima prova: animatic di solo montaggio con gli asset esistenti, 0 crediti.
+**Evidenza:** un cliente, tre varianti proposte (lampo, goccia, giro di capelli). Esito dell'animatic e approvazione finale: da verificare. Con lampi: tenere ≤ 3 al secondo (WCAG 2.3.1, a memoria, da verificare).
+**Quando non vale:** quando il cliente vuole vedere proprio il processo della metamorfosi (body horror, VFX dichiarato).
+**Cliente/progetto:** generale. Variante già usata per un cliente: il lampo (stroboscopio, la figura torna e la creatura resta).
+
+## [2026-12-02] Montaggio a lampi: anche il loop è un cambio da coprire; la scala di una creatura si confronta sul corpo, non sulle ali
+**Pattern:** in un 9:16 che si ripete in loop, il passaggio dall'ultimo al primo fotogramma è un taglio come gli altri: lo confronto pixel per pixel, e se cambia un elemento (la creatura sparisce, la figura resta) ci vuole un lampo anche lì. Per questo la scala del fermo finale si aggancia al primo fotogramma, non al fotogramma prima del primo lampo. Quando una creatura congelata frontale passa a viva di tre quarti, la «differenza di scala» la misuro testa-coda: l'apertura alare cambia con la posa e con il mosso, e mi dà un falso «più piccolo».
+**Evidenza:** giudizio sull'animatic di uno spot per un cliente: dall'ultimo al primo fotogramma 19.521 px diversi solo sull'uccello; testa-coda 330 contro 340 px, ali 543 contro 447. Esito della correzione: da verificare.
+**Quando non vale:** video che non va in loop (finisce sul nero o su un cartello).
+**Cliente/progetto:** generale.
+
+## [2026-12-02] «Diventa» non si legge da un taglio coperto: serve qualcosa che attraversi il cambio (corregge una voce precedente)
+**Pattern:** un taglio nascosto nel bianco o nel nero, anche con la rima occhi su occhi, a chi guarda alla cieca si legge «si alternano» o «al suo posto». Uno stroboscopio che ripete la figura identica peggiora: insegna la grammatica dello scatto successivo. Il finale in cui la figura torna intatta contraddice «diventa». Perché si legga una trasformazione, qualcosa deve passare senza interruzioni dalla figura alla creatura: luce, colore, massa o posizione, oppure tutte e tre. La creatura nasce alla scala della figura, non all'1-2% del quadro. Senza generare la figura, si può fare una sovraesposizione che la consuma per luminosità (gli occhi per ultimi), con la creatura che nasce dallo stesso bianco. Fissa la regola della lettura cieca prima di montare, e decidi prima anche l'uscita se fallisce.
+**Evidenza:** letture cieche di due versioni precedenti di uno spot («servizio fotografico», «si alternano», «incollato»). Esito della versione con la bruciatura (2026-12-03): prima lettura 0/2 («appare», «compare»), seconda 1/2. La bruciatura per sola luminosità fa leggere «lei si dissolve, lui appare dall'occhio», non «diventa». Se la figura non può cambiare né forma né materia, nessun montaggio e nessun movimento di camera (eyes in, through-object) la fa diventare: si legge come porta o viaggio. Si chiude con le due cose in sequenza.
+**Quando non vale:** quando basta «è apparso» (una rivelazione, non una metamorfosi).
+**Cliente/progetto:** generale.
+
+## [2026-12-03] «Manca l'aria da film d'azione» dopo più giri di immagini: prima si misura il suono per ripresa
+**Pattern:** se il cliente ripete «film d'azione» e ogni giro di riprese nuove migliora un pezzo senza chiudere, guardo lo stem musica fotogramma per fotogramma prima di proporre un'altra ripresa. Il segno del montaggio da spot è il dente di sega: il massimo sul primo fotogramma di ogni ripresa, poi un calo di 10-24 dB fino al taglio, e picchi piatti lungo tutta la corsa. Un inseguimento invece è una linea che sale. Altri due segni: i corpi che corrono sotto la musica di 14-19 dB e la stanza assente. Anche una voce pulita, posta in un vuoto di musica fatto per farla capire (+18 dB), suona come una battuta letta; il grido va dentro la scena (+4/+8 dB in banda voce) e dato a un corpo vicino in quadro.
+**Evidenza:** corsa di uno spot, in un montaggio intermedio, 3/12: cali dentro la ripresa da 10,5 a 24,0 dB, sd −30 contro musica −12, stanza −65, voci +18,2/+17,6. Il vuoto e le soglie di +10/+6 dB erano miei. Non ancora verificato all'ascolto di chi dirige lo studio.
+**Quando non vale:** montaggio musicale voluto (videoclip, trailer a colpi).
+**Cliente/progetto:** generale.
+
+## [2026-12-03] Scena a due in Seedance: la camera esegue, la recitazione no. Lo sguardo di una figura si scrive come posizione di camera e di testa
+**Pattern:** quando il cliente vuole una figura «viva» che interagisce con una creatura, prima di guardare la resa tolgo dal prompt ogni parola di immobilità messa per prudenza («jaw set», «keeps her place», «camera almost still»), perché il modello la esegue alla lettera. Poi scrivo l'attenzione come geometria (profilo o tre quarti verso la creatura, mento alzato, creatura davanti allo sguardo) e mai come recitazione («her eyes follow it»). Il riferimento frontale del volto tira verso la fototessera. Infine fisso la regola d'uscita prima di rilanciare.
+**Evidenza:** prima bozza di una scena per un cliente. Il modello ha rispettato il tre quarti, l'arco e l'ala sulla lente; «eyes follow, head turns» no, e la figura finisce frontale in camera per 3,9 s. «She is monochrome» le ha ingrigito la pelle. Esito della seconda bozza: anche con la geometria del profilo, la figura guarda in camera per 30 f e poi tiene gli occhi quasi chiusi per 82 f; la camera e l'uccello eseguono, la figura no. Strada chiusa dopo 48 crediti. Lezione: per una figura che deve agire, due bozze bastano a dirlo; la seconda va lanciata solo con una regola d'uscita contata in fotogrammi, e gli «occhi verso» con le palpebre chiuse non valgono come sguardo.
+**Quando non vale:** quando c'è un'immagine di partenza che fissa già la posa della testa.
+**Cliente/progetto:** generale
+
+## [2026-12-03] ERRORE: come ripiego ho riproposto una soluzione già bocciata dal cliente
+**Pattern:** prima di scrivere un ripiego, lo confronto con le bocciature scritte nel contesto del progetto e nei giri precedenti. Se il cliente ha chiesto «interagire davvero» e la generazione a due non recita, la strada è dividere il lavoro (ognuno anima ciò che sa fare) più un piano condiviso in cui la figura non deve recitare (alle spalle, viso fuori quadro). Il solo campo e controcampo si legge «separati».
+**Evidenza:** su uno spot per un cliente, il ripiego proposto riprendeva una versione già bocciata in un giro precedente; corretto nel giro successivo. Esito: da verificare.
+**Quando non vale:** se il cliente ha ritirato esplicitamente la bocciatura o se il brief è cambiato in modo da renderla superata.
+**Cliente/progetto:** generale
+
+## [2026-12-03] Controcampo preso da una clip esistente: il fondo lo decide il piano condiviso, e la creatura va girata verso la figura
+**Pattern:** quando in una scena a due c'è un piano condiviso (alle spalle di lei, la creatura davanti), quel piano mostra ciò che lei ha davanti. Il controcampo deve avere lo stesso fondo e la creatura rivolta verso di lei (se serve, specchiata). Prima di montare misuro il fondo dei tre pezzi a campione. Un salto di luminosità grande chiaro-scuro-chiaro si legge «messi insieme»: si corregge con maschera e fondo (0 crediti), oppure la clip va in coda come chiusa di marca. Non scrivo più «l'altra direzione può avere un altro fondo» prima di aver visto il piano condiviso.
+**Evidenza:** per un cliente, i due piani girati misuravano circa 124/144/142 RGB e circa 135/149/152; la clip esistente circa 35/47/43. L'uccello della clip aveva il becco a destra, mentre lei guarda a destra. Una mia nota precedente dava il fondo per libero. Esito della maschera: da verificare.
+**Quando non vale:** quando il controcampo guarda davvero un altro spazio (finestra, esterno) che il piano condiviso non mostra.
+**Cliente/progetto:** generale.
+
+- 2026-12-03, uno spot, controllo sul taglio di un montato: avevo scritto «nessun passo della presa a meno di 40 ms da un passo del montato» pensando a un passo isolato; in un piano il branco pesta ogni ~42 ms, quindi la regola era impossibile da rispettare e ha scartato la presa nativa. Prima di scrivere una distanza minima fra eventi, conta la densità degli eventi; lo scopo (niente passo doppio) si misura come fuso entro 5 ms, coperto di 10 dB o libero oltre 40 ms, sui picchi.
+- 2026-12-03, uno spot, regola di mix: prima di scrivere una soglia sul mix, controllare il valore del resto senza voci e quello della versione che passa.
+
+## [2026-12-03] ERRORE: un raccordo per ellissi scritto nella direzione non esiste se il primo fotogramma dopo il taglio mostra il moto opposto
+**Pattern:** avevo scritto «lei arretra verso il muro, il primo piano la trova già lì». Sullo schermo la frenata finiva piegata senza passi indietro, e il piano dopo apriva con lei che arriva di slancio, i capelli che frustano in avanti e uno stipite a una spanna dal naso: tutti leggono «sbatte contro il muro». Prima di affidare un raccordo a un'ellissi guardo i primi 10 fotogrammi dopo il taglio: chi guarda legge la direzione del moto e la superficie davanti al viso, non l'intenzione scritta. Se il cliente dice «da lì va fatto il primo piano», il primo piano si gira nello stesso luogo della frenata, non si raccorda.
+**Evidenza:** nota di direzione creativa su una frenata seguita da un primo piano, in uno spot d'azione. Terza volta che il responsabile dello studio tornava sul punto. Esito: da verificare.
+**Quando non vale:** quando il taglio è dichiaratamente discontinuo (jump cut, montaggio ellittico voluto) e non deve suggerire una continuità di movimento, oppure quando i primi fotogrammi dopo il taglio sono fermi e non mostrano alcuna direzione del moto.
+**Cliente/progetto:** generale.
+
+## [2026-12-03] «Ballano insieme» fra una figura e una creatura: lui guida, lei segue con ritardo; i due mai nello stesso tiro
+**Pattern:** quando il generatore porta la creatura sul viso a ogni tiro a due, la danza si costruisce con la figura generata da sola e la creatura composta da una clip viva. Il legame si legge come causa ed effetto con ritardo di 6-10 f (lui passa, lei risponde nella sua direzione) e un solo culmine condiviso. La scena unica la tengono, in ordine: occlusione dietro la testa, scala alla profondità, fuoco, luce e ombra coerenti, un riflesso su un oggetto lucido, camera mossa sul composito intero. Distanza ≥2 Lc per costruzione, così le guardie di contatto non entrano mai in gioco.
+**Evidenza:** un concept di ballo per un cliente, nato dopo due tentativi falliti: becco sul viso 3 su 3 nei tiri a due; campo e controcampo letto «due cose messe insieme» 2 su 2. Esito: da verificare.
+**Quando non vale:** quando serve un contatto vero (si posa, prende): lì il composito non regge l'appoggio.
+**Cliente/progetto:** generale
+
+## [2026-12-04] ERRORE: per proteggere le labbra ho congelato la testa; il ritmo a conteggio riuscito ha dato un metronomo frontale
+**Pattern:** un vincolo di sicurezza sul viso (labbra chiuse, niente denti) si mantiene evitando la geometria che lo mette a rischio (niente testa all'indietro), non bloccando il viso. «Chin level, eyes at the lens, centred» per 20 s riporta la fototessera che il cliente aveva già bocciato. Il conteggio («n eventi ogni n secondi») muove il corpo in Seedance 2.5. Se però il periodo è di un secondo esatto, il moto si aggancia alla griglia dei 24 f: la posa cambia in 2 f e poi resta ferma per circa 19 f. Conviene chiedere che il peso passi senza una posa d'arrivo, con un periodo non intero (da provare). La post-produzione non risolve il problema. L'interpolazione dello scatto crea un contorno fantasma sulla spalla e sdoppia le ciocche, e sul fermo non può fare nulla.
+**Evidenza:** prova su uno spot per un cliente: tempo di 1,00 s costante su 20 s; il 76% del moto concentrato in 3 f su 24, yaw 0 in 481 f, nessun battito di ciglia. Prova con `minterpolate` sui fotogrammi dello scatto.
+**Quando non vale:** inquadrature in cui la testa è fuori quadro o il soggetto è di spalle.
+**Cliente/progetto:** generale.
+
+## [2026-12-04] Sbloccare un elemento congelato: si scrive un campo di moto, non una nuova posa. Controllo positivo = il ripiego lento
+**Pattern:** quando correggo una testa (o altro) rimasta ferma per una parola di stato, controllo che il nuovo prompt non sostituisca «frontale per tutto il tempo» con «tre quarti per tutto il tempo»: con «throughout» Seedance esegue di nuovo uno stato. Si scrive l'intervallo entro cui l'elemento si muove a ogni evento. Per provare una regola d'uscita senza un video che la passa, la misuro sul ripiego già giudicato a vista: deve passare ciò che a vista è vivo e fallire solo sul difetto per cui serve il nuovo tiro.
+**Evidenza:** revisione di controllo su un video per un cliente. Regola misurata sulla versione rallentata ×1,5 del ripiego: scatto, testa e occhi passano; fermo fallisce sui fotogrammi 1-73 (spalle ferme a vista). Esito del nuovo tiro: da verificare.
+**Quando non vale:** se il ripiego ha lo stesso difetto su più criteri, non distingue nulla.
+**Cliente/progetto:** generale.
+
+## [2026-12-04] Un avanti-indietro a passate dispari non chiude il loop: la piattaforma lo rimanda da capo, quindi la fine va frenata su un fermo
+**Pattern:** per allungare un clip a una durata fissa (snippet musicale da 15 s) con andata-ritorno-andata, misuro anche la giunta ultimo→primo fotogramma, perché il post riparte da solo. Con passate dispari si chiude a metà moto: c'è un taglio netto a ogni giro. Si frena la fine con mezza rampa a coseno, presa dal vertice, fino a un fermo che stia vicino alla posa d'apertura (occhi chiusi o socchiusi), mai con una dissolvenza. L'inversione si nasconde meglio dove il soggetto fa un gesto di suo (il battito delle palpebre al giro).
+**Evidenza:** su un clip per un cliente: giunta a 15 s 15,96 contro 1,77 fra gli ultimi due fotogrammi; a 10 s (passate pari) 0,76. Esito della correzione: da verificare.
+**Quando non vale:** quando il video finisce su un nero o su un cartello.
+**Cliente/progetto:** generale.
+
+## [2026-12-04] «Stessa energia» di un video di riferimento: si misura in altezze-viso al secondo, e la regola si prova sul riferimento e sui bocciati
+**Pattern:** quando il cliente dà un video come metro di energia («non uguale, l'energia la stessa»), prima di scrivere la direzione misuro la velocità del corpo con il flusso ottico (p99 del modulo, camera ferma), divisa per l'altezza del viso, così che quadri e scale diversi si confrontino. La soglia d'uscita si scrive come una frazione del riferimento e si prova a 0 crediti: il riferimento deve passare e le bozze già bocciate devono fallire. Tre misure bastano: mediana, finestra di 5 s più lenta, fermo più lungo. Allegria del riferimento contro personaggio freddo: l'energia va nel corpo (moto continuo, peso che viaggia, braccia in alto nel 9:16), il viso resta assorto.
+**Evidenza:** su un progetto per un cliente, con uno script di misura provato in modalità test: riferimento 1,50 viso/s, fermo 0 f; una bozza accelerata ×1,5 0,17 e 47 f; una bozza successiva 0,27 e 19 f, cioè 6-9 volte più lenta. La lentezza non si vedeva dai fogli a 6 fps. Esito del tiro: da verificare.
+**Quando non vale:** camera in movimento o zoom (il flusso misura la camera); figure con abiti che si muovono da soli (tulle al vento).
+**Cliente/progetto:** generale
+
+## [2026-12-04] ERRORE: un taglio «nascosto dietro un occlusore» si giudica sull'occlusore che si muove, non su quanto quadro copre
+**Pattern:** avevo approvato un taglio interno a un'inquadratura perché il quadro era «per lo più pannello grigio» da tutte e due le parti. Davanti al pannello però passava una sagoma scura in moto: sul taglio salta di circa 200 px su 480, contro 21-26 px a fotogramma, e si legge come un fotogramma perso. Prima di nascondere un taglio dietro una massa, misuro la posizione di ciò che si muove ai due lati. Se nessun punto è pulito, sposto la testa e lascio il moto continuo, a parità di lunghezza così il suono non cambia durata.
+**Evidenza:** nota di verifica dei tagli di montaggio di uno spot. Esito: da verificare con il responsabile dello studio.
+**Quando non vale:** quando l'occlusore è fermo o il suo spostamento sul taglio resta entro il passo normale a fotogramma.
+**Cliente/progetto:** generale.
+
+## [2026-12-05] Seedance con audio di riferimento: il ritmo non lo prende dalla traccia, la geometria scritta sì. ERRORE: avevo dichiarato esaurite le parole
+**Pattern:** in un tiro con audio e prompt cambiati insieme, attribuisco all'audio solo ciò che il testo non poteva dare (rimbalzo sul battito, sincronia oltre il caso); tutto il resto lo attribuisco alle parole. Un ballo «lento» si corregge con passi brevi e ripetuti e con cambi di lato frequenti, non con una sola traversata del quadro, che esce come camminata da passerella. Le braccia alzate o tenute aperte fermano il peso e scoprono la manica: l'energia va nelle mani all'altezza del petto. Il fondale fa da testimone della camera: se la luminanza dell'angolo vuoto segue la scala del viso, c'è una spinta o una deriva, e l'energia misurata con il flusso è gonfiata fino a r × velocità di scala.
+**Evidenza:** un tiro per un video di un cliente: peso da 0,18-0,24 a 1,25/1,72 grazie alle parole sui terzi del quadro; sincronia R 0,264 contro un nullo di 0,367; angolo da 136 a 147 con il viso da 111 a 155 px (r 0,56). Il giudizio sul tiro precedente diceva «niente terzo prompt»: era sbagliato. Esito del tiro successivo: da verificare.
+**Quando non vale:** con un modello che dichiara di usare l'audio per il moto (da controllare sulla documentazione); fondali con luce che cambia di proposito.
+**Cliente/progetto:** generale
+
+## [2026-12-05] Sfondo nuovo su un campo e controcampo composito: la geografia fa l'interazione
+**Pattern:** quando a una scena a due montata da pezzi separati si dà un fondo, si sceglie un luogo con una direzione (una sorgente, per esempio il sole). Lei è girata verso la sorgente, lui sta davanti alla sorgente. Così il piano vuoto alle sue spalle diventa ciò che lei guarda, e la luce che lei ha già, se morbida e frontale, diventa la sorgente con una sola virata. Prima di proporre, si misurano il fondo e la luce attuali sul file: la premessa del brief («nero, flash») può essere sbagliata.
+**Evidenza:** per un cliente, il brief diceva nero e flash, mentre la versione esistente era grigio-acqua 131/146/148 con luce morbida. Lettori ciechi di quella versione: «alle sue spalle c'è il vuoto». Esito: da verificare.
+**Quando non vale:** quando il fondo è astratto (campo di colore): lì non c'è geografia e il vuoto resta.
+**Cliente/progetto:** generale
+
+## [2026-12-05] Composito su fondo nuovo: il bordo di luce a fascia costante fa ritaglio; un fondo chiaro scopre l'alone di un ritaglio nato sullo scuro
+**Pattern:** quando giudico un composito, guardo prima tre cose a 3×. (1) Il bordo caldo: se ha lo stesso spessore lungo tutta la sagoma, più un filo scuro all'esterno, si legge come ritaglio. Un bordo di luce esiste solo dal lato della sorgente e cambia spessore. (2) L'interno delle ciocche e i buchi nei capelli: devono prendere il fondo, non il colore del bordo. (3) Un elemento ritagliato su fondo scuro (ali, piume) porta l'alone scuro su qualunque fondo chiaro: un fondo chiaro va scelto solo se il ritaglio è nato chiaro. In più, un sole o un disco nella stessa posizione in campo e controcampo rompe la geografia anche se ogni quadro è bello.
+**Evidenza:** su una serie di compositi per un cliente, in due quadri c'era una fascia pesca di 8-10 px su calotta, collo e spalla, con le ciocche riempite d'arancio. In un terzo quadro l'ala destra del colibrì (un ritaglio RGBA nato al tramonto) era sfrangiata di nero, e il disco stava nello stesso punto in tutti e tre i quadri. Esito con il responsabile dello studio: da verificare.
+**Quando non vale:** con una sorgente davvero diffusa tutto intorno (nebbia illuminata da dietro), dove un bordo uniforme è fisico.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Composito senza bordo di luce: se la sorgente della lastra tocca il bordo, si sposta la sorgente, non si aggiunge luce
+**Pattern:** quando un soggetto con la sua luce va su una lastra con una sorgente forte (sole, lampada) e il bordo di luce è vietato (limiti sulla pelle o direzione sbagliata), il segno del ritaglio è la sorgente che tocca il bordo senza velarlo. Si sposta o si ingrandisce la lastra finché fra il bordo e l'alone resta una fascia scura, misurata come L medio entro 60 px dal bordo. Non si scurisce un calo intorno alla sagoma, perché fa l'alone scuro. Dove la sorgente non c'è (il campo), il caldo chiesto dai lettori non ha fonte e non si mette.
+**Evidenza:** due inquadrature di un progetto per un cliente. Sul fronte, fondo a L 28-34 e pelle a 147-159: regge senza caldo. Di spalle, fondo a L 48-84 entro 60 px dal profilo, con punti sopra 90 a contatto: unico segno di ritaglio rimasto. Esito dopo lo spostamento non ancora verificato.
+**Quando non vale:** se il sole deve stare a contatto del profilo per il racconto, cioè il soggetto che entra nella luce. Allora serve il velo sul bordo, e quindi un tiro o il permesso di compliance sulla zona del viso.
+**Cliente/progetto:** generale
+
+## [2026-12-07] ERRORE: ho letto come «flash» una luce morbida da studio. Il fondo deve poter aver prodotto la luce del soggetto; il caldo va solo nelle sorgenti
+**Pattern:** prima di dare buono un composito, misuro il fondo originale della sorgente (luminanza e tinta). Una figura illuminata da una luce morbida che avvolge fino al bordo presuppone un luogo chiaro intorno. Su un fondo quasi nero si legge «studio», anche se bordi e pelle sono puliti. La soluzione è il fondo che prende la luce del soggetto: si alza con un velo dello stesso colore, dosato per piano (tronchi scuri vicini, il resto più velato), e la luce del soggetto non si tocca. In una serie con un sole in alcuni quadri, la regola è che il caldo sta nelle sorgenti, mai sulle superfici, e che le ombre del fondo hanno la stessa tinta in tutti i quadri.
+**Evidenza:** una serie di compositi per un cliente. In una versione intermedia avevo dato buono il fronte («flash nel bosco al buio»). Tre lettori ciechi su tre l'hanno letto come ritaglio (6, 6 e 4 su 10). Sorgente: fondo L\* 60 a\* −4 b\* −3; composito: L\* 7,5, b\* +2/+7, con un tronco illuminato caldo; spalla con passaggio di 1 px da L\* 3 a 54. Esito della correzione: da verificare.
+**Quando non vale:** con un flash vero (caduta netta, ombre dure, speculari puntiformi), dove il fondo nero è fisico.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Un velo d'aria su un fondo si giudica su p5 e p99 rispetto agli altri quadri, non sulla mediana. Le soglie di bordo vanno scritte con l'alfa
+**Pattern:** se un fondo va schiarito con un velo, mescolarlo verso un grigio fisso alza il nero e abbassa le luci. Il quadro esce piatto, e i tronchi o le linee verticali si leggono come una tenda. Il velo si mette solo sotto la soglia delle sorgenti (i buchi di cielo restano i punti più chiari), il piano vicino tiene il nero, e i p5 e p99 si confrontano con quelli degli altri quadri della serie. Quando scrivo una soglia di bordo, la definisco con l'alfa (per esempio A ≥ 0,98) e con le colonne di misura. Se no chi esegue misura la miscela con il fondo e il numero non si può riprodurre.
+**Evidenza:** su un progetto, il fronte velato aveva mediana 17,5 (in soglia), ma p5 6,5 e p99 45,7. Due altri quadri della serie misuravano 3,9/48,8 e 3,8/56,5. A occhio era «grigio spento». Il mio «+6/+8» di una revisione precedente non era riproducibile: chi eseguiva misurava −13,9 sullo stesso file.
+**Quando non vale:** con una nebbia vera, fitta e uniforme, dove l'assenza di neri è fisica e voluta.
+**Cliente/progetto:** generale
+
+## [2026-12-07] Comandi che escono a tempo sul video: i tempi si giudicano sul registro, la registrazione di Playwright duplica i fotogrammi
+**Pattern:** per giudicare se una UI è sparita prima di un taglio a velocità reale, leggi il registro numerico (`currentTime` e opacità ogni 100 ms), non i numeri del rapporto né i fotogrammi a 4 al secondo. `recordVideo` di Playwright esce a 25 fps ma ripete gruppi di 2-6 fotogrammi uguali: va bene per la sensazione (la riga esce con la sfocatura, torna sulla galleria), non per una dissolvenza di 160 ms. Prima di giudicare un velo su un fotogramma «chiaro», controlla sul file se è un lampo: lì la cattura pallida è vera.
+**Evidenza:** uno spot, rimedio del 7/12. Il rapporto diceva «0 da 14,49 s» a 390, il registro diceva 0 da 13,771, cioè 146 ms prima del titolo. Un fotogramma con luminanza media 203 sul file era un lampo (246 due fotogrammi prima), non un difetto di cattura.
+**Quando non vale:** con una registrazione a fotogramma costante, fatta con uno strumento di cattura dello schermo o con `requestVideoFrameCallback` registrato.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] ERRORE: uscite di bordo non raggiungibili e un'alfa 0 che apre un buco. La soglia si prova sulla lastra, la toppa si giudica sulla forma che resta
+**Pattern:** prima di scrivere un'uscita in L\* per una zona di ritaglio, la provo sulla lastra sola, nelle stesse colonne. Se la lastra cade già dentro quella fascia, il criterio non si può raggiungere: allora si scrive come forma (per esempio «nessuna zona chiusa dalla sagoma sopra N px») o come distanza dalle due parti accanto. Quando chiedo un'alfa 0 su un lembo dentro una sagoma (ala, ciocca), immagino prima la sagoma che resta. Se lascia una finestra chiusa o un pezzo che pende, la correzione giusta è un'alfa parziale (il mosso è semitrasparente), non un'alfa 0. Un difetto che rimando come «fuori classifica» per più di due giudizi e che si vede a 1× diventa un rilievo.
+**Evidenza:** su un ritaglio per un cliente, il criterio «L\* 20-40 > 150 px» era fallito per colpa della lastra (63 → 22 sulle righe non toccate). Con l'alfa 0 sotto l'ala, a 1× l'ala si leggeva strappata. I px rotti sulla perla erano stati rimandati per quattro giudizi di fila. Esito della correzione: da verificare.
+**Quando non vale:** quando il lembo è davvero un avanzo di fondo staccato dalla sagoma, cioè non chiuso fra due parti del soggetto.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Firmare un prompt su lastra: misura sulla lastra ciò che il prompt dice, e tara il cancello sul difetto già bocciato
+**Pattern:** prima di firmare un prompt image-to-video, misuro sulla lastra ogni aggettivo che descrive l'oggetto critico, cioè colore, chiarezza e contrasto del segno. Una frase che contraddice la lastra (per esempio «same colour as the leather» su cifre più chiare di 4-5 L\*) invita il modello a far sparire il segno. Un cancello numerico si firma solo se è già stato provato su due tratti: deve bocciare quello che il cliente ha bocciato e far passare quello che ha approvato. Altrimenti è cieco, come una misura che in un caso precedente aveva declassato a rumore uno scivolamento visibile. I limiti di validità si scrivono sull'asse che scorcia davvero: una tavola che gira sul dorso perde larghezza, non altezza.
+**Evidenza:** uno spot, firma del piano POV. Copertina L\* 51, C\* 29, h 43, descritta come «pale pink-beige». Il bianco pieno del lampo cadeva in fotogrammi diversi da quelli indicati nel piano. Esito della prima prova: da verificare.
+**Quando non vale:** prompt text-to-video senza lastra; oggetti senza un difetto già giudicato dal cliente su cui tarare la misura.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Soggetto generato in un luogo vero: la pianta del sole decide se il composito della creatura regge
+**Pattern:** quando un soggetto va rigenerato in un luogo in controluce e la creatura del controcampo è un composito già chiuso, si disegna prima la pianta del sole. Nel campo il sole sta dietro il soggetto. Nel controcampo, cioè dal soggetto verso la creatura, il sole sta quindi dietro la camera, e la creatura illuminata di fronte (com'è già il composito) diventa coerente senza toccarla. Fra camera e creatura va un velo di foschia del luogo, che fa da colla. Le decorazioni del luogo si trasformano nel segno del brand (qui sagome di carta nere, grandi e piatte), così il luogo porta la tesi e non è un fondo. Le uscite «girato lì» si scrivono come misure di luce: lato e larghezza variabile del bordo, nero dei capelli contro il nero del fondo, L\* del viso che sale girandosi verso il sole.
+**Evidenza:** uno spot per un cliente, direzione del luogo per un personaggio-creatura (indicazione della direzione creativa, festa di giorno nel bosco). Esito: da verificare.
+**Quando non vale:** quando la creatura si rigenera nella stessa ripresa del soggetto; luce piatta senza direzione.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] ERRORE: postura scritta nel prompt, giudicata solo sul gesto. E una regola di grade citata senza il suo «quando non vale»
+**Pattern:** un aggettivo di postura nel prompt («body pitched far forward») il modello lo esegue in tutta la ripresa. Prima di cercare una finestra migliore misuro la postura sulla sorgente intera: busto anca→spalle contro la verticale, con MediaPipe, in 2D più un confronto con un altro corpo nello stesso quadro, che annulla il rollio. Se tutte le finestre stanno entro ±2°, nessuna finestra la corregge: si corregge la causa nel prompt, cambiando solo le frasi di quel corpo. Per chi insegue a velocità piena il busto si scrive quasi dritto (riferimento: ~14° la parte alta, Nagahara 2014). Il busto molto inclinato è l'uscita dai blocchi e si legge «piegato», non «veloce». Il cancello si tara su chi il cliente ha bocciato e su un corpo che non ha mai ripreso. Secondo punto: prima di citare una mia regola per vietare una correzione, rileggo il suo «quando non vale».
+**Evidenza:** uno spot, una scena, 7/12. Corpo che insegue a 19,2° in 2D nella finestra usata, contro 6,2° dell'altro corpo nel quadro. Le finestre migliori arrivavano a 17,2°. Giudizio del responsabile: «troppo piegata in avanti». Il 3/12 avevo giudicato solo il braccio. In un giudizio precedente avevo vietato di graduare quella scena verso un'altra citando una regola del 23/11, che vale solo dentro lo stesso luogo. Esito del rigirato: da verificare.
+**Quando non vale:** pose volute (tableau, still); corpi di spalle pieni, dove l'angolo 2D non legge il beccheggio.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Segno su una superficie che ruota, in image-to-video: fermo, poi scatto. E un ritocco della lastra sotto soglia è solo un altro tiro
+**Pattern:** se un segno (goffratura, logo) su una copertina o un'anta che ruota cambia forma mentre ruota, non lo si cura ritoccando l'input. Si cambia il tempo del gesto: superficie ferma 6-8 fotogrammi, dove il segno tiene, poi rotazione veloce e mossa, con l'ellissi in un lampo o in un taglio già presente nel film. Per i fotogrammi mossi il cancello si ritara (scivolamento perpendicolare sì, contrasto sospeso). Prima di lanciare una lastra ritoccata si misura ΔL* nella maschera contro l'originale: sotto 1-2 L* il modello vede lo stesso input. Una misura del segno relativa alla texture della superficie è cieca se in origine texture e segno scivolavano insieme: si misura contro i bordi.
+**Evidenza:** uno spot, inquadratura in soggettiva di un libro. Prime due bozze: il segno tiene nei primi 7 fotogrammi e si sfalda dall'ottavo, con l'apertura a 0,6× rispetto al riferimento. Lastra ritoccata a ΔL* +0,49 di media. La misura del segno contro la texture della pelle (lentiggini) risulta piatta anche sul riferimento, mentre la misura contro i bordi la fa fallire.
+**Quando non vale:** quando il segno deve leggersi durante la rotazione (pack shot) → inserto vero o 3D dichiarato; ritmi in cui una pausa sul gesto cambia il senso della scena.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Aggancio di luce su una bozza che deriva: l'esponente unico trascina la deriva, serve una retta per fotogramma
+**Pattern:** agganciare l'esposizione di un'inquadratura rigirata al primo fotogramma (Y(primo) = Y(ultimo del vicino)) funziona solo se la sorgente è ferma di luce. Se la bozza schiarisce o scurisce dentro la finestra, un esponente unico porta la deriva in tutta l'inquadratura: media, p99 e salto d'uscita saltano fuori banda insieme. Prima di scrivere la regola misuro la Y per fotogramma della sorgente graduata. Se la pendenza supera quella dell'approvato, prescrivo un esponente per fotogramma sul quadro intero su una retta (Y vicino → Y vicino + pendenza·i), con il passo massimo fra fotogrammi e il salto d'uscita come bersagli. Poi simulo sul pre-encoder prima di firmare. Fra due bozze che passano il cancello tecnico, scelgo quella in cui la scena fa il suo lavoro (qui: la sensazione che gli inseguitori le stiano addosso), non quella con i numeri migliori.
+**Evidenza:** uno spot, inquadratura rigirata, 7/12. La bozza saliva di +0,78 Y/f per 10 f (27,6 → 35,4), contro −0,33 della ripresa approvata. Con l'esponente unico: media 32,91, p99 60,6, salto sull'inquadratura vicina −3,76. Con la retta 27,57 − 0,06·i simulata: p99 55,2, k 1,00-1,18, passo ≤ 0,043. Una bozza alternativa passava la luce meglio ma perdeva la caccia. Esito sul giudizio finale: da verificare.
+**Quando non vale:** quando il cambio di luce dentro l'inquadratura è il fatto della scena (una porta che si apre, un lampo): lì la deriva si tiene e si lavora sui giunti.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Film col testo nei pixel portato «a schermo intero»: la barra fissa ruba altezza, quindi si prova alle finestre vere del browser
+**Pattern:** un quadro 16:9 sotto una barra fissa non entra mai a tutta larghezza su uno schermo 16:9. Con la regola unica «contain» restano fili neri di 12-30 px, che si leggono come un lettore che quasi entra, non come una scelta. Prima di firmare si guarda alle finestre reali (schermo meno circa 125 px di barre: 1470×830, 1512×857, 1728×992, 1920×955, 2560×1315), non solo alle misure dello schermo. Poi si dà una tolleranza di riempimento che taglia solo dal lato dove il testo ha più aria (qui il fondo: 84/1080 contro 44 in alto), fino al rapporto in cui il testo resta bilanciato. Bande larghe (≥ 5% per lato) vanno bene; quelle sottili no. E prima di giudicare catture di un'impaginazione, controlla che siano successive all'ultimo commit: le catture del 4:5 erano precedenti all'introduzione del tema scuro e mostravano comandi bianchi su bianco.
+**Evidenza:** uno spot sulla home di un sito, 7/12. Con la regola unica le strisce erano di 30 px a 1920×1080 e 24 px a 1512×857, mentre l'apertura sopra andava da bordo a bordo. Con `cover` ancorato in alto fino a r 1,87, simulato iniettando il CSS, le strisce vanno a 0 e la coda della g resta a 23-51 px dal fondo. Esito finale ancora da verificare.
+**Quando non vale:** quando il testo nei pixel non ha margine su nessun lato, oppure quando la pagina non ha barra fissa (lì il contain 16:9 su uno schermo 16:9 è già pieno).
+**Cliente/progetto:** generale (nato sulla home di un sito).
+
+## [2026-12-07] Porta su un parametro del grade (esponente k): si giudica sull'uscita, e la porta della finale si scrive sull'uscita
+**Pattern:** una porta sul parametro di una correzione (passo di k ≤ 0,05) è una misura indiretta. Prima di giudicare uno sforamento, calcolo quanto vale in codici del file (255·y^k·(y^Δk − 1)) e misuro direttamente ciò che la porta protegge: percentili bassi di L* per fotogramma (p10, p25, p50) e i loro passi. Un esponente per fotogramma che tiene la Y media su una retta può comunque far fare alle ombre una U (scendono mentre i medi salgono), e la porta su k non la vede: nella finale va una porta sui percentili.
+**Evidenza:** uno spot, su una correzione di luce di una scena. Passo 0,0514 (eccesso 0,0014 = meno di 0,1 codici a 8 bit) fra due fotogrammi consecutivi, dove p50 si muove di 0,44, contro 0,53 in un altro passo della stessa finestra con un passo di k di 0,0228. Il p50 dentro la scena fa 7,30 → 4,84 → 6,00, contro 7,17 → 6,33 di una versione precedente. Esito sul giudizio finale: da verificare. Seconda prova, sulla finale: tre porte assolute (p99, p50 di un fotogramma, a* dei neutri) sforate da 0,67 e 0,73 codici e da ΔE 0,21. Prima di accettare ho misurato la sorgente grezza: il p99 lo fanno le lampade (63 → 69,5 → 61 già prima del grade), quindi è contenuto, non deriva. Una porta assoluta su un solo fotogramma di giunto si sostituisce con il salto attraverso il taglio (la porta sul passo estesa al passaggio fra le due inquadrature).
+**Quando non vale:** quando lo sforamento vale almeno un codice del file, o quando la misura diretta mostra che il passo che sfora è il più mosso della finestra.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Cancello per un tiro unico: tre fasce e parametri nascosti scelti da un dato indipendente
+
+**Pattern:** quando un cancello numerico decide un tiro unico, ogni soglia ha tre fasce: verde, occhio, boccia. Il tetto di bocciatura sta fra il rumore massimo misurato dove la verità è nota (un sintetico con difetto zero) e il difetto vero più piccolo, sotto quest'ultimo. Un parametro che non si conosce (la focale) si fissa con un dato che non dipende dalla cosa giudicata (la rigidità della tavola, non il segno), mai con «passa se passa a uno dei valori». Gli angoli si ancorano al numero di riferimento misurato con lo stesso strumento, così la differenza fra le due scale si annulla.
+**Evidenza:** un'inquadratura in soggettiva di uno spot, 7/12. Il regista chiedeva di portare la soglia da 0,25 a 0,30 per salvare un falso negativo da 0,28: margine 0,02. I difetti veri più piccoli erano 0,64 e 0,76. Alla focale vera il rumore dello scatto era 1,24, non lo 0,72 dichiarato. La scelta per posa media prende la focale vera o quella vicina in 5 varianti su 5 (lette dalle tabelle). Esito del tiro: da verificare.
+**Quando non vale:** quando non esiste un difetto vero misurato da usare come tetto, o il sintetico non riproduce la fonte del rumore (texture, compressione). Lì le fasce sono ipotesi e decide l'occhio.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Controcampo e lastre in controluce: la lastra si confronta con il piano che guarda nella stessa direzione. E una soglia di tinta si misura su un materiale neutro
+**Pattern:** in una pianta con il sole dietro il soggetto, il controcampo guarda lontano dal sole. Lì i raggi deboli sono fisici, quindi la lastra non si giudica contro il campo ma contro il piano che guarda nella stessa direzione (il piano sopra la spalla). Su quel piano si controlla una cosa che il grade non dà: se ci sono superfici colpite dal sole o no. La tinta si corregge, il tempo atmosferico no. Il fondo più coerente per il controcampo è un ritaglio del piano sopra la spalla (stessa direzione, ottica più lunga), non una lastra nuova. Secondo punto: «ombre della pelle contro ombre del fondo» misura il materiale, non la luce. La tinta della luce si confronta su un neutro (abito nero, capelli) contro il fondo alla stessa profondità, come per la misura del nero. Di spalle l'identità sta in capelli, orecchio e orecchino: la sagoma dei capelli (nodo sì/no) si raccorda prima del bagnato.
+**Evidenza:** uno spot, due inquadrature. Lastra del controcampo: L\* p50 32, nessuna foglia al sole, contro il piano sopra la spalla con p50 62 e foglie al sole; il rapporto l'aveva confrontata con un altro piano. Misura pelle/fogliame Δa 6: su abito/edera Δa 4, Δb 2,5. Misura del nero contro il fondo a 10 m: Δ 8,6; contro l'edera vicina: Δ 0,7. Esito del piano sopra la spalla rigenerato e del ritaglio: da verificare.
+**Quando non vale:** cielo coperto o nebbia senza sole in tutti i piani; materiali neutri che hanno una tinta propria forte.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Una festa a cui la compliance toglie tutti i segni, con abiti scuri e figure ferme, si legge cerimonia
+**Pattern:** se le regole tolgono mani alzate, bicchieri e telefoni, la festa resta affidata al movimento delle comparse e all'allestimento. Abiti scuri + fila ferma rivolta alla camera + protagonista seria = funerale o setta. Nella direction scrivo il verbo delle comparse (si girano l'una verso l'altra, ondeggiano), non solo «rade e sfocate».
+**Evidenza:** in uno spot per un cliente, alla prima verifica un lettore cieco su 2 ha scritto «effetto funerale, sembrano incollate». Alla verifica successiva, con il verbo nel prompt (due girati l'uno verso l'altro, uno che cammina), già al primo tentativo la fila sparisce (riletto internamente).
+**Quando non vale:** con la musica sopra e comparse in movimento nella clip.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] ERRORE: banda di esposizione del viso scritta in una scala e applicata in un'altra. In controluce il bordo lo fanno i capelli, non il viso scuro
+**Pattern:** una soglia di L\* si scrive con lo strumento che farà il cancello, e ci si ancora il riferimento misurato con quello stesso strumento (il riferimento in studio). In controluce non fisso un L\* assoluto del viso: chiedo il viso **sotto la foschia accanto alla testa** di 25-35 L\* (valore vero −33). Un viso «leggibile come in studio» con un fondo a 70-80 c'è solo con una sorgente davanti, cioè proprio con l'aspetto da studio. Quando i lettori dicono «studio» su un viso già giusto, cerco la prova del sole sulla testa: la corona dei capelli, l'orecchio, il bordo della guancia. Il bordo nasce dalla tessitura dei capelli (ciocche alzate), non dall'abbassare il viso: i capelli tirati a specchio del riferimento non prendono luce.
+**Evidenza:** su uno spot per un cliente, la banda 48-58 era scritta su riquadri a mano (riferimento = 60) e applicata con la maschera Vision (riferimento = 54,3): 0 tiri su 8 dentro. In un tiro: viso 42,3, foschia 81. Sugli 8 tiri il bordo massimo (1,95) cade sul viso più chiaro (47,8, capelli mossi); i capelli lisci danno 0,39-0,50. Esito della riga sui capelli: da verificare.
+**Quando non vale:** luce frontale o piatta, dove il L\* assoluto del viso è la misura giusta; cancelli d'età, che decide compliance su un'altra base.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Bozza che apre tardi: l'attacco si sceglie dal primo fotogramma col difetto, e l'apertura si nasconde tutta nel lampo
+**Pattern:** se una bozza tiene fermo l'oggetto più a lungo del chiesto e poi lo fa girare cambiando il segno, non si monta l'apertura: si sposta l'attacco in modo che l'ultimo fotogramma a vista sia il primo passo del moto, ancora intatto, e che il primo fotogramma col difetto cada nel bianco pieno. **Il primo passo si prende dal cancello (primo fotogramma non verde sui fermi), mai da una striscia a 6 fps: «ultimo intatto» e «primo che si muove» possono essere due fotogrammi diversi.** Al primo passo guardo anche le mani: in image-to-video la pelle si spiana quando parte il moto. Il moto della camera si misura su più zone di solo pavimento, disegnate e salvate prima della misura, con la mediana per passo. Il lampo si simula come miscela verso il bianco tarata sulla luma media del montato: se la deviazione standard che esce coincide con quella del montato, la simulazione dice cosa resta leggibile. È una decisione nuova, da portare al cliente, perché cambia il gesto visto. Prima di riproporre un'opzione, controllo che il cliente non l'abbia già scartata.
+**Evidenza:** uno spot, inquadratura in soggettiva su un libro, una bozza del 7/12. Seedance: 0,25 s di fermo chiesti, 1,17 s dati; apertura in 21 fotogrammi; ai fotogrammi 32-33 cambia la cifra stampata, mentre l'ultima cifra tiene la larghezza, quindi non è scorcio; la grana della pelle si spiana in un fotogramma. Lampo simulato: dev. std 32-34 e 20-21 contro i 33 e 21 dello spot; la cifra ancora leggibile a luma 181. ERRORE: innesco al fotogramma 29 preso dalla striscia, ma il 28 era già in moto (0,63 px/f a FOV 60) e la mano già spianata (grana 6,7 → 4,6); attacco corretto al fotogramma 16. Avevo scritto «camera 10 volte più ferma»: su 5 zone pulite 0,05 contro 0,12 px/f, entrambe ferme; il fermo immagine viene dal libro immobile. In una nota successiva avevo riproposto «togliere la scritta» dopo che il cliente aveva detto che la scritta serviva. Esito della decisione presso il cliente: da verificare.
+**Quando non vale:** se il montaggio non ha un lampo o un taglio già approvato in quel punto; se il fermo che resta a vista supera circa mezzo secondo con la camera immobile, dove il rischio di fermo immagine pesa più del segno.
+**Cliente/progetto:** generale
+
+## [2026-12-07] Lastra persa sotto un titolo: prima di modellarla, cerca la ricetta originale e rifai la catena prima del grade
+**Pattern:** quando un reframe deve ricostruire lo sfondo sotto un testo già impresso, non si stima lo sfondo dal fotogramma graduato con modelli lineari, perché un grade non lineare li rompe. Si cerca nel codice di montaggio come era stato fatto lo sfondo (velo, inchiostro, grana) e la sorgente senza perdita prima del grade. Si rifà la catena e se ne verifica l'identità al bit contro il master graduato. Anche l'inchiostro va messo prima del grade, mai dopo. Le soglie di traccia si tarano sul fondo della misura, cioè sulla stessa misura applicata a una lastra pulita per costruzione. Una misura globale va provata su un fotogramma senza testo prima di crederle.
+**Evidenza:** uno spot, versione 4:5, coda del titolo. Il modello Lab fatto in precedenza teneva entro 2-3 codici. La catena del velo, applicata alla sorgente senza grade e seguita dal grade originale, dà al massimo 0,93 di media e un p95 di 2,0, con il grade identico al bit a quello del master. La misura globale di traccia dà 20,8 su un fotogramma che non ha titolo. Il fondo della misura locale è 0,93 / 3,2. L'inchiostro del modello precedente era 4 codici più caldo, perché era stato messo dopo il grade. L'esito va ancora verificato con chi aveva fatto il modello e con il responsabile dello studio.
+**Quando non vale:** se la sorgente prima del grade non esiste più, o se il grade non si riproduce al bit. Allora il modello torna l'unica strada, con soglie più larghe dichiarate.
+**Cliente/progetto:** generale (nato su uno spot).
+
+## [2026-12-07] Testo bruciato nel video e cover sul web: la soglia si ricava dall'aria del testo, il taglio si divide fra i due bordi
+**Pattern:** quando un titolo è dentro il film, il limite del cover si calcola dall'aria totale dei glifi sull'asse tagliato, non da un bordo solo. Il taglio si divide con `object-position` (qui 25% alto / 75% basso, con più aria in alto perché la barra scura si attacca ai glifi scuri). Prima di fissare la soglia si misura la finestra reale del cliente (rapporto utile sotto la barra), non una stima "schermo meno 125 px".
+**Evidenza:** in uno spot il titolo ha 44 px d'aria sopra e 84 sotto su 1080. La prima versione (taglio solo dal fondo) arrivava a 1,87; la finestra Chrome del cliente era a 1,904, quindi la regola non scattava mai. Dividendo il taglio 25/75 si arriva a 1,95 senza tagliare glifi.
+**Quando non vale:** sotto il 16:9 il taglio è ai lati: se il testo è largo (qui 93% del quadro) non c'è aria da spendere, restano le bande. Lì l'unica strada è ricomporre il titolo con un'area sicura nel master.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Due formati dallo stesso girato: l'area sicura di uno è il campo visibile dell'altro
+**Pattern:** quando un 4:5 da telefono si ricava a piena altezza da un 16:9 che sul computer viene tagliato in alto e in basso (cover), ciò che il regista lascia nelle fasce sacrificabili del 16:9 (frammenti di mani, oggetti) nel 4:5 si vede. La regola sui frammenti (< 60 px) va scritta su tutti e quattro i bordi del 4:5, non solo sui lati. Viceversa, il file 4:5 non deve mai ereditare il fit o la posizione del ramo da computer. Per una chiusura grafica su pagina ferma: la lastra va presa dal fotogramma subito prima dello stacco, così sul taglio la pagina non salta, e la grana a ogni fotogramma tiene vivo il quadro.
+**Evidenza:** uno spot, versione 4:5. Il 16:9 è tagliato fino al 6,6% in basso (giudizio 33), mentre il titolo del 4:5 ha solo il 4,1% sotto. La lastra presa dal fotogramma prima dello stacco dà un taglio identico al 16:9 (52,2 contro 51,5 di differenza), e il «respiro» tolto vale ≤ 0,85 codici.
+**Quando non vale:** se il 4:5 sul telefono è anch'esso in cover dentro un riquadro di rapporto diverso.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] ERRORE: «telefoni identici» scritto per categoria di dispositivo, non per rapporto. Le prove di invarianza si scelgono dal rapporto utile
+**Pattern:** quando una regola CSS cambia un valore dentro un intervallo di rapporti che esiste già, le finestre da tenere «pixel-identiche» si scelgono calcolando il rapporto utile di ognuna (larghezza ÷ altezza del riquadro), non per tipo di dispositivo. Ogni finestra che sta già nell'intervallo cambia per forza, anche se è un telefono. Prima di firmare il brief, va scritto accanto a ogni finestra il suo r e in quale ramo cade.
+**Evidenza:** uno spot, in un brief. Avevo messo 568×320 fra i telefoni identici, ma era a r 1,844, già dentro il ramo cover esistente, e lo spostamento 50% 0 → 50% 25% lo ha cambiato (97.000 px). Il designer UI l'ha segnalato come deviazione e io l'ho accettato in un brief successivo: il titolo ci guadagna (sotto 13,6 → 16,5 px).
+**Quando non vale:** quando la regola nuova apre un intervallo che prima non esisteva: lì l'identità vale per tutto ciò che sta fuori.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] ERRORE: una soglia relativa (viso contro foschia) scritta su riquadri a mano e misurata sull'anello del cancello. E «open shade» nel prompt è il look da studio
+**Pattern:** stesso errore di una voce precedente, la seconda volta su una differenza invece che su un valore assoluto: ogni termine di una soglia relativa si scrive con lo strumento del cancello, e prima di firmarla si prova sui tiri già giudicati dai lettori. Deve separare il bocciato dal promosso; se due bocciati stanno ai due estremi, la soglia si toglie. Quando una prova tiene fisso il testo, il testo è fra le cause possibili: prima di accusare il riferimento, leggo le parole di luce del prompt sulla voce dell'atlante. «Open shade» vuol dire pelle pulita, morbida, fredda, cioè quello che i lettori chiamano «studio». Un bordo chiesto insieme all'ombra aperta perde. Un petto rivolto alla camera più chiaro del viso, in un controluce, si legge da studio anche con la corona e l'orecchio accesi.
+**Evidenza:** −25 scritto su riquadri a mano (foschia 81 su un tiro), mentre l'anello dello script del cancello dava 53,3. Sull'anello un tiro a −30 e un altro a −11, tutti e due a 4/10. Un terzo tiro: collo-petto +15 sul viso, con le prove del sole più forti, previsto 4-5. Esito della strada alternativa e dei lettori: da verificare.
+**Quando non vale:** luce frontale voluta; soglie d'età, che decide compliance.
+**Cliente/progetto:** generale
+
+## [2026-12-07] Un lampo ricomposto si verifica su croma e contrasto locale, non solo sulla luma media del quadro
+**Pattern:** quando un lampo approvato va rifatto su fotogrammi nuovi, nella regola scrivo il metodo (miscela lineare uniforme verso il bianco neutro, un k per fotogramma, calcolo a 16 bit, un solo arrotondamento all'encoder) e tre bersagli: luma del quadro, Cb e Cr per zona, std su una zona piatta. «Luma di oggi» da sola lascia passare una curva che torna in media ma apre gradini e una dominante. Se la std della zona piatta nell'originale ≈ k × std della sorgente, l'originale era una miscela: la si rifà così. Rifare il lampo non è un «post sulla mano», purché l'operazione sia uguale su tutto il quadro.
+**Evidenza:** uno spot, lampo d'attacco di un'inquadratura. Quadro di un fotogramma: Y 172,10 contro 172,09, ma pavimento std 8,95 contro 4,94 e Cb +7,9 contro −0,4. La versione approvata era una miscela: 13,16 × 0,44 = 5,8 contro 5,64. Esito del lampo rifatto: da verificare.
+**Quando non vale:** lampi colorati per scelta di racconto (per esempio luci di emergenza): lì il bersaglio di croma si scrive dalla scena.
+**Cliente/progetto:** generale
+
+## [2026-12-07] ERRORE: bersagli di un lampo presi da un'altra inquadratura
+**Pattern:** una miscela verso il bianco conserva materia e dominante della propria sorgente moltiplicate per k; quindi i bersagli di croma e contrasto locale si scrivono contro il fotogramma vicino dello stesso montato (k × valore del fotogramma precedente) e contro la sorgente vera misurata dopo warp e alla risoluzione di uscita, mai con i valori assoluti del lampo vecchio se veniva da un'altra ripresa. Dal lampo vecchio resta solo la luma del quadro. Prima di firmare un bersaglio, lo provo sulla sorgente vera.
+**Evidenza:** uno spot. In un primo passaggio i bersagli erano presi da un'altra inquadratura e la std 13,16 non si riproduceva; il motion restava bloccato a 6,59 contro 5,7. A occhio la miscela era già giusta: pavimento neutro, mano lavata. Nella revisione successiva, a dose 0,5, tutti i bersagli tornano e mano e pavimento passano a 1:1. Sul cuoio saturo la miscela neutra dà un salmone pastello per 1 f: è la firma della miscela, non un difetto. La mano lavata si giudica contro l'altra mano nello stesso fotogramma, non contro il lampo di un'altra ripresa.
+**Quando non vale:** se il lampo nuovo ricompone la stessa sorgente del vecchio.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Una misura di «velo» o di «bordo» si inganna scurendo il fondo: con la foschia il lontano è più chiaro
+**Pattern:** quando un testo per far tornare la coerenza figura-fondo chiede un fondo «close to black» dietro la figura, lo tolgo: C2 (nero del fondo meno nero della persona) e C4 (salto al bordo) migliorano senza che arrivi nessun velo sulla figura. In foschia vale la prospettiva aerea (più lontano = più chiaro, meno contrasto); la guardia è un minimo di L* sul fondo accanto alla figura, preso dal tiro migliore letto dai lettori. Un «fondo caldo» detto dai lettori, prima di diventare soglia, si misura anche sulle luci (p95 di L*), non solo sulle mediane.
+**Evidenza:** in un progetto per un cliente, una versione del testo chiedeva un fondo «close in tone to the black of the dress»; fondo accanto alle spalle nel tiro migliore (lettori 5-6) L* 26,6, in un altro tiro 23,5 con lettore «abito che si scioglie nel fondo». Ipotesi «caldo nelle luci» smentita: b* delle luci del fondo tra −1,8 e +0,8 in 4 tiri, mentre i lettori dicevano «fondo caldo» (era il sole contro un viso da studio).
+**Quando non vale:** di notte o con il flash, dove il fondo nero è fisico.
+**Cliente/progetto:** generale
+
+## [2026-12-07] Prima di giudicare la luce di un soggetto da comporre, guarda il fondo su cui è nato
+**Pattern:** un soggetto generato su un fondo scuro e piatto porta lo studio con sé in due modi, prima ancora che con il suo key: (1) il fondo vecchio si vede attraverso le parti traslucide (ali, capelli, tulle) e uno scontorno per differenza di colore lo tiene pieno, a chiazze; (2) i neri sono chiusi (p5 L* < 10) perché nessun ambiente gli dà riempimento. Su una lastra chiara (foschia, cielo coperto) sono queste due cose a dire «incollato», non la direzione della luce. Correzione a 0 crediti: separazione del colore con il fondo vecchio noto, solo sulle parti traslucide; poi neri alzati fino al nero di un oggetto vicino nel piano accanto (per esempio un abito), non a un numero fisso.
+**Evidenza:** in un progetto, un soggetto ha una luce morbida, frontale e dall'alto, neutra (b* dei bianchi tra −2,9 e +1,5): regge con un cielo coperto. Però in un'inquadratura l'ala a 1:1 mostra chiazze del fondo verde-nero d'origine, e il p5 dell'uccello sta a L* 2-8 contro un fondo a L* 61.
+**Quando non vale:** soggetti opachi senza parti traslucide; lastre scure o di notte, dove i neri chiusi sono fisici.
+**Cliente/progetto:** generale
+
+## [2026-12-07] Cielo coperto: nessuna pelle più chiara del cielo che la illumina. Prima di firmare un cancello, misuralo sul riferimento già approvato
+**Pattern:** sotto luce diffusa senza sole, il segno «illuminata a parte» è una pelle più chiara della foschia dietro di lei: i riferimenti da studio spingono il generatore verso un'esposizione da beauty. La soglia giusta è fisica: viso ≤ foschia −5 L\*, petto ≤ foschia. Le bande assolute nate in controluce (viso ≤ 48) vanno tolte. Due controlli prima di firmare un cancello: (1) misurarlo sul riferimento approvato dal cliente; (2) misurarlo sulla condizione opposta, per vedere se la separa. Un yaw identico su tutti i tiri è la scala a gradini di Vision, non la posa. Con la luce dall'alto, «lean cheeks» scava il viso e lo allontana dal riferimento.
+**Evidenza:** il riferimento approvato dal cliente fa petto +13,2, quindi cadeva su un cancello fissato a +10. Lo stesso cancello col sole dà fino a +26,8, coperto +18…+28: non separa. Petto sopra la foschia di +5…+27 in 4 tiri su 4. Yaw 45,0 in 10 tiri su 10. Il viso scavato compare solo con la luce coperta, a parità di testo. Esito della regola sui lettori: da verificare.
+**Quando non vale:** con un sole o una sorgente in quadro, dove la pelle può superare la foschia.
+**Cliente/progetto:** generale.
+
+## [2026-12-07] Rimettere un tratto sensuale in un montato con un animale: la coda, non il mezzo
+**Pattern:** se un tratto di abbandono di lei deve rientrare accanto ai piani dell'animale, non allungarlo dentro l'alternanza: l'ultimo stacco sull'animale cadrebbe sul picco (Kuleshov: «lui glielo provoca»). Si riordina: tutti i piani dell'animale in un passaggio unico al centro, attaccati solo ai fotogrammi più neutri di lei (occhi aperti, mento a livello); dopo, un piano vuoto («se n'è andato»); il tratto in coda, che chiude il video, con il loop che riparte da lei. Due ritagli della stessa clip separati da pochi fotogrammi si saldano in un piano unico anche se uno è specchiato, purché il soggetto sia frontale alla giunzione.
+**Evidenza:** su uno spot: il tratto tenuto a ≥ 4,4 s e un piano vuoto dall'ultimo fotogramma dell'animale, a 360 f invariati togliendo 57 f di animale. Esito della verifica cieca: da verificare.
+**Quando non vale:** se il cliente vuole chiudere sul marchio (animale/logo) e il tratto non può stare altrove; se la clip ha un solo piano dell'animale troppo corto per reggere da solo.
+**Cliente/progetto:** generale
+
+## [2026-12-08] Reinquadratura: un riflesso non è un frammento; e chi esce dal quadro si porta via la sua voce
+**Pattern:** (1) Prima di fermare un ritaglio per un «pezzo staccato» sul bordo, guardo la sorgente larga a gamma aperta: se è un'ombra o un riflesso con la causa in quadro (scarpa sopra il suo riflesso sul pavimento), è materia della scena e passa. La regola del frammento vale per mani, piedi e oggetti tagliati, e la maschera a soglia spezza le forme scure in blob che non esistono a occhio. (2) Quando la reinquadratura toglie un personaggio secondario, controllo le battute fuori campo di quel tratto: se in quadro resta solo una figura a bocca chiusa, la voce le si attribuisce. Lo porto come rischio, e propongo di spostare la battuta su un piano senza volti, non di cambiare la finestra.
+**Evidenza:** uno spot, revisione del ritaglio 4:5. Il blob di 11×15 px sul bordo è il riflesso della scarpa della figura in testa al gruppo, già presente nel 16:9 approvato. Una battuta fuori campo di circa 11,5 secondi cade in un tratto in cui il personaggio secondario che la pronuncia è uscito dal 4:5. Esito sullo smartphone del responsabile dello studio: da verificare.
+**Quando non vale:** (1) se il riflesso è più nitido o più chiaro della sua causa, e quindi si legge come un oggetto; (2) se la voce è chiaramente lontana e il personaggio rimasto è di spalle.
+**Cliente/progetto:** generale
+
+## [2026-12-08] Una correzione fatta su una lista di fotogrammi si verifica su tutto il piano
+**Pattern:** quando una pulizia è stata applicata solo ai fotogrammi «brutti» di una lista, la verifico su ogni fotogramma del piano. Il difetto di origine (qui il matting a soglia `lum < -8`, che lascia opache le strisce scure e rende trasparente l'anello intorno) è in tutta la clip, non solo dove qualcuno l'aveva notato. I buchi di matting non si trovano col test «più scuro della sorgente», perché l'isola ha lo stesso L* della sorgente. Si trovano con il test isola scura + anello chiaro: componente L*<16 di 15-400 px, con anello di 4 px che ha almeno il 40% di pixel L*>45, e che non c'è nei fotogrammi vicini. Poi si fa sempre un passaggio a occhio a 2× (il test non è esaustivo).
+**Evidenza:** in uno spot, dopo una pulizia limitata a due gruppi di fotogrammi in lista, restavano isole nere nell'ala in 11 fotogrammi fuori lista; uno di questi è stato trovato solo a occhio. Nella stessa misura, i neri dell'uccello stavano già entro ±4 L* dai neri della figura umana: il sollevamento dei neri previsto in una versione precedente non serve. Esito della correzione successiva: 10 su 11 chiusi. È rimasto un cuneo di 261 px attaccato al bordo d'attacco: la protezione del nucleo di penna piena, dilatata di 14 px, lo salvava. I casi che toccano una protezione si chiudono con un riquadro, non riaprendo la soglia. Il conteggio delle «transitorie» non si confronta fra versioni: quando si tolgono le isole vicine, occhi e zampe diventano transitorie (12 su 19). Un limite in livelli («≤ 1») usato come prova di «non ridipinto» va scritto con l'area, oppure si sostituisce con «0 px fuori dalle isole». E un giro di correzione si chiude con una clausola: se l'uscita non si raggiunge, si consegna la versione di prima.
+**Quando non vale:** se la lista nasce da una misura esaustiva su tutto il piano, e non da uno sguardo.
+**Cliente/progetto:** generale
+
+## [2026-12-08] Quando il cliente indica un fotogramma generato come metro, prima si misura la scala del soggetto
+**Pattern:** se la regola di distanza è in lunghezze del soggetto (Lc), un soggetto ingrandito dal generatore la rende impossibile: 2 Lc lo mandano fuori quadro. Prima di promettere «come quella» si misura la scala del soggetto contro un metro fisso (ad esempio la testa di un personaggio umano in scena). Se è fuori scala, si dice subito che quel «vicino» veniva in parte dalla scala e non torna. Si controlla anche il lato dello schermo rispetto al montato: un riferimento specchiato rompe la linea dei 180°. Con un loop e una distanza minima da un tratto sensibile, la finestra utile è fissa, qualunque sia l'ordine: totale − tratto − 2 × distanza. Ogni fotogramma nuovo in quella finestra toglie un fotogramma a qualcos'altro.
+**Evidenza:** in uno spot, soggetto del fotogramma di riferimento a Lc 0,8-1,0 Hh contro 0,33-0,40 al vero; riferimento specchiato rispetto all'inquadratura montata; finestra 360 − 57 − 192 = 111 f per tre inserti insieme. Esito della proposta: da verificare.
+**Quando non vale:** regole di distanza in pixel o in unità del corpo umano; video senza loop.
+**Cliente/progetto:** generale.
+
+## [2026-12-08] Due piani generati attaccati sul movimento: la partenza del secondo non si allinea alla fine del primo, si sceglie il punto d'ingresso
+**Pattern:** se il secondo piano parte da pixel veri (fermo approvato) e la sua rotazione attraversa l'angolo dove finisce il primo, il raccordo si fa in montaggio: ingresso sul fotogramma con lo stesso angolo, con 2-3 f di sovrapposizione al massimo, e il cambio di scala copre lo scarto. Rifare la partenza «più girata» costa un viso generato e la geometria. Condizione da scrivere al regista: rotazione distribuita e in un verso solo.
+**Evidenza:** in uno spot, il secondo piano partiva a 25-30° e arrivava a 60-75°, mentre il primo piano finiva a 35-45°. Senza il primo piano, il secondo coincideva con un piano già montato: stacco all'indietro sull'asse sulla stessa posa. Esito: da verificare sulla bozza.
+**Quando non vale:** se il generatore concentra la rotazione nei primi fotogrammi, o se il secondo piano non passa per l'angolo d'uscita del primo.
+**Cliente/progetto:** generale
+
+## [2026-12-08] Se il metro del cliente è proprio ciò che le regole vietano e che il generatore fa da solo, il cliente vede la versione a norma prima di qualunque tiro
+**Pattern:** quando il «vicino» che il cliente ama coincide con ciò che le regole vietano e con la spinta del generatore (donna più creatura = intimità), un tiro riuscito produce comunque una scena diversa dal metro. Quindi prima va al cliente uno schizzo a 0 cr della distanza ammessa, con una domanda sola. Questo cancello si scrive come bloccante nella firma, non come «prima di tutto» in un piano, perché altrimenti salta. Se il generatore accorcia la distanza, non si ritira con un altro seme: la causa è il significato della scena, non la sorte.
+**Evidenza:** in un progetto lo schizzo per il cliente è stato saltato. Il primo tiro con NB Pro, con tela e testo contrari, ha comunque girato l'uccello verso di lei (becco a 138°, 0,63 Hh, distanza 1,37). È il quarto caso su quattro condizioni diverse (due bozze, una prova con 3 tiri su 3, il primo tiro). Esito della domanda al cliente: da verificare.
+**Quando non vale:** se il fermo di partenza e quello d'arrivo bloccano davvero il mezzo della clip (Seedance con un fermo a distanza corretta: mai provato), o se le regole di distanza cadono.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Creatura a scala fissa in un piano a due: il dettaglio lo dà l'inserto, e lo schizzo a sagoma piatta inganna il cliente
+**Pattern:** se la distanza minima è scritta in lunghezze della creatura e il quadro è verticale, la grandezza in pixel la vincola la larghezza, non il taglio: stringere o passare al 4:5 non la ingrandisce. Il piano a due dice il rapporto, il dettaglio va affidato al primo piano subito dopo (svelamento). Nel piano a due l'unico dettaglio che si legge a ~30 px è un cambio di colore (la gola che si accende). Una sagoma piatta in uno schizzo fa temere al cliente «una macchia»: se il dubbio è il dettaglio, si mostra il soggetto vero ridotto alla scala reale, sul telefono, da solo.
+**Evidenza:** uno spot per un cliente. Dopo uno schizzo a sagome grigie, chi doveva approvare ha chiesto «non si vedrà più bene?». Il soggetto reale ridotto a una lunghezza di 170 px su 1080 px resta leggibile come colibrì con la gola arancio, ma senza piume; a 480p (75 px) no. Esito della risposta su chi doveva approvare: da verificare.
+**Quando non vale:** quando la creatura può stare in primo piano rispetto alla figura (regole di scala che lo ammettono) o quando il formato è orizzontale e largo.
+**Cliente/progetto:** generale
+
+## [2026-12-09] Strada «estendi e rimetti i pixel»: con un modello d'edit cade per costruzione, e lo spazio laterale in 9:16 si paga in altezza
+**Pattern:** prima di firmare una strada che chiede a un modello d'edit (NB Pro) di completare una tela e poi rimette sopra i pixel originali a 0 px, chiediti se il modello conserva i pixel noti. Se rifà tutta la foto, ricompone (scala, posizione) e la strada dipende dalla sorte: al primo scarto per inquadratura è morto il metodo, non il tiro. Le varianti «stessa tela a un'altra risoluzione» e «accetta e ritaglia» sono un secondo seme e un cambio di regola. Fare a meno del generatore si verifica con un conto: in 9:16 la larghezza che serve a una creatura distante fissa l'altezza, e senza corpo sotto il collo la testa finisce sul bordo basso.
+**Evidenza:** in un progetto per un cliente, NB Pro su una tela 9:16 con la foto sorgente in un riquadro: scala −3,4% (isotropa), soggetto alzato di 180 px, viso rifatto, gomito sotto il bordo. Il conto fatto nella nota di lavoro del direttore creativo: 0,86 Lc liberi contro 3,16-4,09 Lc necessari. L'unico 9:16 senza corpo inventato lascia il 58-68% di grigio sopra la testa.
+**Quando non vale:** con un modello di riempimento a maschera che tiene per costruzione i pixel noti (non provato), o quando la sorgente ha già il corpo e l'aria che servono.
+**Cliente/progetto:** generale
+
+## [2026-12-09] Rifare una bozza bocciata: prima separa le colpe del testo da quelle del modello
+**Pattern:** prima di riscrivere un prompt bocciato, dividi i difetti in due. Da una parte quelli che il testo chiedeva (orbita di camera, che porta lo sguardo in macchina; tuffo verso l'obiettivo, che porta la creatura davanti al collo; slow motion, che si legge «abbandono»). Dall'altra quelli che il modello ha ignorato («piccolo», «aria libera», «occhi sull'uccello»). I primi si tolgono dal testo. Contro i secondi le parole non servono: servono geometria scritta e stop. Se la distanza si misura in un'unità fissata sulla figura (frazione dell'altezza della testa) e non sulla creatura, rimpicciolire la creatura non costa vicinanza. Per far recitare una figura che resta ferma, dalle un verbo con una causa fisica nel quadro: «lo perde dietro la nuca e si gira a ritrovarlo».
+**Evidenza:** una bozza bocciata di uno spot, confrontata con le regole di distanza dello studio (Lv = 0,37 Hh). Dopo il taglio la bozza stava a circa 1,3-1,6 Lv: la distanza non era il problema, lo erano l'ala sulla pelle, il tuffo, gli occhi e la lettura. Esito: da verificare.
+**Quando non vale:** quando la bozza è caduta per un rifiuto o per l'identità, non per la regia.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Profilo in 9:16 con creatura: «medium close-up» batte la posizione scritta, e «mostrale il fianco» gira la creatura verso la camera
+**Pattern:** prima di attribuire una caduta, ricostruisci la catena dal quadro. «Medium close-up» vince su «head in the lower left» e su «bottom edge on the shoulder line». Il risultato è testa in cima, busto e scollo in quadro, nessuna aria sopra la fronte, e la creatura «all'altezza della fronte» scende a occhi e naso. Da lì il mento alzato diventa palpebre basse, perché lei deve guardare in giù. «Side-on to her, showing her its flank» davanti a un profilo vuol dire petto verso la camera: lui guarda noi, non lei. «Sideways» per una creatura rivolta alla camera vuol dire verso di lei. Il «si guardano» regge solo con la creatura rivolta alla figura. Un difetto di lei causato dalla quota della creatura si conta una volta, sulla creatura: non è uno stop «lei non recita».
+**Evidenza:** una bozza di inquadratura per uno spot di un cliente. Cima dei capelli a y 97/854. Uccello a occhi e naso in 75 fotogrammi su 80. Rivolto a lei nei fotogrammi 1-44 (il pezzo buono, contro il testo), alla camera dal fotogramma 49. Collasso nei fotogrammi 69-76. Esito del testo nuovo: da verificare.
+**Quando non vale:** quadri orizzontali, o quando l'inquadratura è fissata da un fotogramma di partenza.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Creatura sopra le sopracciglia e vicina: gli occhi rovesciati vengono dalla geometria. L'angolo dello sguardo si calcola prima di scrivere la quota
+**Pattern:** se le regole mettono la creatura sopra la linea delle sopracciglia e vicino al viso, e il testo chiede «alza gli occhi verso di lei», lo sguardo deve salire di 45-50° sopra l'orizzontale. Con il mento a 15-20°, l'occhio ruota di circa 30° nella testa. Il bianco sotto l'iride e la palpebra a metà vengono quindi per costruzione, e si leggono come «estasi». Prima di firmare una quota, calcola l'elevazione dall'occhio alla creatura meno l'alzata del mento, e tienila sotto circa 20°. Per farlo, allontana la creatura in avanti alla stessa quota, invece di alzare il mento. A parte: con donna più creatura in Seedance, le palpebre scendono in 3 tiri su 3, anche dopo che la creatura è uscita. È un limite del modello, e nessuna parola lo corregge.
+**Evidenza:** in una bozza per un cliente la sclera era visibile in quasi tutto il tiro, gli occhi si chiudevano dopo l'uscita della creatura e non c'era nessuna inclinazione a specchio. Le palpebre erano basse anche in altre due bozze di progetti diversi. Gli angoli sono stimati a occhio su un singolo fotogramma, non misurati.
+**Quando non vale:** creatura davanti agli occhi o sotto; testa ripresa dal basso; una figura che può alzare il mento oltre i 30°.
+**Cliente/progetto:** generale
+
+## [2026-12-09] Una sfumatura congelata senza limite di tempo è uno stato, non un passaggio: per i testi il contrasto vale
+**Pattern:** quando una regola di movimento congela una dissolvenza (film fermo, rete caduta), chiediti se il congelamento può durare per sempre. Se sì, ogni testo fermo a metà opacità deve reggere 3:1 o 4,5:1 come qualunque testo, e «torna pieno al primo input» non è un'eccezione della 1.4.3. Per i testi la sfumatura già partita si lascia finire fino a 0, alla velocità normale. La linea non passa fra testo e non testo, ma fra interfaccia e immagine. Tutta l'interfaccia (testi, filetti, barra di navigazione) finisce di uscire. Si congela solo ciò che cambierebbe la luce dell'immagine (velo). Anche il gusto va da quella parte: una scritta a un quinto di opacità, o un filetto rimasto solo, su un fotogramma fermo è il segno tipico di una pagina rotta. (Correzione del 9/12 sera: avevo lasciato la barra congelata perché «non è testo», ma contiene testo e a 0,199 sembrava un'intestazione fantasma.)
+**Evidenza:** la home di un sito, fermo senza ripresa: tagline IT 390 a 0,21 = 1,89:1, riga piccola 1,49:1 (verifica di compliance). Una revisione precedente l'aveva considerato coperto. La correzione è stata accettata. Esito finale: da verificare.
+**Quando non vale:** quando il congelamento ha un limite certo e breve, oppure quando l'elemento congelato non contiene testo.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] Un comando accanto a una scritta che cambia va in fondo, come punto fisso
+**Pattern:** se una pausa (o un'icona qualsiasi) sta in riga con un'etichetta che cambia lunghezza («Watch with sound» / «Sound off»), la si mette dal lato che non si muove: in fondo, ancorata al bordo, con area 44 che arriva al bordo dello schermo e icona sul margine. Prima dell'etichetta, in una riga allineata a destra, salta a ogni cambio. Un comando che deve restare sempre a vista non entra nella regola del «primo tocco fa solo tornare».
+**Evidenza:** revisione del direttore creativo su una pubblicazione video per telefono (due osservazioni). Esito con il responsabile dello studio: da verificare.
+**Quando non vale:** l'etichetta ha larghezza fissa, oppure il comando sta in uno schermo-link dove un bottone non è valido.
+**Cliente/progetto:** generale.
+
+## [2026-12-09] «Stesso formato» per un film in riquadro: farne uno schermo, non ritagliarlo
+**Pattern:** quando il cliente dice che un film «è più piccolo» e «ha i bordi neri» rispetto agli altri, prima di pensare a un ritaglio calcola il rapporto fra schermo e film. Se il riempimento taglia testo nel film, la risposta è cambiare la sezione: fondo dello stesso nero, film dal bordo in alto, testi sul nero sotto, così il nero diventa schermo e non cornice. Va detto chiaro che il film non cresce. Il nuovo taglio con AI (+73% di immagine inventata) è la strada costosa, che riscrive fotogrammi già approvati.
+**Evidenza:** uno spot 4:5 su 390×844 (0,46 contro 0,80, cover = 58% della larghezza). Esito presso il cliente: da verificare.
+**Quando non vale:** il film non ha testo o soggetti ai lati, e il cliente accetta il riempimento.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Un taglio funzionale in stampa o si vede come scelta o non c'è: il valore intermedio è il peggiore
+**Pattern:** quando un dettaglio nasce per un processo (taglio d'incisione, trappola d'inchiostro) e si porta in stampa, scegli il valore che a grande scala si legge come voluto, o lo zero. Il valore che a 200 px sembra un errore di resa e a 40 px sparisce non serve all'inchiostro e non si legge come scelta. Se il negativo o il web scuro usano il taglio del metallo, avvicina la stampa al metallo, così non nascono due lettere.
+**Evidenza:** su un marchio per un cliente, una lettera provata con taglio a 0, 30 e 60, con confronto a più scale. Scelto 60. Esito in revisione interna e sulla piastra ancora da verificare.
+**Quando non vale:** quando la stampa scende a misure in cui l'inchiostro chiude davvero l'angolo (flexo su kraft, corpi sotto 3 mm): lì decide il calcolo, non l'occhio.
+**Cliente/progetto:** generale
+
+## [2026-12-10] Un font preso da un carosello di «font picks» è il default della stagione: si ridisegna e gli si mette intorno un sistema rigido
+**Pattern:** se il cliente sceglie un display a mano visto in un post di tendenza, per arrivare a «maison» servono tre condizioni. È l'unico gesto del sistema, è un logotipo ridisegnato (tratto singolo, bianchi minimi misurati, lettere del nome modificate) e tutto il resto è rigore. Nel caffè, poi, la scritta a mano è il default del torrefattore: la prova si fa accanto a quelli.
+**Evidenza:** un'identità per un cliente del caffè e un riferimento di settore. È un giudizio, non ancora un esito.
+**Quando non vale:** quando il carattere è disegnato su misura, o quando la mano è la vera grafia di una persona del marchio.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Font ridisegnato per l'incisione: le correzioni tecniche cambiano il genere, si giudica il registro prima delle misure
+**Pattern:** ingrossare i sottili e stringere la spaziatura per il metallo toglie a un maiuscolo lapidario proprio ciò che lo rendeva maison, cioè il contrasto e l'aria fra le lettere: diventa un lineare svasato qualsiasi. Il giudizio confronta il contrasto (asta/sottile) e la spaziatura prima e dopo il ridisegno. Le regole nate su un sistema geometrico (tagli in piano, gradini) si traducono nella lingua del carattere, non si trapiantano.
+**Evidenza:** un logotipo per un cliente ridisegnato a partire da Marcellus: contrasto da 2,35 a 1,72 (stampa) e 1,35 (metallo), larghezza da 4,91 a 4,10 CH. Il gradino della N si legge come errore sopra i 100 px. È un giudizio, non ancora un esito su piastra.
+**Quando non vale:** sotto i 10 mm di CH incisi, dove il contrasto non si vede comunque e decide il calcolo.
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Una correzione che rende sistematico un movimento rende sistematici anche i suoi difetti: si giudica alla nuova frequenza
+**Pattern:** quando un fix fa partire sempre un passaggio che prima partiva di rado, ogni difetto «preesistente» del passaggio diventa la regola su quel dispositivo. «C'è già sul live a 1440» non basta per accettarlo. La prova usata: la luminanza della fascia fissa (barra) fotogramma per fotogramma; un salto di oltre 150 punti in un fotogramma a passaggio finito è un «cambia di colpo».
+**Evidenza:** passaggio di pagina in un sito, 10/12: barra 29 → 230 → 28 (fotogrammi 82-94) a 390 e 1440. Esito della verifica con il responsabile dello studio ancora da confermare.
+**Quando non vale:** quando il cambio di materiale della fascia è il fatto del passaggio (una barra che si colora come parte della coreografia, dichiarata nella regola del movimento).
+**Cliente/progetto:** generale.
+
+## [2026-12-10] ERRORE da evitare: ridisegnare una mano «per l'incisione» con un pennarello tondo la porta nel finto a mano generico
+**Pattern:** quando si rende incidibile una scritta a mano, si tolgono le fessure e si aprono i bianchi interni. Non si arrotondano i terminali esterni e non si raddrizzano le aste: sono quelli che fanno la mano. Gocce d'attacco, punti grossi, coda a U e contrasto 1 sono i segni del genere «font finto a mano». Prima di ridisegnare, si parte dalla cattura del tester ufficiale del font vero, non dalla ricostruzione AI. La pagina-modello si controlla anche con `pdffonts`: Chrome headless ripiega su Helvetica se `url(file://…)` ha spazi senza virgolette.
+**Evidenza:** un lavoro di identità per un cliente, materiale interno da rifare (10/12). Esito della revisione interna ancora da verificare.
+**Quando non vale:** scritte a mano già geometriche per scelta (monolinea da segnaletica).
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Foglio cieco contro un genere: i confronti devono essere il genere più vicino, non il più famoso
+**Pattern:** se il foglio deve rispondere a «si confonde col genere?», i riferimenti si scelgono fra i vicini di forma del nostro segno (stessa costruzione: lettere staccate o legate, monolinea o a contrasto), non fra i campioni del genere. Altrimenti il segno vince per costruzione. Griglia regolare a celle uguali: un segno isolato in uno spazio vuoto si indica da solo. CH uguale per tutti, senza compensare: la poca presenza è un risultato.
+**Evidenza:** il logotipo di un cliente, in una versione intermedia del foglio: 5 confronti su 6 erano corsivi legati con svolazzo, il logotipo era l'unico monolinea staccato, isolato in cima a una colonna.
+**Quando non vale:** quando la domanda è «quale salveresti» fra direzioni diverse, non «si confonde».
+**Cliente/progetto:** generale.
+
+## [2026-12-10] Foglio cieco di wordmark: spazi uguali fra i segni, non celle uguali
+**Pattern:** con segni di larghezza molto diversa, le celle uguali isolano il più stretto, e così lo indicano. Si mette la stessa distanza fra le scatole d'inchiostro (2 CH), le righe si centrano e la tela si ritaglia sul contenuto più 2 CH, senza forzarla in 16:9. Il seme non si rilancia per spostare il segno del cliente.
+**Evidenza:** un cliente, foglio cieco di un wordmark: distanze di 150, 313 e 532 px, con il segno del cliente nella più grande; inchiostro sul 25% della tela.
+**Quando non vale:** segni di larghezza simile (fra 0,7 e 1,3 volte), oppure immagini fotografiche in celle quadrate.
+**Cliente/progetto:** generale
+
+## [2026-12-10] Wordmark ridisegnato per l'incisione: la densità locale trova il nodo che i controlli di tratto e bianco non vedono
+**Pattern:** sottili, bianchi e piani possono essere tutti sopra soglia e una lettera essere comunque la macchia della parola a piccola misura (giunzioni di K, R, apici di A). Misura: quota massima di nero in una finestra 0,25 × 0,25 CH per lettera, confrontata con Marcellus/la fonte e con la lettera più vicina. Le coppie si misurano anche a 250 e 400 di profondità: a 150 l'area nasconde il buco di una coppia aperta. E un dettaglio di produzione (piano, taglio) non diventa la tesi del marchio se a misura d'uso non si vede.
+**Evidenza:** un wordmark di un cliente derivato da Marcellus: K 0,87/0,92 contro A 0,74/0,82 e Marcellus 0,76; A-I 1,20 a 150, 1,58 a 400. Giudizio, esito su piastra da verificare.
+**Quando non vale:** lettere che devono essere scure per disegno (un monogramma pieno), o misure sopra 20 mm di CH dove la densità non impasta.
+**Cliente/progetto:** generale
+
+## [2026-12-10] Lettering a mano reso incidibile: i raccordi nei cunei fanno nodi neri, e la spaziatura regolare lo «compone»
+**Pattern:** quando si riempiono i cunei acuti per l'incisione, si misura il diametro inscritto nel giunto: oltre circa 1,45 volte il tratto, il nodo diventa il punto più nero della parola e si legge come un sans da display, non come una mano. In quel caso si apre l'angolo d'arrivo, non si ingrossa il raccordo. Va misurata anche la spaziatura contro il font: una mano è stretta e irregolare, e le distanze uguali la fanno leggere come composta.
+**Evidenza:** un logotipo in lettering a mano per un cliente. Nodi 164/160 su un tratto di 86. T-a 182 contro 117 del tester, k-o 137 contro 2. È un giudizio, non ancora un esito su piastra o un riscontro del responsabile dello studio.
+**Quando non vale:** lettering monolinea geometrico per scelta, dove i giunti pieni fanno parte del disegno.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] ERRORE: concept costruito sul significato di dizionario del nome, smentito dal cliente durante il task
+**Pattern:** quando il nome è una parola di dizionario, il significato non è un dato: lo dà il cliente. Prima di scrivere la tesi rileggo il file di contesto dal disco, non dal prompt, perché il lead lo aggiorna mentre lavoro. Il concept regge solo se non dipende dalla traduzione. La tesi più solida su un nome di persona è il fatto stesso del nome («un nome proprio»), e porta con sé un rischio da scrivere subito: niente personificazione. Per un accento da far scegliere al cliente si genera in un colore solo e l'altro si ottiene ricolorando in locale: stessa foto e stessa luce, cambia solo il colore.
+**Evidenza:** la prima versione del concept per un cliente era costruita sulla traduzione di dizionario del nome (una pietra blu). A metà task, nel file di contesto, il titolare ha scritto che si trattava di un nome proprio di persona, non collegato a quel significato. La prima versione è stata riscritta e la sezione Immagini già salvata è stata cambiata (escono la pietra e ora il blu).
+**Quando non vale:** nomi coniati, dove il significato lo propone lo studio.
+**Cliente/progetto:** generale
+
+## [2026-12-14] Due wordmark di genere diverso a confronto: parità per quantità di nero, non per altezza delle maiuscole
+**Pattern:** quando il cliente sceglie fra due segni di genere diverso (maiuscolo lapidario contro mano stretta), «stessa altezza delle maiuscole» fa perdere per costruzione quello più stretto e leggero. Si misura il nero/CH² di ciascuno e si scala il più leggero di √(rapporto). Di un font a mano si mostra la forma senza glifi ripetuti identici e senza glifi ambigui (per esempio la I maiuscola che esce come i con una croce), perché quei glifi rivelano il carattere battuto. Le affermazioni di incidibilità si controllano sulla nota di misura di ciascun segno, mai su una frase comune.
+**Evidenza:** wordmark per un cliente: Marcellus nero/CH² 1,00, larghezza 2,87; Mifolks misto 0,42 e 1,46, quindi fattore 1,55. La direction diceva «a 6 mm reggono tutte e due», ma per Mifolks la soglia del tratto arriva solo a circa 8,5 mm. È un giudizio: l'esito va verificato da chi ha l'ultima parola.
+**Quando non vale:** segni dello stesso genere e di larghezza simile; oppure quando la domanda è proprio la leggibilità alla stessa misura d'uso (per esempio una targhetta a CH fissa).
+**Cliente/progetto:** generale
+
+## [2026-12-14] Accento in una serie: il bersaglio è lo scarto fra le foto, non la fascia di ogni foto
+**Pattern:** quando lo stesso colore d'accento compare in più foto affiancate (trittico, prova A/B di palette), nel brief scrivi un valore centrale comune e uno scarto massimo fra le foto (es. ΔL* ≤ 4, ΔC* ≤ 6), non una fascia larga per foto. La correzione si fa in locale con la stessa maschera del ricolore alternativo, prima di ricavare l'alternativa.
+**Evidenza:** in un progetto, 3 nuove foto in rosso carminio erano tutte «dentro» o vicine alla fascia L* 28-42 / C* 40-62, ma affiancate risultavano corallo (L* 41), bordeaux (L* 24) e rosso (L* 35): la slide di scelta palette avrebbe mostrato a chi doveva decidere un colore diverso dal riferimento.
+**Quando non vale:** foto usate in slide lontane fra loro, dove la luce diversa è parte del racconto.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Persona accanto a un nome proprio: si taglia dalla spalla, non sotto gli occhi; e il nome mai su un oggetto vicino a un volto
+**Pattern:** se il brand è un nome di persona, ogni figura umana vicina al nome rischia di diventare «lui/lei». Il taglio sotto gli occhi lascia bocca e mento (ritaglio moda, resta un ritratto); dalla spalla la foto diventa un gesto. Controlla anche dove la direction mette il nome: su una tazza in mano a qualcuno è il nome di quella persona.
+**Evidenza:** su un cliente con brand dal nome di persona, il problema è emerso in due proposte visive; in una delle due il rilievo è stato fatto alla propria stessa direction.
+**Quando non vale:** brand con un testimonial dichiarato o un fondatore che dà il nome al marchio.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Giudicare le foto col metro del cliente, non con la propria direction
+**Pattern:** prima di approvare un set, mettilo accanto al riferimento che il cliente ha dato (moodboard, pubblicazione) e misura temperatura e colore di tutti e due: b* medio e C* mediano in Lab. Se la direction dello studio è più austera del moodboard, la direction ha torto finché il cliente non l'ha scelta. Il tic del generatore (muro chiaro, lino, olivo, luce di finestra dorata) si conta foto per foto: se compare in più di metà del set, il set è nel registro «vita lenta», qualunque cosa dica il brief. Una correzione colore toglie il freddo, non aggiunge pezzi d'autore, colore del mondo e attitudine: quelli si rigenerano. Una correzione calda uniforme fa diventare crema la carta bianca e dora l'acciaio: va protetta con maschere.
+**Evidenza:** un set fotografico per un cliente. Un giudizio interno approvava una prima versione austera, bocciata dal responsabile dello studio. Nella versione successiva b* medio 5,3 e C* 5,9, contro 11,5 e 10,6 del moodboard, e 4 olivi su 22 foto. Esito della nuova revisione da verificare.
+**Quando non vale:** quando il cliente ha approvato per iscritto una direction che si allontana dal suo moodboard.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] ERRORE: deck «scuro e caotico». La luce di un moodboard a schede viene dalla pagina, non dalle foto
+**Pattern:** prima di dirigere un deck su un moodboard del cliente, misura la L* media e la quota sotto L* 30 sia della pagina sia delle sole foto. Se la pagina è chiara e le foto sono medie, la luce la fa la pagina: le foto vanno sempre in schede su fondo chiaro, mai a tutta pagina, e la soglia si scrive sulla slide intera (es. L* ≥ 72, quota sotto 30 ≤ 12%), con quella per foto ricavata dall'area della scheda. «Caotico» = troppi layout: al massimo 5 tipi di slide, dichiarati nel sorgente.
+**Evidenza:** un cliente, deck di direzione creativa. Moodboard: pagina 76-89, foto nelle schede 49-65. Deck bocciato: 9 slide su 24 sotto 50 e 4 fra 26 e 30, 14 layout. Esito della versione corretta presso chi decide da verificare.
+**Quando non vale:** quando il cliente sceglie un registro notturno o a tutta pagina; quando il moodboard è fatto di foto a pieno campo.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Griglia IG costruita come tavola: la catena non si interrompe
+**Pattern:** se il profilo è progettato come tavola di N riquadri (vicini, file, diagonali), tutti gli N escono in fila: nessun post IG fuori serie e nessun post fissato fra il primo e l'ultimo, perché un post in più o in meno fa scorrere tutto. Dopo l'ultimo, la tavola si riallinea solo ogni 3 post nuovi. Quando si rifà un calendario, si controlla prima la catena e poi le date. Prima di mettere un prodotto sui social, si controlla in quale fase il piano del cliente lo colloca.
+**Evidenza:** ripartenza social di uno studio: il calendario rifatto toglieva 3 riquadri su 12 e infilava un post sullo store fra il riquadro 03 e il 02, quindi la tavola non si sarebbe mai composta; lo store anticipava di sei mesi la fase che il brief del titolare vietava di anticipare.
+**Quando non vale:** profili senza tavola progettata, dove ogni post vive da solo; TikTok.
+**Cliente/progetto:** generale
+
+## [2026-12-14] ERRORE: la regola di luce della pagina scritta come regola delle foto produce stock
+**Pattern:** se la luce di un moodboard viene dalla pagina, il brief delle foto si misura sulle foto del moodboard, non sulla pagina. Prima di firmare il brief confronto le fasce di L*, C* e b* con quelle delle foto del riferimento. «Nulla va al nero», «bianchi neutri», «croma del mondo ≤ 35» e «pezzi anonimi e ordinari» insieme danno foto pulite da catalogo. Per il mondo (interni, rito) servono neri veri (p5 ≤ 12), un colore in massa (C* 35-55 su almeno il 15% del quadro) e pezzi con una forma d'autore inventata. I supporti per comporre il marchio restano puliti: si giudicano con un altro metro.
+**Evidenza:** un progetto di identità per un cliente. Moodboard: foto L* 49-65, C* circa 10,6. Le foto prodotte dal brief hanno L* 63-86 e 22 su 23 hanno C* sotto 8. Cancello cieco: 1 su 6 e 1 su 5. Passano solo le foto con persona e abito o con colore in massa.
+**Quando non vale:** moodboard fatti di foto chiare a pieno campo; supporti tecnici e still life di prodotto.
+**Cliente/progetto:** generale
+
+## [2026-12-14] ERRORE: brief del mondo scritto per sezione sbagliata, colore assegnato più volte e soglie per foto più severe della slide
+**Pattern:** prima di assegnare una scena a uno scatto, rileggi cosa dice la sezione del moodboard in cui andrà. Una sezione come «metallo e precisione» vuole materia, non tracce di vita: se chiedi pane, piante e scolapiatti esce la cucina di default del generatore. Il colore del mondo si assegna una sola volta per set, perché lo stesso colore in 3 o più foto diventa un secondo accento accanto a quello della marca. Le soglie per foto (scuro, C*) si scrivono solo dopo averle misurate sul riferimento, e quella che vincola è la soglia della slide. Neri veri e un tetto di scuro basso, su grezzi da sole duro, non stanno insieme. Nei divieti del prompt va anche il sistema del prodotto («nessuna capsula» per un prodotto a cialde).
+**Evidenza:** un giro di scatti per un cliente. In uno scatto sono comparsi limoni, pane, pothos e una capsula, e non è mai stato scelto alla cieca in 3 bozze. Lo stesso ottanio è finito in tre foto del set e in un'altra scena. 7 scatti su 8 avevano più del 22% sotto 30, e solo 1 su 8 ha raggiunto un C* fra 35 e 55. Il set ha comunque il C* mediano sopra il moodboard. Nel test alla cieca il risultato è stato 4 su 6.
+**Quando non vale:** quando il cliente chiede un colore-firma ripetuto; per le foto a tutta pagina, dove foto e slide coincidono.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] ERRORE: ricolorare la massa scura di un quadro verso un tono caldo chiaro produce cammello e toglie l'ancora
+**Pattern:** quando chiedo di ricolorare l'oggetto più scuro di uno scatto (un cappotto), fisso anche la L* del quarto in luce e la pendenza del tono, non solo la mediana. Prima di chiedere un colore del mondo, controllo se è già in 2 o più scatti del set; se sì, prendo un colore della palette del cliente che tenga la massa (qui un marrone scuro). Le bozze corrette in locale perdono tutte il C2PA: «grezzo senza manifesto» non distingue fra bozze già corrette, la provenienza sta nel job-id.
+**Evidenza:** su uno scatto di un servizio per un cliente: mediana 52 in fascia ma quarto in luce L* 80 → cappotto burro e cammello, quadro da L* 63 a 70 senza peso; terzo scatto ocra accanto ad altri due già ocra nel set.
+**Quando non vale:** se il cliente vuole quel colore come firma ripetuta.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Quando una slide si sposta, i suoi rilievi la seguono
+**Pattern:** dopo un riordino, rileggi la lista dei rilievi aperti cercando il contenuto, non il numero della slide. Una riga con «anche» o «persino» va letta nell'ordine in cui si guardano le foto: il caso normale va prima di quello sorprendente.
+**Evidenza:** un deck per un cliente, secondo passaggio. Un rilievo è passato dalla slide 16 alla 12 e un altro dalla 10 alla 13: tutti e due ancora aperti sotto un altro numero. Alla slide 09 una riga che comincia con «Anche» e descrive il caso insolito si legge prima dell'immagine del caso normale.
+**Quando non vale:** se i rilievi sono agganciati alla slide da uno strumento che ne aggiorna il riferimento da solo dopo il riordino; se l'ordine fra caso sorprendente e caso normale è invertito di proposito, come apertura a effetto.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Composito AI: il giudizio sulla cucitura chiede l'assert su tutti i bordi del riquadro, e una frangia desaturata diventa alone
+**Pattern:** quando il CD trova una cucitura in una toppa, la correzione da chiedere non è «chiudi quella», ma un assert su tutti e quattro i bordi di ogni riquadro, dove la maschera li tocca: scarto ≤ 3 livelli, oppure lo scarto del pre + 2,5 dove c'è già un bordo vero. Per una frangia di colore sul contorno, togliere croma la sposta verso un filo grigio chiaro: va giudicata al 200-300% dopo, e accettata se a 100% sparisce, invece di insistere con un altro passaggio.
+**Evidenza:** su un'immagine composita per un cliente, in un giro di revisione, l'assert ha trovato una seconda cucitura (bordo alto di un altro riquadro, salto 6,1 contro 1,5-2,4) che il CD non aveva visto. Con la croma a −45% l'arancio è sparito, ma è rimasto un filo grigio-lilla visibile solo al 200%.
+**Quando non vale:** quando il bordo del riquadro cade su un contorno vero (orli, spigoli); lì la soglia si misura sul pre, non in assoluto. In stampa di grande formato il filo può riemergere.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] ERRORE: misure di direction date su superfici stimate, e incompatibili con la mia stessa regola di rispetto
+**Pattern:** prima di scrivere «nome al X% della faccia» o «CH ≥ N px» verifico tre cose. 1) Il rapporto larghezza/CH del segno: con ½ CH per lato, il nome occupa al massimo L/(L+1) della faccia (un logotipo con L 1,466 = 59%). 2) La superficie misurata sul master, non stimata. 3) Il fattore di vista: a k 1,0 non si stringe più il ritaglio. Per un segno con texture interna, le soglie di scala sono due: un pavimento (texture a 1 px) e un tetto da raggiungere almeno una volta per atto (2 px). La fascia di mezzo fa leggere il ripasso come un riflesso lucido. E il rispetto si misura anche dagli oggetti della scena che coprono la faccia (manica, mano). 4) Se impilo nome + riga sotto, sommo anche in altezza: ½ CH + altezza del nome + distanza + riga + ½ CH deve stare nel lato. 5) Prima di temere che un inchiostro piatto sembri un adesivo, calcolo la grana che porterebbe davvero: grana della carta × (L inchiostro / L carta). Se fa meno di un livello, il piatto è fisicamente giusto.
+**Evidenza:** un atto di una campagna d'identità per un cliente. Coperchio stimato 460 px, vero 356; 70% del manifesto e nastro da 50 mm impossibili con ½ CH; storia su un muro cobalto prescritta contro la regola del brand di non usare mai il blu come fondo. Secondo passaggio: biglietto in una scena stimato 900 px, vero 637; casella social con dominio a 1 CH = 2,52 CH su un lato (impossibile); grana del biglietto 1,93 livelli → 0,62 nell'inchiostro.
+**Quando non vale:** quando le superfici sono già misurate sul master e il segno non ha texture interna né elementi impilati; in quel caso bastano il rapporto L/(L+1) e il controllo degli oggetti che coprono la faccia.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Un atto aggiunto in coda: controlla i titoli contro quelli già nel deck e la regola contro le slide dopo
+**Pattern:** quando aggiungo un atto a un deck già montato, prima di dare i titoli di lavoro li confronto con tutti i titoli esistenti. Se ne ripeto più di uno, o dichiaro la rima nella slide d'apertura, o cambio i verbi. Poi rileggo le slide che vengono dopo l'atto contro la regola che l'atto enuncia: una slide che la smentisce va in appendice, non tra l'atto e la chiusura. Un'eccezione di luminosità si accetta solo se il buio è un colore piatto della palette, mai una foto, su una sola slide e dichiarata nel sorgente.
+**Evidenza:** in un deck per un cliente, nell'atto aggiunto in coda 4 verbi su 5 ripetevano quelli di un atto precedente, presi dai titoli di una direction già consegnata. Una slide metteva il segno del marchio sul packaging e sulla vetrina, contro la regola enunciata poche slide prima, ed è passata in appendice. Una slide con il 18,1% della superficie sotto L* 30 è stata accettata: il buio era un quadrato di un colore scuro della palette, e la L* media del deck restava 81.
+**Quando non vale:** deck in cui la ripetizione è il formato dichiarato fin dall'inizio, per esempio un prima e un dopo.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] La «somma dei tratti» vale anche per il colore: controllare le firme cromatiche della categoria vicina
+**Pattern:** quando il cliente fissa un colore o una finitura «a idea» (es. sfumato verticale su ferro), prima della direction cerco se quella combinazione colore + materiale + direzione è già la firma di una marca in una categoria vicina. Se lo è, non la tolgo: la sposto su assi misurabili (tinta costante invece di viraggio, satinato invece di lucido, piani invece di tondi, fascia piena prima della sfumatura), la aggiungo alla prova dei 5 passanti e la mando a compliance. Le varianti di colore di un render si fanno ricolorando in locale la stessa immagine, non rigenerando: confronto leale, 0 crediti, forma ferma.
+**Evidenza:** su un cliente, nel render concept di una macchina: arancio sfumato più scuro in basso su ferro = firma di un produttore di pentole dal 1925; il rischio non era emerso nella verifica di compliance precedente, che guardava solo le forme.
+**Quando non vale:** colori istituzionali già depositati dal cliente; prodotti fuori da ogni categoria vicina.
+
+### 2026-12-14 · Render concept di prodotto
+- Una direction di render non chiede nello stesso quadro due cose che non ci stanno (es. «terzo alto ravvicinato» + «stacco dal piano»): il fotografo ne sceglie una e la deviazione è colpa della direction.
+- Acciaio lucido senza bandiere né ambiente = tostapane/scatola di latta. Per il metallo chiedere satinato o scrivere le bandiere come misura; e generare l'acciaio come edit del render approvato, così la geometria resta.
+- Varianti di colore e «parte che si cambia» si fanno in locale sulla tavola buona (maschera), non con nuove generazioni: confronto leale e 0 crediti.
+- Un bersaglio di tinta per «allontanarsi» da un marchio va verificato col ΔE00 contro il riferimento prima di scriverlo: spostare h verso 54 avvicinava l'arancio alla pentola.
+
+**Cliente/progetto:** generale
+
+## [2026-12-14] ERRORE: «non è reale» su un render di prodotto = mancano i segni della fabbrica, non la luce
+**Pattern:** un concept di prodotto con raggi grandi su tutto, una finitura sola e nessun giunto si legge come giocattolo, anche se è ben illuminato. Il fotoreale si chiede con: misure in mm nel prompt, viti e fughe contate, contrasto di finitura (specchio contro tornito), un meccanismo leggibile, «fotografia da catalogo» al posto di «render» e lo specchio con la banda nera scritta come misura. Quando il cliente porta un riferimento fotografico, prendo tutta la sua resa (fondo, luce, camera) e prendo le distanze solo sui segni, con una lista «due segni insieme = copia». La prima tornata dopo una bocciatura è una sola tavola, con un test fra due modelli.
+**Evidenza:** un prodotto per un cliente, prima versione bocciata in revisione interna il 14/12 («si vede che non è reale»); la nuova direzione creativa è stata scritta in un documento interno. Esito della nuova tornata: da verificare.
+**Quando non vale:** quando il cliente vuole uno stile illustrato o un modellino.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] ERRORE: «sembra una foto» a distanza di deck non basta, se l'oggetto non si può costruire
+**Pattern:** su un render di prodotto giudico prima la costruzione (pezzi contabili, fughe, fissaggi, finiture diverse per pezzo) e solo dopo la resa della luce. Un guscio unico tutto cromato si legge finto anche con luce perfetta. Se il cliente chiede cambi di geometria (proporzioni, volumi nuovi), non si parte in edit dalla sua foto: il riferimento comanda le proporzioni e la vista a tre quarti da un frontale viene inventata. Si genera a parole, con le misure in mm e il rapporto A:L:P, e la foto del cliente serve solo come metro nel foglio di contatto.
+**Evidenza:** per un cliente, una variante di render di una macchina era stata approvata internamente come «sembra una foto vera»; il titolare dello studio l'ha bocciata: «si vede che è finta, è un blocco solo». La direction del giro successivo è stata riscritta su questo criterio. Esito sul giudizio del titolare: da verificare.
+**Quando non vale:** quando il cliente non chiede cambi di geometria e si interviene solo su luce, sfondo o materiali (lì l'edit dalla sua foto resta la via più fedele), o quando il render è dichiaratamente stilizzato e non deve passare per fotografia.
+**Cliente/progetto:** generale.
+
+## [2026-12-14] Metallo generato: lo specchio pieno fa render, le facce satinate fanno foto. Le viti si guardano al 200%
+**Pattern:** in un render AI di prodotto in acciaio, lo specchio pieno su grandi facce piane esce come una sfumatura lineare o una lastra vuota, e si legge come render anche quando la costruzione è giusta. Satinato fine sulle facce e specchio solo su spigoli, top e piccoli pezzi si legge come foto. Al 200% controllo sempre le teste delle viti: i modelli disegnano «Torx» come stelle a cinque punte, che sono un segno AI.
+**Evidenza:** prodotto di un cliente, quarto giro: A (specchio, testa da L* 80 a 18 lineare) contro B (ritiro, facce satinate), stesso prompt e stessa forma. B è il primo tiro dei quattro giri che regge accanto alla foto reale di riferimento.
+**Quando non vale:** quando lo specchio riflette un ambiente leggibile (still life fatto dal vero, o una scena con stanza voluta).
+**Cliente/progetto:** generale
+
+## [2026-12-15] Quando il cliente boccia due varianti di forma, il passo dopo è la sagoma, non il bordo
+**Pattern:** due varianti che lavorano sui bordi della stessa scatola (smussi, aggetti di pochi mm, raggi), raccontate a parole, il cliente non le distingue e le boccia insieme. Il giro dopo cambia la sagoma frontale (test: riempita di nero si riconosce ancora) e la mostra in una tavola a griglia, con la stessa camera, la stessa scala e la stessa luce. Le lettere si mettono in locale. Territori di forma già usati per un cliente: Fresata, Imbutita nel primo giro; Colonna, Spalla, Telaio, Plinto, Trapezio, Arco nel secondo.
+**Evidenza:** un cliente ha bocciato il primo giro, presentato senza immagini («nessuna delle due»); il secondo giro è in attesa del tiro. Esito sulla decisione finale: da verificare.
+**Quando non vale:** quando la sagoma è già approvata e il cliente chiede espressamente di rifinire i dettagli di bordo; quando le varianti sono già state mostrate in immagini comparabili e la bocciatura riguarda altro (materiale, colore, lettering).
+**Cliente/progetto:** generale
+
+## [2026-12-15] Quando il cliente boccia la sagoma, guarda se chiede costruzione
+**Pattern:** se a «troppo un unico pezzo» rispondo cambiando la silhouette di un guscio (smussi, archetipi), il cliente lo legge come gioco di forme («surreale»). Le sue ispirazioni dicevano altro: volumi diversi impilati (testa, vano, base), meccanismo a vista, fissaggi dichiarati, una finitura dominante e lo specchio solo sui pezzi piccoli. Prima di proporre forme, ricavo dalle sue ispirazioni la grammatica di costruzione con una scheda per pezzo, e applico la regola «due segni della stessa immagine = copia». Tengo traccia dei territori già esplorati (per lavorazione, per sagome, per costruzione a volumi) per non riproporli.
+**Evidenza:** sintesi interna delle ispirazioni del cliente su un progetto di design di un prodotto. Esito: da verificare.
+**Quando non vale:** se il cliente chiede esplicitamente un'esplorazione di sagome o non ha fornito ispirazioni da cui ricavare una grammatica di costruzione.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Blockout di prodotto: un raccordo che arriva allo spigolo del telaio lo fonde, e il punto più alto deve essere la firma
+**Pattern:** quando un pezzo «va da parete a parete» con un raccordo, lascio sempre una costa continua del telaio (5-10 mm) più una fuga. Se il raccordo arriva allo spigolo esterno, il telaio si interrompe e di fronte la macchina torna un monoblocco. Il bordo da 1 mm che resta non si produce. Sul blockout controllo anche quale pezzo è il più alto e il più largo. Se è un comando (leva) e non la firma (maniglia), la sagoma prende un'altra identità: una leva verticale con pomolo sul fianco di una scatola si legge come una slot machine. Accorciare il braccio può risolvere insieme la torre e la corsa oltre il labbro: il calcolo va scritto.
+**Evidenza:** giudizio interno del direttore creativo su un blockout 3D di prodotto per un cliente. Esito sul responsabile dello studio: da verificare.
+**Quando non vale:** quando il pezzo non va da parete a parete, quando il monoblocco frontale è una scelta voluta del progetto, o quando il comando è esso stesso la firma del prodotto.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Un raccordo descritto solo in sezione va chiuso anche in pianta, alle estremità
+**Pattern:** se in una direction di forma scrivo un raccordo come profilo laterale («naso R 10 da 240 a 231»), devo dire anche dove finisce in pianta e cosa c'è ai suoi lati. Altrimenti l'esecutore lo chiude fra due blocchi a squadra e il bordo morbido diventa un rullo, cioè un pezzo a sé. Un bordo che deve rendere «gentile» il pezzo corre da fianco a fianco, o muore nel piano con un raggio in pianta. Prima di firmare la direction controllo ogni raccordo nelle tre viste.
+**Evidenza:** nella revisione del direttore creativo su un blockout di prodotto per un cliente, primo rilievo: il naso di uno dei volumi si leggeva come il perno di una cerniera. Esito con il responsabile dello studio: da verificare.
+**Quando non vale:** per i raccordi che girano già tutto intorno a un volume chiuso, come il dorso di un serbatoio: lì le estremità non ci sono.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Blockout di prodotto: i comandi si misurano sulla mano, non sulla proporzione del riferimento
+**Pattern:** quando la sagoma di un riferimento passa su un corpo più piccolo, leve, pomoli e varchi per le dita restano in misura assoluta (si guarda il varco sull'intera corsa, sovracorsa compresa), non in proporzione all'altezza. Il limite estetico si controlla a parte: la leva aperta deve restare sotto il bordo del corpo, così non diventa una torre.
+**Evidenza:** giudizio del direttore creativo su un blockout di prodotto per un cliente. La leva passa da 100 a 110: il varco minimo va da 19,1 a 27,2 e la punta aperta arriva a circa 221 su 240. In proporzione al corpo sarebbe stata 0,35 × 240 = 84, con un varco sotto 20. Esito della verifica finale: da confermare.
+**Quando non vale:** comandi che la mano non impugna (pulsanti a sfioro, manopole piccole), dove decide la proporzione visiva.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Blockout di prodotto: una modifica fatta per allontanarsi dal riferimento si verifica in tutte e tre le viste
+**Pattern:** quando una modifica serve a distanziare dal riferimento (qui un taglio obliquo del top), controllo di lato, di tre quarti e di fronte. Un taglio di profilo non cambia la sagoma frontale: dico in quale vista la somiglianza resta e la mando al designer o a compliance, invece di dichiarare il problema risolto. La vista dove resta la somiglianza non diventa la foto principale. Scegliendo la pendenza misuro la leva e i comandi alla posizione aperta: un grado in più può far tagliare alla leva la sagoma. Due orizzontali quasi allineate (5 mm su 240) si allineano o si separano in modo netto.
+**Evidenza:** giudizio del direttore creativo sul blockout di un prodotto per un cliente. Esito: da verificare.
+**Quando non vale:** quando la modifica non serve a distanziare da un riferimento ma è solo estetica o funzionale, oppure quando il prodotto viene mostrato in una sola vista fissa.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Blockout di prodotto: un comando che sporge si disegna come un pezzo solo, e il suo colore non deve battere la firma
+**Pattern:** quando un comando sporge di lato (una paletta sul braccio di una leva), controllo due cose. 1) Braccio e presa devono essere un pezzo solo: un tampone largo su un braccio sottile, con un salto di spessore, si legge come un pedale su un'asta. Allargarlo a ventaglio, con il bordo interno che prosegue il braccio, lo risolve senza perdere sporgenza; restringerlo fa solo un pedale più piccolo. 2) La macchia di colore più grande, nella vista principale, deve restare la firma: misuro l'area del cuoio del comando contro quella della maniglia. Se un pezzo nuovo (cassetto) scende sotto il filo del telaio di pochi mm, lo poso sul piano con dei pattini, così il salto diventa l'altezza dei piedini.
+**Evidenza:** giudizio di direzione creativa su un blockout di prodotto. Cuoio da 896 a 640 mm². Esito sul giudizio finale del responsabile: da verificare.
+**Quando non vale:** se il comando non sporge dal profilo (incassato o a filo), il problema del pezzo unico non si pone; se la firma del prodotto non è affidata a una macchia di colore ma alla forma, il confronto fra le aree non serve.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Render AI da blockout: la geometria tiene, i materiali li rompono le parole del prompt
+**Pattern:** con beauty + contorni-normali come riferimenti, gpt_image_2_6 tiene la sagoma (90% delle linee entro 4 px), ma ogni nome comune diventa un oggetto: «bars» → tondini, «T-shaped clips» → fibbia, «thin rim» → cornice assottigliata, «polishing marks» → spazzolato, «evenly lit grey card» → cromo opaco. Un divieto generico («no part rounded») non protegge i raggi: le superfici curve si nominano una per una. L'esadecimale di un colore viene ignorato (cuoio C* 35-40 da un #A12B34 a C* 54): il colore si scrive a parole con le tinte da evitare, oppure si dipinge nella base.
+**Evidenza:** il giudizio del direttore creativo su un giro di revisione per un cliente e il registro dello stesso giro. Esito del giro successivo: da verificare.
+**Quando non vale:** con modelli che accettano una guida di profondità o di normali (control): lì i raggi li porta la mappa.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] Presa per il palmo su un braccio sottile: si gira la sezione, non si aggiunge una piastra
+**Pattern:** una presa larga e piatta montata su un'asta si legge come un pedale («troppo paletta»), anche a ventaglio. La rende slanciata una sezione che non è mai larga e piatta nello stesso punto: alta nel piano della forza vicino al perno, dove il momento è massimo, e girata di piatto solo sotto il palmo. Il cuoio va a fascia avvolta, non a toppa incorniciata. Se la torsione gira attorno all'asse, lo spigolo interno rientra verso il fianco, quindi si gira attorno allo spigolo interno. Conviene tenere l'elenco dei territori formali già esplorati sul progetto, per non riproporli.
+**Evidenza:** commento sulle tavole di revisione: «la palettina è troppo paletta». Una prima soluzione a ventaglio non bastava. Esito della versione con sezione girata: da verificare. ERRORE: una torsione attorno a uno spigolo si specifica con la traiettoria dello spigolo in tutte e due le coordinate e con la posizione della testa rispetto all'asse; era stata data solo x, la testa è scesa sotto l'asse (S di lato, punta 71,8 invece di 62). Erano state chieste anche «faccia esterna di spinta» e «bordo alto verso l'esterno» insieme: prima di firmare si ruota la sezione su carta. ERRORE: due limiti che la geometria già fissa (lunghezza = (Y perno − Y punta)/cos angolo) non si danno come range: si calcolano. Una sezione che gira di 90° mostra di lato w·cos φ + t·sin φ, cioè un ventre a metà torsione: «bordi che convergono senza gonfiarsi» è impossibile, si chiede «asse dritto, ventre ≤ X».
+**Quando non vale:** per i comandi che si afferrano col pugno, dove serve volume e non una faccia.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] «È tozza?» su un prodotto più profondo che largo: prima la camera, poi le misure
+**Pattern:** prima di cambiare una proporzione calcolo la tozzezza nel quadro: W/h = (L·cos az + P·sin az) / (H·cos el). Se P > L, un tre quarti a 38° mostra il fianco più largo del fronte, e il prodotto si presenta di lato. Portare l'azimut a 30°, l'elevazione a 12° e tenere le verticali parallele (shift, non camera inclinata) vale quanto un intero passo di proporzione. Poi controllo quali dimensioni sono davvero libere: qui larghezza e profondità erano bloccate da gruppo, pareti, top e serbatoio, e restava solo l'altezza. Ogni snellimento va verso l'ingombro del concorrente: lo dico.
+**Evidenza:** nota interna di revisione della proporzione. La sola camera dà −9%, il passo di proporzione successivo −10%. Esito della revisione finale: da verificare.
+**Quando non vale:** con prodotti più larghi che profondi, dove il tre quarti mostra già il fronte.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] ERRORE: guadagno di una camera stimato sulle sole pareti. Un rapporto d'ingombro nel quadro include il top di scorcio
+**Pattern:** se stimo quanto una camera «snellisce» un oggetto, il conto dell'altezza nel quadro è H·cos el + (L·sin az + P·cos az)·sin el, non H·cos el. Abbassare la camera accorcia il top quanto allunga le pareti, e il rapporto quasi non cambia. Una camera si difende con quello che il rapporto non misura: verticali parallele, quale faccia domina, quanto top si vede. Una stima va chiesta al modello prima di scriverla come guadagno.
+**Evidenza:** su un packshot per un cliente, stima −9% con camera 30°/12°; il modello geometrico dà −1,5%.
+**Quando non vale:** oggetti visti dal basso o a elevazione zero.
+**Cliente/progetto:** generale
+
+## [2026-12-15] Differenziare da un concorrente: prima il catalogo ricambi, poi la proposta
+**Pattern:** quando devo allontanare un prodotto da un riferimento, misuro sulla foto ufficiale di fronte il rapporto che fa la riconoscibilità (qui faccia/larghezza: 0,56 il nostro, 0,59 il loro) e lo scrivo come bersaglio. Prima di proporre una «differenza», leggo i titoli del catalogo pubblico del concorrente, compresi ricambi e varianti. Un'idea che sembra nostra (un pannello laterale colorato) può essere proprio una loro variante (uno «sportello» in più colori), e allora avvicina invece di allontanare. Con un gruppo vincolato, la distanza si cerca nella faccia e nei comandi, non nell'ingombro.
+**Evidenza:** nota interna di direzione creativa su un progetto di prodotto: misura del rapporto faccia/larghezza sulle foto ufficiali di fronte (0,56 contro 0,59) e confronto con il catalogo ricambi pubblico del concorrente. Esito presso la direzione dello studio: da verificare.
+**Quando non vale:** quando il concorrente non ha un catalogo pubblico di parti, e quando il cliente vuole restare apposta nella famiglia del riferimento.
+**Cliente/progetto:** generale.
+
+## [2026-12-15] ERRORE: per allontanare un prodotto da un riferimento del cliente ho lavorato sulla faccia. Un disegno registrato si batte sulla costruzione
+**Pattern:** quando un prodotto fisico nasce «come X» (proporzioni, leva, pareti, top copiati su richiesta del cliente), prima di proporre interventi di distanza chiedo a compliance se X ha un disegno registrato. La distanza la cerco nell'architettura: quali volumi ci sono, come si incastrano, cosa sporge, la sagoma laterale. Non nei dettagli della faccia (pulsanti, aperture, larghezze). Il test è la sagoma piena a 64 px, di fronte e di lato, accanto al riferimento. Se di lato si legge la stessa sequenza di volumi, l'intervento è un dettaglio. Propongo due architetture e per ciascuna scrivo quali decisioni del cliente cambia. Il cliente le ha prese dal riferimento, quindi sono proprio quelle che il registro copre.
+**Evidenza:** su un prodotto per un cliente, una prima proposta con tre interventi sulla faccia è stata giudicata insufficiente nella revisione successiva: c'è un disegno UE registrato sull'intera macchina, e bisogna cambiare sia il fronte sia il fianco. Ne sono seguite due architetture alternative. L'esito presso la direzione dello studio e il consulente è ancora da verificare.
+**Quando non vale:** quando il riferimento non ha diritti registrati e il cliente chiede solo «meno simile» per gusto. Lì bastano i segni.
+**Cliente/progetto:** generale
+
+## [2026-12-15] Quando il cliente boccia un segno e tiene l'architettura, le alternative nascono dai pezzi che ha voluto lui
+**Pattern:** se il cliente rifiuta il segno ma non l'architettura (per esempio: «sì all'architettura, no all'arco»), non invento figure nuove. Ricavo la forma dagli elementi che il cliente ha voluto o chiesto lui (linguetta a 45°, terminale a T, raggi del corpo). Così il legame non va spiegato, e le figure inventate («surreale») restano fuori. Per un'apertura funzionale fisso prima due assert (passaggio con margine, semilarghezza massima per coprire). Dentro quei limiti la figura cambia solo in alto: lo dichiaro.
+**Evidenza:** su un progetto di identità, dopo il rifiuto di un'apertura ad arco, tre alternative ricavate ciascuna da un elemento voluto dal cliente. Esito della valutazione finale da verificare.
+**Quando non vale:** se il cliente boccia anche l'architettura o chiede esplicitamente direzioni nuove; se gli elementi voluti dal cliente non reggono i vincoli funzionali dell'apertura.
+**Cliente/progetto:** generale
+
 ## Da verificare
 
 - Il conto Higgsfield è condiviso fra gli agenti: il saldo non misura la spesa di un lavoro. Conto a mano partendo da `generate cost`.
