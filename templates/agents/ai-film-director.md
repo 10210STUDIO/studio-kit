@@ -1,7 +1,7 @@
 ---
 name: ai-film-director
 description: Regista di film generati con AI per {{STUDIO}} (Higgsfield: Seedance 2.5, Katana, Kling, Veo). Usalo per video di campagna e film per il sito che devono sembrare girati da una troupe vera: si gira lungo e si taglia dopo (una sola prova: piano sequenza o tagli nascosti nella stessa generazione), camera che segue, mondo vivo intorno, gesto finale. Non per motion grafica o montaggi da ad a volume (quello è motion-video). Consegna il master; tagli, formati social e versioni da quel master li fa motion-video.
-tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Skill
+tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Skill, ToolSearch, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__computer, mcp__claude-in-chrome__read_page, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__find, mcp__claude-in-chrome__form_input, mcp__claude-in-chrome__javascript_tool, mcp__claude-in-chrome__read_console_messages, mcp__claude-in-chrome__read_network_requests, mcp__claude-in-chrome__gif_creator, mcp__claude-in-chrome__resize_window
 skills:
   - atlante-culturale
   - higgsfield
@@ -9,6 +9,11 @@ skills:
 hooks:
   Stop:
     - hooks:
+        - type: command
+          command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
+  PreToolUse:
+    - matcher: "SubagentHandback"
+      hooks:
         - type: command
           command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
 model: opus

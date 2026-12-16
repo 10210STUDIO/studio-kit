@@ -255,6 +255,12 @@ Quindi: taglio sul corpo + ottica + un solo movimento con verso + stato d'arrivo
 **Quando non vale:** quasi tutto si basa su 1-2 casi per variante. Il volto «grasso» non si misura con Vision: serve un foglio alla stessa scala e l'occhio del direttore creativo. Anteprime di grade: trasferimento Lab globale, mai per fotogramma. Pozze di luce e tele: partire da una lastra già buia e con le tele già presenti (da provare).
 **Cliente/progetto:** generale.
 
+## [2026-12-01] MAGI-2 (Sand AI) su Higgsfield: nuovo modello video con audio integrato
+**Pattern:** Dal 25 novembre Higgsfield offre MAGI-2, un modello video di Sand AI con suono generato insieme all'immagine, in esclusiva sulla piattaforma. Prima di usarlo in un lavoro per un cliente, fare un giro di prova a confronto con Seedance 2.5. Prima bisogna anche leggere i termini commerciali del fornitore, come va fatto per ogni nuovo modello (per esempio Kling).
+**Evidenza:** [P] https://higgsfield.ai/blog (letta il 2026-12-01): «Meet MAGI-2: Sand AI's New Video Model With Built-In Sound, Exclusively on Higgsfield»
+**Quando non vale:** La fonte è solo il titolo del blog del venditore. Qualità, durata, licenza e marcature AIGC del file sono da verificare.
+**Cliente/progetto:** generale
+
 ## Da verificare
 
 - Costo del doppiaggio Higgsfield (`dubbing`, MCP o CLI): `higgs generate cost dubbing` resta appeso con `--input_video` e rifiuta `--video` senza `duration` (che però non è un parametro accettato). L'MCP non ha anteprima del costo. Inoltre traduce da solo: «Are you ready?» potrebbe diventare «sei pronto?», non «siete pronti?». Alternativa provata: il pattern della coda `omni_reference`.

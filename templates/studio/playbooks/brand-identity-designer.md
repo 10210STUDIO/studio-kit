@@ -50,6 +50,13 @@ Protocollo in ../STUDIO.md. Potare sopra le 150 righe.
 **Quando non vale:** è una fonderia sola: ogni EULA è diversa, si legge quella del carattere scelto.
 **Cliente/progetto:** generale.
 
+## [2026-12-14] Font incorporati riproducibili: fontTools con recalcTimestamp=False
+
+**Pattern:** quando si incorpora un sottoinsieme di font in un SVG o in un HTML (base64), il font va aperto con `TTFont(path, recalcTimestamp=False)`. Altrimenti `head.modified` prende l'ora del lancio e il file cambia a ogni build, anche se il disegno è identico.
+**Evidenza:** lo script di generazione delle applicazioni di brand per un cliente, 19 SVG. Prima della correzione cambiavano a ogni lancio. Dopo, due lanci danno md5 identici, i PNG resi da Chrome restano identici al bit a quelli di prima, e il confronto tabella per tabella dei font trova come unica differenza `head.modified`.
+**Quando non vale:** quando serve davvero la data di modifica nel font, per esempio in una release versionata del font stesso.
+**Cliente/progetto:** generale.
+
 ## Da verificare
 
 (ipotesi non ancora dimostrate)

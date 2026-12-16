@@ -17,6 +17,7 @@ if command -v higgs >/dev/null; then
 fi
 [ -s "$M/higgs-diff.txt" ] || echo "(nessun cambiamento, primo giro o Higgsfield non installato)" > "$M/higgs-diff.txt"
 
+[ "${DRY:-0}" = 1 ] || [ ! -f "$M/misura_flusso.py" ] || python3 "$M/misura_flusso.py" > "$OUT/$D-flusso.md" 2>&1  # confronto col 15/12: riprese, esiti, durate
 if [ "${DRY:-0}" = 1 ]; then python3 "$M/settimanale.py" --dry; exit 0; fi
 
 python3 "$M/settimanale.py" || { echo "settimanale.py fallito"; exit 1; }

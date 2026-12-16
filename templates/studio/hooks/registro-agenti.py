@@ -49,6 +49,9 @@ def leggi_transcript(path):
             if r.get("isApiErrorMessage"):
                 errore = testo
                 continue
+            for p in msg.get("content") or []:  # da Claude Code 2.1.348 il resoconto passa dallo strumento SubagentHandback
+                if isinstance(p, dict) and p.get("type") == "tool_use" and p.get("name") == "SubagentHandback":
+                    testo = str((p.get("input") or {}).get("message", "")) or testo
             ultimo = testo if testo.strip() else ultimo  # solo in memoria, per il criterio «troncato»
             errore = None  # un errore seguito da altre risposte è stato superato (retry)
             if msg.get("model") and msg["model"] != "<synthetic>":

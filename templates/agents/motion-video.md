@@ -7,6 +7,11 @@ hooks:
     - hooks:
         - type: command
           command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
+  PreToolUse:
+    - matcher: "SubagentHandback"
+      hooks:
+        - type: command
+          command: "python3 ~/.claude/studio/hooks/resoconto-corto.py"
 model: sonnet
 effort: high
 maxTurns: 150
