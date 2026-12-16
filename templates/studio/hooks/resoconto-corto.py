@@ -8,9 +8,10 @@ data = json.load(sys.stdin)
 if data.get("tool_name") == "SubagentHandback":  # PreToolUse: da Claude Code 2.1.348 il resoconto passa da questo strumento, non dal messaggio finale
     n = len(str((data.get("tool_input") or {}).get("message", "")).split())
     msg = str((data.get("tool_input") or {}).get("message", ""))
-    marca = os.path.join(tempfile.gettempdir(), "resoconto-" + hashlib.md5(msg.encode()).hexdigest())  # legato al testo: agenti diversi non si coprono a vicenda
-    if n > LIMITE and os.path.exists(marca):  # stesso testo rimandato: passa, niente cicli
-        os.remove(marca)
+    chi = str(data.get("agent_id") or data.get("session_id") or "")  # agenti e sessioni diverse non si coprono a vicenda
+    marca = os.path.join(tempfile.gettempdir(), "resoconto-" + hashlib.md5((chi + msg).encode()).hexdigest())
+    if n > LIMITE and os.path.exists(marca):  # stesso testo rimandato: passa (e ripassa), niente cicli
+        pass
     elif n > LIMITE:
         open(marca, "w").close()
         print(f"Il resoconto ha {n} parole: il limite è {LIMITE} (regola 15 di STUDIO.md). Riscrivilo più corto, "
